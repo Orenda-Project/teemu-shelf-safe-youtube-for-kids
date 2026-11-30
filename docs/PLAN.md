@@ -40,7 +40,7 @@ Policy quotes in this plan were re-read on 2026-11-30 from https://developers.go
 
 ## 1. Summary
 
-Teemu Shelf is a free, open-source Android app from Taleemabad. A parent pastes YouTube channel, playlist or video links, or shares them from the YouTube app. The child then sees only that approved library, as a few finite pages of big picture tiles, with Teemu the green parrot as a guide. There is no feed, no recommendations, no autoplay, no comments, no Shorts shelf and no endless scroll. Every video ends on an "All done" screen with three choices: Again, Pick another, Rest. Videos play through YouTube's official embedded player and the YouTube Data API, so the app stays inside YouTube's rules: no downloads, no ad blocking, no background play, nothing drawn over the player, and the player's own links left as they are. Screen pinning makes leaving the app harder; it does not make it impossible, and we say plainly what it cannot stop. There are no accounts, no ads and no analytics of our own. The parent area sits behind a PIN.
+Teemu Shelf is a free, open-source Android app from Taleemabad. A parent pastes YouTube channel, playlist or video links, or shares them from the YouTube app. The child then sees only that approved library, as a few finite pages of big picture tiles, with Teemu the green parrot as a guide. There is no feed, no recommendations, no autoplay, no comments, no Shorts shelf and no endless scroll. Every video ends on an "All done" screen with three choices: Again, Pick another, Rest. For a source set to "Play in order", a "Next episode" button also appears, and the child must press it. Videos play through YouTube's official embedded player and the YouTube Data API, so the app stays inside YouTube's rules: no downloads, no ad blocking, no background play, nothing drawn over the player, and the player's own links left as they are. Screen pinning makes leaving the app harder; it does not make it impossible, and we say plainly what it cannot stop. There are no accounts, no ads and no analytics of our own. The parent area sits behind a PIN.
 
 **Status line:** plan only. No code, no build, no Play listing, no API project, no tests have been run.
 
@@ -159,26 +159,27 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | Screen | Little | Big |
 |---|---|---|
 | 360x640 | 2x2 = 4 | 2x2 = 4 |
-| 412x915 | 2x2 = 4, Teemu below | 2x3 = 6 |
-| 600x960 | 2x2 = 4, Teemu below | 3x3 = 9 |
-| 800x1280 | 2x2 = 4, Teemu below | 3x3 = 9 |
-| 1280x800 | 4x1 = 4, Teemu below | 4x2 = 8 |
+| 412x915 | 2x2 = 4 | 2x3 = 6 |
+| 600x960 | 2x2 = 4 | 3x3 = 9 |
+| 800x1280 | 2x2 = 4 | 3x3 = 9 |
+| 1280x800 | 2x2 = 4, tiles sideways (picture left, name right) | 4x2 = 8 |
 
-  Under 700 dp wide, arrows sit in the dots row; from 700 dp they sit at mid-height in side gutters (DESIGN.md §3).
+  Little is 2x2 on every screen and has no Teemu figure on the shelf; a small Teemu avatar sits in the header from 420 dp wide (DESIGN.md §3, "Child: shelf home, ages 3 to 5").
+  Under 700 dp wide, arrows sit in the dots row; from 700 dp they sit at mid-height in side gutters (DESIGN.md §3). Both arrows are always drawn; the one that cannot be used is dimmed with a dashed outline, so the pair reads as paging and not as a second Back button.
 - **Seen in:** PBS KIDS Video (tile grid), Khan Academy Kids (picture first); paging: CBeebies Playtime Island.
 - **Build:** `ShelfHomeScreen` with Compose `HorizontalPager`; `ShelfGrid.forWindow(widthDp, heightDp, ageBand)` returns columns and rows from the table. `ShelfViewModel` exposes `StateFlow<ShelfUiState>` from `LibraryRepository.observeShelf(profileId)`. Thumbnails through Coil with the disk cache cleared on the 30-day schedule (L4).
 - **Edge cases:** empty library (C9); one source (no dots or arrows); long names wrap to two lines, never truncated in Urdu; missing picture shows placeholder art; RTL mirrors the pager.
 - **Test:** Roborazzi screenshots at the five sizes, LTR and RTL; a semantics test that no child screen has a vertical scroll range.
 
 #### C3. Source shelf
-- **Sees:** the same grid of video tiles (picture, two-line title, length chip with a clock icon). No views, dates or likes. The last page ends with a "That's all" tile and a Home button. Items approved in the last 3 days wear a small, still gold star. Above 7 pages the dots become "3 / 40".
+- **Sees:** the same grid of video tiles (a 4:3 picture, a two-line title, and a length line with a clock icon under the title on screens 1000 dp tall or more only; never on the picture). No views, dates, likes or badges. The last page ends with a "That's all" tile that is one Home link (Teemu, a house icon and the words). Above 7 pages the dots become "3 / 40".
 - **Seen in:** PBS KIDS show page, YouTube Kids grid. End tile: none found.
 - **Build:** `SourceShelfScreen`, `SourceShelfViewModel` over `LibraryRepository.observePlayableVideos(profileId, sourceId)`.
 - **Edge cases:** channel with thousands of videos (L2 caps the first sync); a video that stopped playing since sync is hidden after its first play error (C4).
 - **Test:** UI test that the last page always ends with the "That's all" tile; DAO test for the playable filter.
 
 #### C4. Player
-- **Sees:** the video in YouTube's player. Our controls sit in bands outside the player rectangle and never hide on a timer: Back to shelf and title above, Pause (and for Big, a seek bar) below in portrait; Back at the left and Pause at the right in landscape (DESIGN.md "Child: player"). Little has no seek bar.
+- **Sees:** the video in YouTube's player. Our controls sit in bands outside the player rectangle and never hide on a timer: Back to shelf and title above, Pause (and for Big, a seek bar with a plain 64 dp knob) below in portrait; Back at the left and Pause at the right in landscape (DESIGN.md "Child: player"). Little has no seek bar.
 - **Seen in:** WatchSafe ("YouTube's official player"), degipe. Controls outside the player: none documented.
 - **Build:** `core:player` `PlayerHost` composable hosts the library's `YouTubePlayerView` in `AndroidView`, behind our `PlayerBridge` interface (§6.4). Options through `IFramePlayerOptions.Builder` (method names read from the library source on 2026-11-30): `controls(0)`, `rel(0)`, `ivLoadPolicy(3)`, `ccLoadPolicy(0|1)` from the profile, `langPref(code)` for captions, `interfaceLanguage(code)` for the player's own text (`hl`), `fullscreen(0)`, `privacyEnhancedMode(true)` (youtube-nocookie.com). The builder already sets `origin` to `https://<packageName>` and loads the page with that base URL, which is how RMF's Referer rule ("must provide identification through the HTTP Referer request header") is met; error 153 means it failed. Start: `cueVideo(id, start)` after the view is laid out and visible, then `play()`. The library sets `mediaPlaybackRequiresUserGesture = false` on its WebView, so Chromium's gesture rule for media should not block a `play()` that follows the child's tap on the tile; spike M1-1 confirms it. Player box: the largest 16:9 rectangle that leaves room for the bands, never under 200x200 (RMF).
 - **Edge cases:** IFrame errors 2, 5, 100, 101, 150, 153 → player released, Teemu "This one won't play" with Pick another and Home, and the video marked `PLAY_ERROR` for the parent (L3); buffering shows our spinner in the band; a tap on the player itself goes to YouTube untouched (we never intercept touches on the player), and any pause it causes goes through C6.
@@ -223,7 +224,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Test:** UI test of the path; kid mode cannot open before acceptance.
 
 #### P2. Parent gate
-- **Sees:** a 64 dp lock on child screens. Hold 3 s (a ring fills), then the PIN pad, or fingerprint if the parent turned it on (DESIGN.md gate screens).
+- **Sees:** a lock on child screens, drawn as a pill 64 dp tall with the word "Grown-ups" (Urdu "بڑوں کے لیے") beside the lock icon; on screens 380 dp wide and under the word is hidden and the icon keeps the 64 dp pill. Hold 3 s (a ring fills around the icon), then the PIN pad, or fingerprint if the parent turned it on (DESIGN.md gate screens).
 - **Seen in:** degipe (PIN), Tubely (Face ID), YouTube Kids.
 - **Build:** `feature:child` `LockButton` (hold detection with `awaitEachGesture` and a 3 s timer) asks `app` navigation to open `feature:parent` `GateScreen` (features never import each other), which checks the PIN with `PinHasher` and the stored hash (S3). Fingerprint via `androidx.biometric.BiometricPrompt` with `BIOMETRIC_STRONG`, opt-in. No maths quiz. TalkBack gets an "Open parent area" action that still needs the PIN.
 - **Test:** unit tests for lockout timing; UI test that a tap does nothing.
@@ -351,7 +352,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Test:** `PlaybackSession` tests with scripted bridge events; device check in M1-2.
 
 #### S2. Screen pinning for kid mode
-- **Sees:** every time kid mode starts ("Back to child mode" in the parent area, or the app opening in kid mode after a restart), the app asks Android to pin it. If the parent declines, kid mode still opens, and the parent area shows a lasting warning: "Without pinning, links inside the YouTube player can open the YouTube app."
+- **Sees:** every time kid mode starts ("Back to child mode" in the parent area, or the app opening in kid mode after a restart), the app asks Android to pin it. The prompt reads "Pin Teemu Shelf to help your child stay here" and says pinning can be undone by holding Back and Overview. If the parent declines, kid mode still opens, and the parent area shows a lasting warning: "Without pinning, links inside the YouTube player can open the YouTube app."
 - **Seen in:** degipe (screen pinning).
 - **Build:** `core:platform` `LockTaskController`: `Activity.startLockTask()`; for an app not allowlisted by a device policy controller this enters screen pinning (Android lock task docs). `ActivityManager.lockTaskModeState == LOCK_TASK_MODE_PINNED` tells us it worked. Exit: gate, then `stopLockTask()`. Back in child mode is handled with `OnBackPressedCallback`.
 - **Limits:** Android: the person using the device "can exit the mode whenever they want". Whether the phone's "App pinning" setting must be on first, and whether pinning stops other apps (the YouTube app, a browser) from opening when a player link is tapped, are tested on three brands in M1-4.
@@ -400,7 +401,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - `locales_config.xml` and `AppCompatDelegate.setApplicationLocales()`; one app language for v1.0 (per-profile language is v1.1). The player follows it through `interfaceLanguage()`.
 
 #### A3. Little and Big layouts
-- Sizes from DESIGN.md §4.4: every child control at least 64 dp, the lock 64 dp, round choices 112 dp (96 under 420 dp wide), Pause 96 dp. Little: square pictures, 4 tiles a page, no seek bar. Big: 4:3 pictures, 4 to 9 tiles, seek bar.
+- Sizes from DESIGN.md §4.4: every child control at least 64 dp, the lock pill 64 dp tall, round choices 112 dp (96 under 420 dp wide), Pause 96 dp. Little: 4:3 pictures, 4 tiles a page (2x2 on every screen), no seek bar. Big: 4:3 pictures, 4 to 9 tiles, seek bar.
 
 #### A4. Accessibility
 - Content descriptions per DESIGN.md §6; parent screens work at 200% font scale; child screens do not clip at 130%; "Remove animations" respected; state never shown by colour alone; captions through `ccLoadPolicy(1)` and `langPref()`.
@@ -471,7 +472,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | "100% safe" claims | Safe Vision | Untrue | Stated residual risks |
 | Default channel list switched on | Safe Vision, Channel Lab | Parents must choose | Opt-in vetted packs (v1.1) |
 | Comments, likes, YouTube playlists | YouTube | III.J.2 | None |
-| Pulsing "New!" badges | CBeebies | Lures | A still star for 3 days |
+| "New!" badges, pulsing or still | CBeebies | Lures | No badge in v1.0 |
 
 ---
 
@@ -918,7 +919,7 @@ No crash SDK. P8's local log and stack trace file, shared only by the parent. Pl
 
 ## 9. Roadmap
 
-Sizes: small (S), medium (M), large (L). No dates. Each milestone ends with a test a reviewer can run.
+Sizes: small (S), medium (M), large (L). No dates. Each milestone ends with a test a reviewer can run. The first step after M0 is the player test, M1-1, planned as about one week of work.
 
 | Milestone | Size | Scope | Exit test |
 |---|---|---|---|

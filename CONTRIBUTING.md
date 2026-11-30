@@ -65,7 +65,7 @@ If you think a rule is wrong, open an issue and argue it. Do not work around it 
 
 ## Branches and commits
 
-- Fork the repository and branch from `main`. [to confirm: default branch name]
+- Fork the repository and branch from `main`, the default branch.
 - Branch names: `feat/short-name`, `fix/short-name`, `docs/short-name`, `i18n/language-code`, `chore/short-name`.
 - Keep one change per pull request. Small pull requests get reviewed faster.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): short summary`. Types: `feat`, `fix`, `docs`, `i18n`, `test`, `refactor`, `chore`. Example: `docs(research): fix quota figure in policy notes`.
@@ -112,7 +112,7 @@ Until the app exists, you can help by reviewing the Urdu in [docs/STORE-LISTING.
 
 ## How to propose a starter pack
 
-A starter pack is a short list of channels that a parent can add in one tap, for example "Urdu stories for ages 3 to 5". Nothing in a starter pack is added to a child's library without the parent choosing it. [planned for v1.1, not v1.0: the feature needs named reviewers first]
+A starter pack is a short list of channels that a parent can add in one tap, for example "Urdu stories for ages 3 to 5". Nothing in a starter pack is added to a child's library without the parent choosing it. [planned for v1.1, not v1.0: the feature needs named reviewers first, so proposals are for later]
 
 **Every channel must be reviewed by a human before it is included.** We do not trust automatic checks, titles or subscriber counts. A reviewer must watch enough of the channel to be sure it suits the stated age range.
 
@@ -131,7 +131,7 @@ Design work is as welcome as code. Read [docs/DESIGN.md](docs/DESIGN.md) first.
 
 - Mockups, icons and illustrations are welcome. Teemu the green parrot has a fixed look: see `docs/design/assets/teemu/`. Please do not redraw Teemu in a new style.
 - Say which screen and which user (child or parent) a design is for.
-- Check contrast (at least 4.5 to 1 for text), touch targets (at least 48 dp), and a right-to-left version.
+- Check contrast (at least 4.5 to 1 for text), touch targets (at least 48 dp for parent screens, at least 64 dp for child controls), and a right-to-left version.
 - Calm over exciting: no flashing, no streaks, no rewards for watching more.
 - By submitting artwork you confirm that you made it, or have the right to share it under the same terms as the project. Do not submit AI-generated art that copies a living artist's style.
 

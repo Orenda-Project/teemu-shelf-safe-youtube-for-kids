@@ -1,8 +1,8 @@
 # Security policy
 
-Teemu Shelf is meant for children. We treat these as security problems, not only ordinary bugs:
+Teemu Shelf is meant for children. We aim to make it hard for a child to leave the app or reach unapproved content, and we say plainly what we cannot stop (see "Known limits"). The threat model is in [docs/PLAN.md](docs/PLAN.md) section 6.9. We treat these as security problems, not only ordinary bugs:
 
-- a way for a child to **leave the app** (for example to the real YouTube app, the browser or the home screen) when child mode is on;
+- a way for a child to **leave the app** (for example to the real YouTube app, the browser or the home screen) that the plan does not already list as a known limit, or that works while the app is pinned;
 - a way for a child to **see content a parent did not approve** (a feed, Shorts, a recommendation, search results, a next video);
 - a way for a child to **get past the parent PIN or the parental gate**;
 - **anything that sends child data off the device**, or any hidden network call;
@@ -38,8 +38,9 @@ Please give us reasonable time to fix a problem before you share it publicly. Pl
 
 We state these openly rather than hide them. Reports about them are still welcome if you find a worse case.
 
-- Screen pinning on Android can be exited by a determined child. The app will tell parents to use device settings and Family Link for a stronger lock.
-- YouTube's player may briefly show suggestions from the same channel when a video ends or is paused. The research notes a plan to reduce this. It has not been tested.
+- Teemu Shelf is not a lock. It asks Android to pin the app to the screen, which makes leaving harder. A child who learns the unpin gesture can leave, and a child can also uninstall the app or use another phone unless a parent blocks that with Family Link or device settings.
+- Without pinning, or on a phone where pinning does not stop it, a tap on a link inside YouTube's player (the logo, a title, "Watch on YouTube") can open the YouTube app or a browser. We leave YouTube's links as they are, because YouTube's rules forbid changing them.
+- YouTube's player may briefly show suggestions when a video ends or is paused. The plan removes the player at those moments to reduce this. It has not been tested.
 - Some videos cannot be embedded and will show an error.
 - A parent chooses what is in the library. We do not review it.
 

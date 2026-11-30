@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Stop.** If you found a way for a child to leave the app, see content a parent did not approve, or get past the parent PIN, and the steps are easy to repeat, do not post them here. Report it privately: see SECURITY.md.
+        **Stop.** If you found a way for a child to leave the app, see content a parent did not approve, or get past the parent PIN, and the steps are easy to repeat, do not post them here. Report it privately: see SECURITY.md, which also lists the limits we already know about (for example, a child can unpin the app).
 
-        Use this form for safety concerns that are not exploitable: a confusing screen, a risky default, a channel in a starter pack that should be removed, or a design that could pull a child toward more watching.
+        Use this form for safety concerns that are not exploitable: a confusing screen, a risky default, a channel in a future starter pack that should be removed, or a design that could pull a child toward more watching.
   - type: dropdown
     id: kind
     attributes:
@@ -15,7 +15,7 @@ body:
       options:
         - Wording or screen that could mislead a child or a parent
         - Risky default setting
-        - Starter-pack channel that should be reviewed or removed
+        - Starter-pack channel that should be reviewed or removed (packs are planned for v1.1)
         - Data or privacy concern
         - Design that encourages more watching
         - Other

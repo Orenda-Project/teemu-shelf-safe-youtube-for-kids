@@ -1,0 +1,11 @@
+:root{--blue:#3860C1;--blue-d:#1A4395;--blue-l:#A7C2FB;--green:#17C65D;--green-l:#B8F4C9;--yellow:#EFAF22;--turq:#AEE7F4;--purple:#A84BD1;--orange:#F67000;--ink:#151719;--red:#E94E5A;--white:#fff;--floor:var(--blue)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Poppins,"Noto Nastaliq Urdu",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{flex:none;display:block}
+[dir=rtl] .flip{transform:scaleX(-1)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.night{--floor:var(--blue-d)}

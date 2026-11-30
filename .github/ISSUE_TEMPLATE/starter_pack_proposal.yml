@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Every channel must be reviewed by a human before it is included. Please only list channels you have watched. A second reviewer will check the pack. Read the "How to propose a starter pack" section in CONTRIBUTING.md.
+        Starter packs are planned for v1.1, not v1.0, so proposals are for later. Every channel must be reviewed by a human before it is included. Please only list channels you have watched. A second reviewer will check the pack. Read the "How to propose a starter pack" section in CONTRIBUTING.md.
   - type: input
     id: name
     attributes:

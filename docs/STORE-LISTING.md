@@ -1,6 +1,6 @@
 # Google Play store listing (DRAFT)
 
-**Draft only.** Nothing is built or submitted. Edit this text to match what actually ships. Do not claim a feature in the listing before it exists. The **Urdu text below has not been reviewed by a native speaker and needs that review before use**. Policy wording comes from [research/naming-seo.md](research/naming-seo.md) and should be re-read on the live Google Play pages at submission.
+**Draft only.** Nothing is built or submitted. Edit this text to match what actually ships. Do not claim a feature in the listing before it exists. The **Urdu text below has not been reviewed by a native speaker and needs that review before use**. This listing describes version 1.0 only, as set out in [PLAN.md](PLAN.md). It does not mention features planned for later (bedtime, starter packs, QR export, home-screen mode, recorded voice, night look). Policy wording comes from [research/naming-seo.md](research/naming-seo.md) and should be re-read on the live Google Play pages at submission.
 
 ## Fields
 
@@ -25,14 +25,17 @@ HOW IT WORKS
 1. A parent pastes a YouTube channel, playlist or video link.
 2. The link goes into the child's approved library.
 3. The child sees big pictures of the approved channels, and nothing else.
-4. A tap plays the video. When it ends, Teemu the parrot says "all done". Nothing plays next on its own.
+4. A tap plays the video. When it ends, Teemu the parrot says "All done". Nothing plays automatically. If a parent set a source to play in order, the child can press a "Next episode" button.
 
 WHAT YOU GET
 - Approved library only
 - Paste a link to add a channel, playlist or video
-- A separate library for each child
+- Up to 4 child profiles, each with its own library and daily time limit
+- A layout for ages 3 to 5 and one for ages 6 to 12
 - Parent area behind a PIN
+- Uses Android screen pinning to help keep the child in the app
 - Plays in YouTube's own player
+- Move your library to a new phone with a file
 - English and Urdu
 - Free, with no ads and no accounts
 - Open source (MIT)
@@ -41,12 +44,13 @@ YOUR PRIVACY
 - No account, no sign-in
 - No analytics, no ad SDKs
 - Your library and settings stay on your phone
+- YouTube's player collects data when a video plays, under Google's privacy policy
 
 GOOD TO KNOW
 - Teemu Shelf works with YouTube. Videos play in YouTube's player, and YouTube's own ads may appear on some videos.
 - Parents choose the channels. We do not review them. A channel can have videos you would not choose, so check what you add.
 - Some videos cannot be embedded and will not play.
-- A child who knows how can leave the app. Use your phone's own controls too.
+- Teemu Shelf asks Android to pin the app to the screen. This helps keep the child in the app, but it does not make leaving impossible: a child can learn to unpin. Without pinning, a link inside YouTube's player can open the YouTube app. Use your phone's own controls and Family Link too.
 
 Teemu Shelf is made by Taleemabad. Teemu is our green parrot. The code is public on GitHub: https://github.com/Orenda-Project/teemu-shelf-safe-kids-videos
 
@@ -64,14 +68,17 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 1. والدین یوٹیوب چینل، پلے لسٹ یا ویڈیو کا لنک پیسٹ کرتے ہیں۔
 2. لنک بچے کی منظور شدہ لائبریری میں چلا جاتا ہے۔
 3. بچے کو منظور شدہ چینلز کی بڑی تصویریں نظر آتی ہیں، اور کچھ نہیں۔
-4. ٹیپ کرنے سے ویڈیو چلتی ہے۔ ختم ہونے پر طوطا ٹیمو کہتا ہے "ختم"۔ اس کے بعد کچھ خود بخود نہیں چلتا۔
+4. ٹیپ کرنے سے ویڈیو چلتی ہے۔ ختم ہونے پر طوطا ٹیمو کہتا ہے "ختم"۔ کچھ بھی خود بخود نہیں چلتا۔ اگر والدین نے کسی ذریعے کو ترتیب سے چلانے کے لیے چنا ہو تو بچہ "اگلی قسط" کا بٹن دبا سکتا ہے۔
 
 آپ کو کیا ملتا ہے
 - صرف منظور شدہ لائبریری
 - لنک پیسٹ کر کے چینل، پلے لسٹ یا ویڈیو شامل کریں
-- ہر بچے کی الگ لائبریری
+- چار بچوں تک کے پروفائل، ہر ایک کی اپنی لائبریری اور روزانہ وقت کی حد
+- 3 سے 5 سال اور 6 سے 12 سال کے لیے الگ انداز
 - والدین کا حصہ پن کے پیچھے
+- اینڈرائیڈ کی اسکرین پننگ بچے کو ایپ میں رکھنے میں مدد دیتی ہے
 - ویڈیو یوٹیوب کے اپنے پلیئر میں چلتی ہے
+- ایک فائل کے ذریعے لائبریری نئے فون پر لے جائیں
 - اردو اور انگریزی
 - مفت، بغیر اشتہار اور بغیر اکاؤنٹ
 - اوپن سورس (ایم آئی ٹی)
@@ -80,12 +87,13 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 - اکاؤنٹ یا لاگ اِن نہیں
 - کوئی اینالیٹکس نہیں، کوئی اشتہاری ایس ڈی کے نہیں
 - آپ کی لائبریری اور سیٹنگز آپ کے فون پر رہتی ہیں
+- ویڈیو چلنے پر یوٹیوب کا پلیئر گوگل کی پرائیویسی پالیسی کے تحت ڈیٹا جمع کرتا ہے
 
 جاننے کی باتیں
 - ٹیمو شیلف یوٹیوب کے ساتھ کام کرتی ہے۔ ویڈیو یوٹیوب کے پلیئر میں چلتی ہے، اور کچھ ویڈیوز پر یوٹیوب کے اپنے اشتہار آ سکتے ہیں۔
 - چینل والدین چنتے ہیں۔ ہم انہیں جانچتے نہیں۔ کسی چینل میں ایسی ویڈیوز ہو سکتی ہیں جو آپ نہ چنتے، اس لیے جو شامل کریں اسے دیکھ لیں۔
 - کچھ ویڈیوز ایمبیڈ نہیں ہو سکتیں اور نہیں چلیں گی۔
-- جو بچہ طریقہ جانتا ہو وہ ایپ سے باہر نکل سکتا ہے۔ اپنے فون کے اپنے کنٹرول بھی استعمال کریں۔
+- ٹیمو شیلف اینڈرائیڈ سے ایپ کو اسکرین پر پن کرنے کو کہتی ہے۔ اس سے بچہ ایپ میں رہنے میں مدد پاتا ہے، لیکن باہر نکلنا ناممکن نہیں: جو بچہ پن ہٹانا سیکھ لے وہ نکل سکتا ہے۔ پن کے بغیر یوٹیوب پلیئر کے اندر کا لنک یوٹیوب ایپ کھول سکتا ہے۔ اپنے فون کے اپنے کنٹرول اور فیملی لنک بھی استعمال کریں۔
 
 ٹیمو شیلف تعلیم آباد نے بنائی ہے۔ ٹیمو ہمارا سبز طوطا ہے۔ کوڈ گِٹ ہب پر سب کے لیے کھلا ہے۔
 
@@ -96,7 +104,7 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 1. Only what parents approve
 2. Paste a link, add a channel
 3. No feed, no Shorts, no autoplay
-4. One library for each child
+4. Up to 4 child profiles, with daily time limits
 5. English and Urdu
 6. Free, no ads, no accounts
 7. Open source

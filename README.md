@@ -1,45 +1,51 @@
-# Teemu Shelf: safe YouTube for kids
+# Teemu Shelf: safe kids videos, chosen by parents
 
-**Teemu Shelf is a planned open-source Android app for safe YouTube for kids: a parental control whitelist where parents paste approved channels, playlists and videos, and the child sees only that library, with no feed, no Shorts, no recommendations, no autoplay and no endless scroll.** It is a kids video app made by [Taleemabad](https://taleemabad.com) [to confirm: Taleemabad web address]. Free, no ads, no accounts, no analytics. Works with YouTube.
+**Teemu Shelf is a planned open-source Android app that works with YouTube. It is a parental control whitelist: parents paste approved channels, playlists and videos, and the child sees only that library. There is no feed, no Shorts, no recommendations, no autoplay and no endless scroll.** It is a kids video app made by [Taleemabad](https://taleemabad.com) [to confirm: Taleemabad web address]. Free, no ads, no accounts, no analytics of our own. Videos play in YouTube's own player.
 
 > Not affiliated with or endorsed by YouTube or Google.
 
+<table>
+<tr>
+<td valign="top"><img src="docs/design/screens/child-shelf-big-412x915.png" width="190" alt="Design mockup: the child's shelf of approved channels"><br><sub>The child's shelf</sub></td>
+<td valign="top"><img src="docs/design/screens/child-player-412x915.png" width="190" alt="Design mockup: the video player with controls beside it"><br><sub>Playing a video</sub></td>
+<td valign="top"><img src="docs/design/screens/child-all-done-412x915.png" width="190" alt="Design mockup: the All done screen after a video"><br><sub>All done</sub></td>
+<td valign="top"><img src="docs/design/screens/parent-add-link-412x915.png" width="190" alt="Design mockup: a parent adds a link"><br><sub>A parent adds a link</sub></td>
+</tr>
+</table>
+
+These are design mockups drawn in HTML, not screenshots of a working app. The app does not exist yet. All screens and sizes are in [docs/DESIGN.md](docs/DESIGN.md).
+
 ## Status
 
-**Nothing is built yet. There is no app code, no APK and nothing on Google Play.**
+**Pre-code: research, a plan and design mockups exist; the first step is a one-week test of the player (see the [roadmap](docs/PLAN.md#9-roadmap)). Help today: [CONTRIBUTING.md](CONTRIBUTING.md#good-first-contributions-today).**
+
+There is no app code, no APK and nothing on Google Play.
 
 What exists today:
 
 | What | Where |
 |---|---|
 | Research: rules, tech options, competitors, naming, child-friendly UI | [docs/research/](docs/research/README.md) |
-| Product plan | [docs/PLAN.md](docs/PLAN.md) |
+| Product plan, with the roadmap in section 9 | [docs/PLAN.md](docs/PLAN.md) |
 | Design: screens, tokens, Teemu artwork | [docs/DESIGN.md](docs/DESIGN.md) and `docs/design/` |
 | Draft store listing (English and Urdu) | [docs/STORE-LISTING.md](docs/STORE-LISTING.md) |
 | Draft privacy policy (needs legal review) | [PRIVACY.md](PRIVACY.md) |
 | Contributor files (licence, conduct, security, templates) | this repository |
 
-What does not exist yet:
+What does not exist yet: any Kotlin or Compose code, any test, a YouTube API key, a Play Console listing, or Urdu text that a native speaker has reviewed.
 
-- Any Kotlin or Compose code, Gradle project or build.
-- Any test, any checked policy rule, any network capture.
-- A YouTube API key, a Play Console listing or a release.
-- Any Urdu text that a native speaker has reviewed.
-
-Mockups: see [docs/DESIGN.md](docs/DESIGN.md).
-
-The research notes are drawn from store listings and policy pages. We have not installed any competitor app, and we have not yet built the first technical spikes listed in the research.
+The research notes are drawn from store listings and policy pages. We have not installed any competitor app.
 
 ## Why it exists
 
-Many parents want their child to watch a few good YouTube channels, not whatever the feed serves next. YouTube Kids has an "approved content only" mode, but parents say adding channels to it is hard (the research found reviews that say so). The whitelist apps we found limit the free tier or charge, and none of them lists Urdu. We want a free, open, Android-first option that works in English and Urdu, and that keeps all data on the phone.
+Many parents want their child to watch a few good YouTube channels, not whatever the feed serves next. YouTube Kids has an "approved content only" mode, but parents say adding channels to it is hard (the research found reviews that say so). The whitelist apps we found limit the free tier or charge, and none of them lists Urdu. We want a free, open, Android-first option that works in English and Urdu, and that keeps our own data on the phone.
 
 ## How it will work
 
 1. A parent pastes a YouTube channel, playlist or video link (or shares it from the YouTube app).
 2. The link goes into a child's approved library, behind a parent PIN.
 3. The parent switches to child mode. The child sees big pictures of the approved channels and nothing else.
-4. A tap plays the video in YouTube's official player. When it ends, the app shows its own "all done" screen. Nothing plays next.
+4. A tap plays the video in YouTube's official player. When it ends, the app shows its own "All done" screen. Nothing plays automatically. For a source the parent set to play in order, the child can press a "Next episode" button.
 
 ## Planned features
 
@@ -49,26 +55,27 @@ Planned for v1.0:
 
 - Approved library only. Nothing plays unless a parent added it. Only videos YouTube marks "made for kids" (owner decision pending, see the plan).
 - Paste a link, or share from the YouTube app, for channels, playlists and single videos.
-- Up to 4 child profiles, each with its own library, daily time limit and layout (ages 3 to 5, or 6 to 12).
-- An "All done" screen after every video. Nothing plays next on its own.
-- Parent area behind a hold-and-PIN gate, with a recovery code.
+- Up to 4 child profiles, each with its own library, daily time limit and layout. There are two age bands: Little (ages 3 to 5) and Big (ages 6 to 12).
+- An "All done" screen after every video. Nothing plays automatically. For a source set to "Play in order", the child can press a "Next episode" button.
+- A parent area behind a hold-and-PIN gate, with a recovery code.
+- Daily time limit per child, and the video resumes where the child left off.
 - Screen pinning each time kid mode starts. It makes leaving the app harder, not impossible: a child can learn to unpin, and without pinning a link inside the YouTube player can open the YouTube app. We do not hide or disable YouTube's links, because YouTube's rules forbid it.
 - Playback through YouTube's official embedded player only.
 - English and Urdu, including right-to-left layout.
 - Library backup and move to another phone by a file.
-- Our own data stays on the device. YouTube's player receives data when a video plays, as on any site that embeds YouTube.
+- Our own data stays on the device. YouTube's player receives data when a video plays, as on any app that embeds YouTube.
 
-Later (v1.1 and after): bedtime, starter and Urdu channel packs, QR export, home-screen mode, recorded voice, night look.
+Not in v1.0 (planned for v1.1 or later): bedtime window, starter and Urdu channel packs, QR export, home-screen (launcher) mode, recorded voice and a night look. See section 4.8 of the plan.
 
 ## What it will never do
 
 - No ads and no ad SDKs. No analytics. No accounts. Our code sends no child data anywhere. (YouTube's player receives data when it plays a video; the privacy policy says so.)
 - No hiding, blocking or disabling of YouTube's ads or of the links inside YouTube's player.
-- No feed, Shorts, recommendations, autoplay, comments or endless scroll.
+- No feed, Shorts, recommendations, autoplay, comments or endless scroll. Nothing starts by itself; the child presses "Next episode" if they want the next one.
 - No downloading or extracting YouTube video (NewPipe or yt-dlp style), and no offline copies of YouTube video.
 - No overlay in front of the player.
 - No background or audio-only play.
-- No claim that it is "100% safe". A parent chooses the channels. We do not review them, and a channel can have videos a parent would not like.
+- No claim that it is "100% safe" or that a child cannot leave the app. A parent chooses the channels. We do not review them, and a channel can have videos a parent would not like.
 
 The reasons are in [CONTRIBUTING.md](CONTRIBUTING.md#policy-rules-and-why-they-exist).
 
@@ -95,11 +102,12 @@ Planned, not yet in code:
 
 - Kotlin and Jetpack Compose
 - [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player) (MIT) around YouTube's official IFrame player
-- Room for local storage
-- WorkManager for refreshing cached metadata
-- YouTube Data API v3 for channel and playlist lookups
+- Room for local storage, and Preferences DataStore for settings and the PIN hash
+- Retrofit for the YouTube Data API v3 (channel, playlist and video lookups), Hilt for dependency injection, Coil for pictures
+- WorkManager for the daily refresh of cached details
+- Android screen pinning (`startLockTask`) for kid mode
 
-Details and the reasons for each choice: [docs/research/policy-and-tech.md](docs/research/policy-and-tech.md) ("Recommended architecture").
+Details and the reasons for each choice: [docs/PLAN.md](docs/PLAN.md) section 6 and [docs/research/policy-and-tech.md](docs/research/policy-and-tech.md).
 
 ## Project layout
 
@@ -137,7 +145,7 @@ You can help today without writing code: check research claims, review the Urdu 
 
 ## Roadmap
 
-The roadmap is in [docs/PLAN.md](docs/PLAN.md) §9 (milestones M0 to v1.0, each with an exit test). [docs/ROADMAP.md](docs/ROADMAP.md) points there.
+The roadmap is in [docs/PLAN.md](docs/PLAN.md#9-roadmap) (milestones M0 to v1.0, each with an exit test). [docs/ROADMAP.md](docs/ROADMAP.md) points there.
 
 ## Licence
 
