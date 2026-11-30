@@ -15,6 +15,8 @@
 
 These are design mockups drawn in HTML, not screenshots of a working app. The app does not exist yet. All screens and sizes are in [docs/DESIGN.md](docs/DESIGN.md).
 
+> **Picking this up?** Read [docs/HANDOFF.md](docs/HANDOFF.md) first: current state, what was checked, and the next steps.
+
 ## Status
 
 **Pre-code: research, a plan and design mockups exist; the first step is a one-week test of the player (see the [roadmap](docs/PLAN.md#9-roadmap)). Help today: [CONTRIBUTING.md](CONTRIBUTING.md#good-first-contributions-today).**
