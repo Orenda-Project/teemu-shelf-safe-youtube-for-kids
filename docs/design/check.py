@@ -115,7 +115,7 @@ def main():
             b = p.chromium.launch(channel='chrome')  # fall back to installed Google Chrome
         for f in files:
             for (w, h) in SIZES:
-                pg = b.new_page(viewport={'width': w, 'height': h})
+                pg = b.new_page(viewport={'width': w, 'height': h}, reduced_motion='reduce')  # settled frame: animations are off
                 pg.goto(f.resolve().as_uri()); pg.wait_for_load_state('networkidle'); pg.evaluate('document.fonts.ready')
                 pg.wait_for_timeout(150)
                 res = pg.evaluate(JS); checked += 1

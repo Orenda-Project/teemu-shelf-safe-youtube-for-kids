@@ -9,6 +9,8 @@ def w(n,html): open(OUT+n+'.html','w').write(html)
 CH=[('Number Pals','blocks','نمبر دوست'),('Story Nest','hills','کہانی گھونسلہ'),('Tiny Scientists','critter','ننھے سائنسدان'),('Colour Clouds','rainbow','رنگین بادل'),
 ('Alphabet Train','train','الف ب ٹرین'),('Sea Friends','waves','سمندری دوست'),('Bedtime Moon','night','سونے کا چاند'),('Garden Club','flower','باغ کلب'),
 ('Letter Land','letters','حرفوں کی دنیا'),('Song Boat','song','گیتوں کی کشتی'),('Little Chefs','chef','چھوٹے باورچی'),('Animal Atlas','animals','جانوروں کا نقشہ')]
+CLIPS=[('Shorts','clips','شارٹس')]
+CLIPSREST=[('Shorts','clipsrest','شارٹس')]
 VID=[('Counting to ten','blocks','4:12'),('Round shapes','rainbow','3:40'),('The number seven song','song','2:58'),('Apples to add','chef','6:05'),
 ('Count the stars','night','5:21'),('Pairs and groups','critter','4:47'),('Zero is a number','letters','3:15')]
 def bar(title,av=True,back=False,urdu=False,hold=False):
@@ -36,7 +38,7 @@ def pager(n,on):
     return f'<div class="pager">{p}{dots(n,on)}{x}</div>'
 def shelf(name,dens,urdu=False,night=False):
     title='زارا کی شیلف' if urdu else ("Zara's shelf" if dens=='little' else "Ali's shelf")
-    body=f'<main class="screen {dens}">{bar(title,urdu=urdu)}<div class="stage"><div class="grid" role="list">{cells(CH,urdu)}</div></div>{pager(3,0)}</main>'
+    body=f'<main class="screen {dens}">{bar(title,urdu=urdu)}<div class="stage"><div class="grid" role="list">{cells(CLIPS+CH,urdu)}</div></div>{pager(3,0)}</main>'
     w(name,page(name,body,CSS_C,'child','ur' if urdu else 'en','rtl' if urdu else 'ltr','night' if night else '',title))
 shelf('child-shelf-little','little'); shelf('child-shelf-big','big'); shelf('child-shelf-night','big',night=True); shelf('child-shelf-urdu','big',urdu=True)
 # channel page, last page; end tile has the same anatomy as every tile
@@ -73,17 +75,20 @@ def alldone(series=False):
     else:
         top=f'<img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves"><h1 class="t">All done</h1>'
         mid=f'<div class="vt"><div class="th">{art("blocks","5,6,7")}</div><span>The number seven song</span></div>'
-    return f'<main class="screen ad"><div class="center"><section class="card row" aria-label="All done">{top}<div class="right">{mid}<div class="choices">{chs}</div></div></section></div></main>'
+    return f'<main class="screen ad"><div class="confetti" aria-hidden="true">'+'<i></i>'*8+f'</div><div class="center"><section class="card row" aria-label="All done">{top}<div class="right">{mid}<div class="choices">{chs}</div></div></section></div></main>'
 w('child-all-done',page('child-all-done',alldone(),CSS_C,'child','en','ltr','','All done'))
 w('child-all-done-next',page('child-all-done-next',alldone(True),CSS_C+'@media (orientation:landscape) and (min-width:900px){.card.row{max-width:760px}}','child','en','ltr','','All done with Next episode'))
 body=f'<main class="screen big">{bar("Ali\'s shelf",hold=True)}<div class="stage"><div class="grid" role="list">{cells(CH)}</div></div>{pager(3,0)}</main>'
 w('child-gate-hold',page('child-gate-hold',body,CSS_C,'child','en','ltr','','Parent gate: hold the lock'))
 body=f'''<main class="screen">{bar("",av=False)}
 <div class="center" style="align-items:center"><div class="restc"><div class="sky3"><img class="s2" src="../assets/teemu/star.png" alt=""><svg viewBox="0 0 24 24" aria-hidden="true" style="width:clamp(96px,14vh,160px);height:auto"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#EFAF22"/></svg><img src="../assets/teemu/star.png" alt=""></div><img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves goodbye">
-<h1 class="ttl disp">Time for a rest</h1><p class="f" style="font-size:24px;line-height:32px;font-weight:500">The screen is resting now</p></div></div></main>'''
+<span class="zz" style="margin-left:150px;margin-top:-30px" aria-hidden="true">z</span><span class="zz b" style="margin-left:190px;margin-top:-70px" aria-hidden="true">z</span><h1 class="ttl disp">Time for a rest</h1><p class="f" style="font-size:24px;line-height:32px;font-weight:500">The screen is resting now</p></div></div></main>'''
 w('child-rest',page('child-rest',body,CSS_C,'child','en','ltr','night','Time for a rest'))
 body=f'''<main class="screen">{bar("")}
 <div class="center" style="flex-direction:column;gap:32px;align-items:center;justify-content:center"><div class="bubble"><span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--turq);flex:none;color:var(--blue-d)">{ic("adult",44,2.5)}</span><span>Ask a grown-up to add videos</span></div>
 <img src="../assets/teemu/teemu-pointing.png" alt="Teemu points at the sign" style="height:clamp(160px,36vh,360px);width:auto"></div></main>'''
 w('child-empty',page('child-empty',body,CSS_C,'child','en','ltr','','Empty shelf'))
 exec(open(HERE+'/gen_parent.py').read())
+
+exec(open(HERE+'/gen_reel.py').read())
+exec(open(HERE+'/gen_motion.py').read())

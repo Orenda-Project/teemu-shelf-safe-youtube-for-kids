@@ -34,13 +34,17 @@ Policy quotes in this plan were re-read on 2026-11-30 from https://developers.go
 >
 > Recommendation: **Option A for v1.0**, revisit with counsel and the M1-5 numbers before v1.1. Owner: [name] · Decided: [date]
 >
-> **Owner decision 2: send YouTube the written policy question in §5.6** (early pause, player removal on pause, and gating player links behind the parent gate). Until a written answer arrives, v1.0 keeps player links untouched (§5.4 option a). Owner: [name] · Sent: [date]
+> **Owner decision 2: send YouTube the written policy question in §5.6** (early pause, player removal on pause, gating player links behind the parent gate, the Shorts reel). Until a written answer arrives, v1.0 keeps player links untouched (§5.4 option a) and captures reel swipes only outside the player (§5.7). Owner: [name] · Sent: [date]
+>
+> **Decided by the owner on 2026-11-30 (built in below, not open):**
+> - **A. Shorts reel in v1.0.** Parents can add Shorts; the child watches them in a vertical swipe reel that feels like YouTube Shorts, but every Short is parent-approved, the reel always ends, and Shorts have their own limits (§4.7, §5.7).
+> - **B. Lots of animation.** A Motion feature group (§4.8), with the parent side kept quiet and nothing animated over the player.
 
 ---
 
 ## 1. Summary
 
-Teemu Shelf is a free, open-source Android app from Taleemabad. A parent pastes YouTube channel, playlist or video links, or shares them from the YouTube app. The child then sees only that approved library, as a few finite pages of big picture tiles, with Teemu the green parrot as a guide. There is no feed, no recommendations, no autoplay, no comments, no Shorts shelf and no endless scroll. Every video ends on an "All done" screen with three choices: Again, Pick another, Rest. For a source set to "Play in order", a "Next episode" button also appears, and the child must press it. Videos play through YouTube's official embedded player and the YouTube Data API, so the app stays inside YouTube's rules: no downloads, no ad blocking, no background play, nothing drawn over the player, and the player's own links left as they are. Screen pinning makes leaving the app harder; it does not make it impossible, and we say plainly what it cannot stop. There are no accounts, no ads and no analytics of our own. The parent area sits behind a PIN.
+Teemu Shelf is a free, open-source Android app from Taleemabad. A parent pastes YouTube channel, playlist or video links, or shares them from the YouTube app. The child then sees only that approved library, as a few finite pages of big picture tiles, with Teemu the green parrot as a guide, and, if the parent turns it on, a Shorts reel: the swipe-to-next reel children like, with the parent choosing every Short and setting the limits. There are no recommendations, no autoplay into unchosen videos, no comments and no endless scroll: the shelf has a last page and the reel has a last Short. Every long video ends on an "All done" screen with three choices: Again, Pick another, Rest. For a source set to "Play in order", a "Next episode" button also appears, and the child must press it. The app is animated and playful (Teemu moves, tiles and pages move), but nothing moves over the player and nothing rewards watching more. Videos play through YouTube's official embedded player and the YouTube Data API, so the app stays inside YouTube's rules: no downloads, no ad blocking, no background play, nothing drawn over the player, and the player's own links left as they are. Screen pinning makes leaving the app harder; it does not make it impossible, and we say plainly what it cannot stop. There are no accounts, no ads and no analytics of our own. The parent area sits behind a PIN.
 
 **Status line:** plan only. No code, no build, no Play listing, no API project, no tests have been run.
 
@@ -80,6 +84,7 @@ The two bands match `docs/DESIGN.md` §3. A Middle band (6 to 8) was dropped: DE
 | 13 | Overclaiming | "100% safe", "can't be bypassed" (CD §6.11) | Stated residual risks |
 | 14 | Child-data risk from cloud accounts | CD §5.13 | Nothing of ours leaves the device |
 | 15 | Manipulative design in kids' apps | Radesky 2022: about 45% of apps used lures, 46% hid exits (UI §2.5) | Finite pages, visible exits, no streaks, no guilt |
+| 16 | Children want Shorts, but YouTube's Shorts feed has no parent choice and never ends | Owner decision A; Tubely is the only competitor with an approved-only swipe feed (CD §1.13) | A reel of parent-approved Shorts with its own daily limit, a per-session count and a "That's all" end (§4.7) |
 
 ---
 
@@ -95,13 +100,14 @@ What we will never do, and why.
 6. **Never sign in to YouTube or write to it.** III.J.2.
 7. **Never collect child data ourselves.** No account, no name required, no analytics, no crash upload, no advertising ID. YouTube's player does receive data when it plays; we disclose that and do not add to it (§7.3).
 8. **Never recommend.** Only what a parent approved, in a stable order. No search box for children.
-9. **Never start the next video on its own.** No autoplay setting exists, even for parents.
-10. **Never use lures, streaks, guilt or fake urgency.** Teemu waves goodbye; he never begs (UI §2.6).
+9. **Never start the next video on its own.** On the shelf the child presses Next episode; in the reel the child swipes. No autoplay setting exists, even for parents.
+10. **Never use lures, streaks, guilt or fake urgency.** Teemu waves goodbye; he never begs (UI §2.6). Animation is for feedback and delight, never a reward for watching more.
 11. **Never claim "100% safe" or "can't escape".** We list what we cannot stop.
 12. **Never ship unvetted default content.** Packs are opt-in and vetted by named people (v1.1).
 13. **Never copy GPL code.** degipe/YouTubeWhitelist (GPL-3.0) is read for ideas only.
 14. **Never put "YouTube", "YT" or "Tube" in the app name or icon.** YouTube Branding Guidelines.
-15. **Never use another way to get YouTube data than the YouTube API Services.** III.I.14: must not "use any technology other than YouTube API Services to access or retrieve API Data". This is why RSS and scraping are not in the plan (§4.9).
+15. **Never use another way to get YouTube data than the YouTube API Services.** III.I.14: must not "use any technology other than YouTube API Services to access or retrieve API Data". This is why RSS and scraping are not in the plan (§4.11).
+16. **Never an endless reel.** The Shorts reel ends after the last approved Short or the parent's per-session count, on a "That's all" card. It does not wrap to the start unless the parent allows replay, and it never fills up with Shorts the parent did not pick.
 
 ---
 
@@ -109,7 +115,7 @@ What we will never do, and why.
 
 ### 4.0 How to read this section
 
-Ids: C child side, P parent side, L content and library, S safety, T time, A languages and accessibility, O open source and release. Each v1.0 feature gives **Sees**, **Seen in** (competitor, from CD, or "none found"), **Build** (classes, modules from §6.1, APIs, quota cost, data), **Edge cases** and **Test**. Features not in v1.0 are in §4.8 with the reason.
+Ids: C child side, P parent side, L content and library, S safety, T time, A languages and accessibility, R Shorts reel, MO motion, O open source and release. Each v1.0 feature gives **Sees**, **Seen in** (competitor, from CD, or "none found"), **Build** (classes, modules from §6.1, APIs, quota cost, data), **Edge cases** and **Test**. Features not in v1.0 are in §4.10 with the reason.
 
 Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list` cost 1 unit per call (`videos.list` quota cost confirmed on its reference page: "a quota cost of 1 unit"). `search.list` has its own bucket of 100 calls a day for the whole API project (PT §A4). One `videos.list` call takes up to 50 IDs.
 
@@ -121,8 +127,8 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | C2 | Shelf home (finite pages) | L2 | Resolve and full sync (Data API only) |
 | C3 | Source shelf with "That's all" tile | L3 | "Why can't this play" report |
 | C4 | Player with controls beside it | L4 | Daily refresh and the 30-day rule |
-| C5 | All done screen | L5 | Shorts filter |
-| C6 | Paused screen (player removed) | L6 | Pick videos |
+| C5 | All done screen | L5 | Long or Short classifier |
+| C6 | Paused screen (player removed) | L6 | Pick videos and pick Shorts |
 | C7 | Resume where you left off | L7 | Hide one video |
 | C8 | Next episode button | L8 | Made-for-Kids only (Owner decision 1) |
 | C9 | Teemu states (empty, offline, error) | L9 | Live streams excluded |
@@ -132,7 +138,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | P4 | Add by share | S3 | PIN storage and recovery |
 | P5 | Library manager | S4 | Background pause |
 | P6 | Profiles manager | S5 | Profile switch needs a grown-up |
-| P7 | Preview as child | S6 | Phone settings guide |
+| — | (P7 preview moved to v1.1) | S6 | Phone settings guide |
 | P8 | Diagnostics log the parent can share | T1 | Daily limit on playing time |
 | P9 | Export and import by file | T2 | Finish-this-video grace |
 | A1 | English and Urdu, RTL | T3 | +5 minutes from the parent |
@@ -141,6 +147,20 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | A4 | TalkBack, font scale, reduce motion, captions | O2 | API key and quota handling |
 | A5 | Old WebView fallback | O3 | Policy checklist wired to tests |
 | | | O4 | Google Play release |
+
+| Id | Shorts reel (owner decision A) | Id | Motion (owner decision B) |
+|---|---|---|---|
+| R1 | Shorts on or off per profile; long, Shorts or both | MO1 | Teemu moving states |
+| R2 | Reel entry tile on the shelf | MO2 | Tile entrance and press feedback |
+| R3 | Vertical reel with swipe and big buttons | MO3 | Page-turn between shelf pages |
+| R4 | One player at a time, end guard per Short | MO4 | Reel swipe transition |
+| R5 | Finite reel and "That's all" card | MO5 | Celebrations (finishing, resting) |
+| R6 | Shorts daily limit and per-session count | MO6 | Loading states |
+| R7 | Breathe break every N Shorts | MO7 | Quiet parent side |
+| R8 | Order: parent's order or shuffled | MO8 | Remove-animations, Less motion setting, 60 fps budget |
+| R9 | Shorts usage in the parent area | | |
+
+**What moved to make room for the reel.** The reel adds a milestone (M3b, §9). To keep v1.0 shippable, P7 (preview as child) moves to v1.1; the parent can look at the shelf through kid mode instead. If the reel spike (M1-6) shows more work than planned, the next candidates to move, in this order, are: R7 breathe break, R8 shuffle (keep the parent's order), C7 resume, L6 pick-individual-long-videos (keep pick-Shorts), and MO5 celebrations beyond Teemu's poses. The reel itself, its limits and its finite end are not candidates: without them owner decision A would ship without the controls that justify it.
 
 **Why several profiles stay in v1.0.** A one-profile app works for a single child, but most target families share one phone between two or more children of different ages. One profile would force one daily limit for all of them (the older child spends the younger one's time, which is exactly the "time limits don't hold" complaint) and one layout (a 4-year-old on the Big grid, or a 10-year-old on Little). The cost is small: the picker screen is already drawn in DESIGN.md, the data needs one join table, and S5 is one gate call. Decision: keep profiles, cap at 4.
 
@@ -169,7 +189,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Seen in:** PBS KIDS Video (tile grid), Khan Academy Kids (picture first); paging: CBeebies Playtime Island.
 - **Build:** `ShelfHomeScreen` with Compose `HorizontalPager`; `ShelfGrid.forWindow(widthDp, heightDp, ageBand)` returns columns and rows from the table. `ShelfViewModel` exposes `StateFlow<ShelfUiState>` from `LibraryRepository.observeShelf(profileId)`. Thumbnails through Coil with the disk cache cleared on the 30-day schedule (L4).
 - **Edge cases:** empty library (C9); one source (no dots or arrows); long names wrap to two lines, never truncated in Urdu; missing picture shows placeholder art; RTL mirrors the pager.
-- **Test:** Roborazzi screenshots at the five sizes, LTR and RTL; a semantics test that no child screen has a vertical scroll range.
+- **Test:** Roborazzi screenshots at the five sizes, LTR and RTL; a semantics test that no child screen except the reel has a vertical scroll range.
 
 #### C3. Source shelf
 - **Sees:** the same grid of video tiles (a 4:3 picture, a two-line title, and a length line with a clock icon under the title on screens 1000 dp tall or more only; never on the picture). No views, dates, likes or badges. The last page ends with a "That's all" tile that is one Home link (Teemu, a house icon and the words). Above 7 pages the dots become "3 / 40".
@@ -246,14 +266,10 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Test:** DAO cascade tests, UI tests.
 
 #### P6. Profiles manager
-- **Sees:** name (any word), picture, age band (Little or Big), daily limit, captions, Play in order is per source (P5). Up to 4 profiles.
+- **Sees:** name (any word), picture, age band (Little or Big), daily limit, captions, and a "Shorts" section (R1, R6 to R8). Play in order is per source (P5). Up to 4 profiles.
 - **Build:** `ProfileViewModel` over `ProfileRepository`.
 - **Edge cases:** deleting the last profile is blocked; deleting a profile deletes its usage rows.
 - **Test:** DAO and UI tests.
-
-#### P7. Preview as child
-- **Build:** the child screens with `ChildSessionMode.Preview`: no pinning, no time counted, a "Preview" label in the top band (never on the player).
-- **Test:** time is not counted in preview.
 
 #### P8. Diagnostics log
 - **Sees:** Settings → Help → "Share a problem report". The parent sees the text first, then picks where to send it (email, WhatsApp).
@@ -275,7 +291,8 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | Input | Result | Lookup (units) |
 |---|---|---|
 | `youtube.com/watch?v=ID`, `m.`, `music.youtube.com/watch?v=`, `youtu.be/ID`, `/embed/ID`, `youtube-nocookie.com/embed/ID`, `/live/ID`, bare 11-character ID | Video | `videos.list` (1 per 50) |
-| `/shorts/ID` | Video, only after the parent confirms "This is a Short. Add it anyway?" (default No) | same |
+| `/shorts/ID`, `youtube.com/shorts/ID?feature=share`, `m.youtube.com/shorts/ID` | Video with kind SHORT (goes to the reel of the chosen profiles) | same |
+| `/@handle/shorts`, `/channel/UC…/shorts` | Channel, with "Shorts" preselected in the kinds choice (L5) | `channels.list` (1) |
 | `watch?v=ID&list=PL…` | ask: this video or the whole playlist | — |
 | `/playlist?list=PL…` (also `OL`, `UU`) | Playlist | `playlists.list` (1) |
 | `list=RD…`, `LL`, `WL` | refused: personal or automatic list | — |
@@ -291,17 +308,17 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Seen in:** Kivvie, Tubely (auto-sync). The fix for Streamu's "300+ videos but only 5".
 - **Build:** `core:network` `YouTubeDataApi` (Retrofit) and `core:data` `SourceSyncer`:
   1. `channels.list part=snippet,contentDetails,status,statistics` (1). Store title, thumbnail, `status.madeForKids`, `statistics.videoCount`, and `contentDetails.relatedPlaylists.uploads` ("The ID of the playlist that contains the channel's uploaded videos", channels resource page).
-  2. Choose the list: the uploads playlist; or, if spike M1-3 passes, the undocumented long-form list `UULF…` (L5).
+  2. Choose the lists by the source's kinds (L5): for "long videos" the uploads playlist, or the undocumented long-form list `UULF…` if spike M1-3 passes; for "Shorts" the undocumented Shorts list `UUSH…` if M1-3 passes, otherwise the uploads playlist classified by L5. "Both" walks the uploads playlist once and classifies.
   3. `playlistItems.list part=contentDetails maxResults=50`, following `nextPageToken` (1 per page).
   4. `videos.list part=snippet,contentDetails,status,player maxHeight=1080` for each 50 new IDs (1 per call). Store `status.embeddable`, `status.madeForKids`, `status.privacyStatus`, `contentDetails.duration`, `contentDetails.regionRestriction`, `snippet.liveBroadcastContent`, title, thumbnail URL, and `player.embedWidth`/`player.embedHeight` (returned "only ... if the request specified a value for the maxHeight and/or maxWidth parameters and the video's aspect ratio is known", videos resource page).
-  5. Compute `video.status` (PLAYABLE, NOT_EMBEDDABLE, PRIVATE, REMOVED, LIVE_OR_UPCOMING, REGION_BLOCKED, SHORT_HIDDEN, NOT_MADE_FOR_KIDS, NEEDS_REFRESH, PLAY_ERROR).
+  5. Compute `video.kind` (LONG or SHORT, L5) and `video.status` (PLAYABLE, NOT_EMBEDDABLE, PRIVATE, REMOVED, LIVE_OR_UPCOMING, REGION_BLOCKED, KIND_NOT_CHOSEN, NOT_MADE_FOR_KIDS, NEEDS_REFRESH, PLAY_ERROR).
   - First sync walks at most the newest 2,000 items of a channel (40 + 40 = 80 units); the parent sees "Showing the newest 2,000 of 14,212".
   - A 500-video channel costs 1 + 10 + 10 = 21 units.
 - **Edge cases:** deleted or private playlist items (REMOVED); one video in several sources (one `video` row); 403 `quotaExceeded` (stop, keep the page token, resume after midnight Pacific); `madeForKids` absent (treated as not made for kids).
 - **Test:** MockWebServer fixtures recorded from real responses (key stripped) for a small channel, a 2,000+ channel, a playlist with deleted items and a channel with Shorts.
 
 #### L3. "Why can't this play" report
-- **Sees:** "312 found. 290 can play. 9: the owner does not allow apps. 6: Shorts, hidden. 4: private or removed. 2: live. 1: not in your country." Each line opens the list.
+- **Sees:** "312 found. 240 long videos and 50 Shorts can play. 9: the owner does not allow apps. 6: Shorts, not chosen for this source. 4: private or removed. 2: live. 1: not in your country." Each line opens the list.
 - **Seen in:** none found.
 - **Build:** a `GROUP BY status` query. Region check uses `Locale.getDefault().country`. Play errors seen in C4 update the status, because `embeddable` does not guarantee playback (videos resource page: playback "may still be blocked").
 - **Test:** count query test; screenshot.
@@ -318,15 +335,20 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **After 30 days offline:** watching needs the internet anyway, so the child loses nothing they could have played. The shelf shows the sources with placeholder art and the parent's own label if set (parent data, not API data); tiles of videos are hidden until refreshed. As soon as the phone is online, opening the app runs the refresh as expedited work and the shelf fills within about a minute; tapping a stale source triggers a refresh of that source first (2 to 3 units). Whether an ID the parent typed in (not one returned by the API) is API data is not answered by the text [to confirm, policy question to YouTube]; we keep all IDs and refresh them, which is safe either way.
 - **Test:** WorkManager `TestListenableWorkerBuilder` with a fake clock and fake API; test that nothing older than 30 days survives.
 
-#### L5. Shorts filter
-- **Sees:** "Include Shorts" per channel, off by default. Never a Shorts row or swipe mode.
-- **Seen in:** Kivvie (hides 3 minutes or less), Channel Lab, CapiBrowser.
-- **Build:** spike M1-3 tests the undocumented `UULF` list on 5 channels. If it passes, it is used for channel walks. If it fails, the documented check is the primary filter: a video is treated as a Short when `player.embedHeight > player.embedWidth` (vertical) and its duration is 180 s or less [to confirm the 180 s Shorts limit in M1-3]. Both values come from the same `videos.list` call, so the check costs nothing extra.
-- **Edge cases:** a short vertical clip that is not a Short (shown under "Shorts, hidden" with "Show this one").
-- **Test:** unit tests of the rule; M1-3 results.
+#### L5. Long or Short classifier
+- **Sees:** when adding a channel or playlist, "What to take from this channel: Long videos · Shorts · Both" (default: long videos; Shorts preselected when the link ended in `/shorts`). Long videos go to the shelf, Shorts to the reel. The report (L3) shows both counts.
+- **Seen in:** Kivvie hides videos of 3 minutes or less; Tubely mixes Shorts into its swipe feed. A per-source choice: none found.
+- **Build:** `core:domain` `VideoKindClassifier` returns LONG or SHORT, in this order of evidence:
+  1. the parent pasted a `/shorts/ID` link → SHORT;
+  2. the video came from the channel's `UUSH…` list → SHORT, or from its `UULF…` list → LONG (only if spike M1-3 shows both lists are complete on 5 channels; both are community-documented, not in Google's docs);
+  3. otherwise the documented check from the same `videos.list` call (no extra quota): `player.embedHeight > player.embedWidth` (vertical) and duration of 180 s or less → SHORT; anything else → LONG [to confirm the 180 s Shorts limit in M1-3].
+  - Unknown aspect ratio (the API omits the embed size when "the video's aspect ratio is" not known) → LONG, so it plays in the normal player.
+- **Quota for a channel's Shorts:** with `UUSH`, a channel with 300 Shorts costs 1 (resolve) + 6 (list pages) + 6 (`videos.list`) = 13 units. Without `UUSH`, the whole uploads list must be walked and classified: a channel of 1,000 uploads costs 1 + 20 + 20 = 41 units even if the parent wants only its Shorts.
+- **Edge cases:** a short vertical clip that is not a Short (it goes to the reel; the parent can move it to the shelf with "Show as a long video"); a long vertical video over 180 s (LONG, plays in the normal player, letterboxed).
+- **Test:** table tests of the classifier; M1-3 results on 5 channels.
 
-#### L6. Pick videos
-- **Build:** `Source.mode = PICKED`; `source_video.picked`. New uploads do not appear unless ticked. Answers degipe's "whitelisting a channel exposes all its videos" (VidCove Strict Mode does this).
+#### L6. Pick videos and pick Shorts
+- **Build:** `Source.mode = PICKED`; `source_video.picked`. New uploads do not appear unless ticked. The same list has a "Shorts" tab, so a parent can tick single Shorts from a channel instead of taking all of them. Answers degipe's "whitelisting a channel exposes all its videos" (VidCove Strict Mode does this).
 
 #### L7. Hide one video
 - **Build:** `source_video.hidden`; also excluded from the S1 approved set.
@@ -411,7 +433,70 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 - **Sees:** if the Android System WebView is missing, disabled or older than the minimum, the child sees "Ask a grown-up"; the parent sees "Update Android System WebView" with a Play Store link. No other player is used, because only the official embed is allowed.
 - **Build:** `core:platform` `WebViewCheck` with `WebViewCompat.getCurrentWebViewPackage()` at start and before each player. The minimum version is set from the oldest WebView that passes M1-1 [to confirm in M1-1].
 
-### 4.7 Open source and release
+### 4.7 Shorts reel (owner decision A)
+
+**The trade-off, stated once.** Short-form swipe feeds are the format most often linked to compulsive use. A 2026 systematic review of 23 studies on short-video addiction in adolescents and young adults found attention and self-control the most affected areas (Bath Spa University research repository, researchspace.bathspa.ac.uk/17592); a 2026 review in *European Child & Adolescent Psychiatry* treats the platform design itself as the exposure and separates three features: personalised algorithmic curation, infinite scroll and rapidity (link.springer.com/article/10.1007/s00787-026-03083-7). Evidence for children under about 12 is thin and some of it is preprint, and none of it tested a parent-curated, finite reel. Hiniker 2018 (preschoolers "overwhelmingly tempted" by an automatic next video) and Radesky 2022 (lures, hard exits) point the same way (UI §2.5). Our reel removes two of the three named features (no algorithm: only parent-approved Shorts; no infinite scroll: a finite reel with a "That's all" end) and caps the third (rapidity) with a session count, a separate daily limit, an optional breathe break and a rest gap between sessions. That is what makes it different from YouTube Shorts, and it is why those controls cannot be cut from v1.0. It remains the riskiest feature in the app (R20).
+
+#### R1. Shorts per profile
+- **Sees:** in the profile, a "Shorts" section: Shorts off or on (default **off**; the parent turns it on per child), and the limits in R5 to R8.
+- **Build:** `profile.shortsEnabled`. With it off, the reel tile is hidden and Shorts are never played for that profile, even if a source has Shorts.
+- **Test:** UI test that the reel tile is absent when off.
+
+#### R2. Reel entry
+- **Sees:** a "Shorts" tile, always the first tile of shelf page 1, with Teemu and a vertical-phone picture. During a rest gap (R5) it shows a sleeping moon and does not open. No counter, no "new" badge.
+- **Build:** `ShelfViewModel` adds a `ShelfItem.Reel` when `shortsEnabled` and at least one playable Short exists.
+
+#### R3. The reel screen
+- **Sees:** one Short at a time, tall, in YouTube's player. Swipe up for the next, down for the previous, as in YouTube Shorts, but in v1.0 the swipe starts in the band below the player (or the side gutters on a tablet), not on the video itself (§5.7); big round Next (down arrow) and Previous buttons in the band below the player; Back to shelf and the "Grown-ups" lock in the band above. Nothing is drawn on the player. The playback design and its policy reasoning are in §5.7.
+- **Seen in:** Tubely ("TikTok-style swipe feed", approved videos only, CD §1.13). YouTube Shorts itself (no parent choice).
+- **Build:** `feature:reel` `ReelScreen` (Compose `VerticalPager`), `ReelViewModel`, and the pure `ReelSession` in `core:domain` (§6.5). One `PlayerHost` exists at a time, on the settled page only (§5.7).
+- **Test:** UI tests with `FakePlayerBridge`: swipe in a band moves one page; a drag that starts on the player does not move the pager; only one `PlayerHost` is ever composed.
+
+#### R4. Start and end of each Short
+- **Sees:** when a swipe or button press settles on a new Short, it starts playing (the child's swipe is the user action). When it ends, the player is removed and the Short's thumbnail shows with "Watch again" and a "Swipe for the next one" hint. It does not loop and does not move on by itself.
+- **Build:** the existing end guard (§5.2) per Short. Looping (as YouTube Shorts does) is not in v1.0: it would need `seekTo(0)` at the guard and makes one Short play without end; a parent option "Loop each Short up to 3 times" is listed for v1.1 (§4.10).
+
+#### R5. A finite reel
+- **Sees:** the reel holds the profile's approved Shorts in R8 order, cut to the parent's per-session count (default 10; 3 to 30, or "all approved"). After the last one, a "That's all" card with Teemu waving, Back to shelf and Rest. It never wraps to the first Short unless the parent turned on "Allow watching the reel again", and then the session count still applies. After a session ends, the reel tile rests for a gap the parent sets (default 30 minutes, 0 to 120).
+- **Build:** `ReelSession` builds the list once when the reel opens (no new Shorts appear mid-session); `daily_usage.lastReelEndAt` drives the rest gap.
+- **Test:** `ReelSession` tests: the end card after N, no wrap without replay, gap respected across app restarts.
+
+#### R6. Shorts daily limit and session count
+- **Sees:** "Shorts each day: 15 minutes" (default; 5 to 60, or no separate limit). Shorts time also counts toward the child's overall daily limit (T1). When Shorts time runs out mid-Short, the Short finishes if under the T2 grace, then "That's all for Shorts today" and the shelf stays open for long videos if overall time remains.
+- **Build:** `UsageMeter` keeps `shortsSeconds` and `shortsCount` beside `playedSeconds` in `daily_usage`.
+- **Test:** fake-clock tests for both limits together.
+
+#### R7. Breathe break
+- **Sees:** optional (default off; parent picks every 3, 5 or 10 Shorts): after that many Shorts, the player is removed and a 20-second "Breathe with Teemu" screen plays (Teemu breathes in and out, MO1). It cannot be skipped by the child; the gate skips it.
+- **Seen in:** TinyTuber (automatic stretch breaks).
+
+#### R8. Order
+- **Sees:** the parent chooses "My order" (the order of sources in the library, then each source's order) or "Shuffle". Shuffle reorders only approved Shorts, once per session, with a stored seed so swiping back shows the same Short. It is not a recommendation: nothing is ranked by what the child watched.
+
+#### R9. Shorts usage for the parent
+- **Sees:** in the profile screen, today's Shorts minutes and count, and the last 7 days as a plain list. Stored on the phone only (`daily_usage`), deleted after 8 days.
+
+#### Made-for-Kids and Shorts
+With Owner decision 1 Option A, a Short plays only if `status.madeForKids` is true. Channels marked made for kids mark all their uploads, Shorts included, so Shorts from those channels pass. Many popular children's Shorts come from creators who did not mark them, so Option A will probably exclude a larger share of Shorts than of long learning videos; we have no number. Spike M1-5 measures it on the same 20 channels plus 10 Shorts-heavy children's channels and reports the made-for-kids share separately for long videos and Shorts.
+
+### 4.8 Motion (owner decision B)
+
+**Calm design and motion.** The research says no pulsing lures, no sparkle at decision points and few moving things (UI §2.6, §11.6), and DESIGN.md §4.5 follows it. Owner decision B asks for lots of animation. We reconcile them this way: motion is for feedback, transitions and delight at natural moments; it never pulls the child back, never sits on a choice to tip it, and never rewards watching more (no animation grows with the number of videos watched, no reel streaks). DESIGN.md's motion rules (§4.5, §7) need to be rewritten to match this section.
+
+| Id | What the child sees | How |
+|---|---|---|
+| MO1 | Teemu moves: waves hello when the shelf opens, points at the empty-shelf bubble, celebrates on All done, breathes in the R7 break, gets sleepy on Rest | Today the repo has only still poses (waving, pointing, presenting, standing with a book; no sleeping or celebrating pose). With stills: cross-fade between poses (`AnimatedContent`), and whole-figure transforms through `graphicsLayer` (a 2-3 dp bob, a small tilt, squash-and-stretch scale on a hop). Real animated states need rigged art: Lottie (`lottie-compose`, Apache-2.0, renders locally) is preferred; Rive (`rive-android`, MIT) if the brand team works in Rive. **Dependency: animated Teemu assets** (greeting, pointing, celebrating, breathing, sleepy) from the brand team. Owner: [name] |
+| MO2 | Tiles drop in with a short stagger when a page appears; a tile squashes slightly when pressed | `animateFloatAsState` for press scale (1.0 → 0.95, 100 ms); entrance with `Animatable` per tile, 30 ms stagger, 200 ms, max 9 tiles |
+| MO3 | Shelf pages turn with a slight tilt and depth, not a flat slide | `HorizontalPager` with `graphicsLayer` driven by `pagerState.getOffsetDistanceInPages(page)` (scale 0.92 to 1, rotationY up to 8°); mirrored in RTL |
+| MO4 | Reel swipe: the next Short's thumbnail slides up while the current one slides away, like Shorts | `VerticalPager` page offset; the player is released when the drag starts and only thumbnails move (§5.7), so nothing animates over a live player |
+| MO5 | Small celebrations: Teemu hops and a short burst of stars on All done; a gentle wave goodbye when the child picks Rest (the biggest moment is for stopping, not for watching) | A `Canvas` particle burst, at most 24 particles, 1.2 s, once; never on the reel's per-Short end, never scaled by count |
+| MO6 | Loading: Teemu "thinking" bob in the control band while the player loads; tiles fade in as pictures arrive | Infinite transition only while loading, stops on ready; no shimmer over pictures |
+| MO7 | Parent side stays quiet | Standard Material motion only (screen transitions, ripples); no Teemu animation, no particles |
+| MO8 | Respect for motion settings and slow phones | System "Remove animations" (`Settings.Global.ANIMATOR_DURATION_SCALE` = 0) turns every animation into an instant change or a 100 ms fade; a parent setting "Less motion" does the same for the child side; `ActivityManager.isLowRamDevice()` turns off MO2 stagger and MO5 particles. **Budget:** 60 fps target on the shelf, paging and reel swipe; a Macrobenchmark `FrameTimingMetric` test on a low-end phone must show 90th-percentile frame time under 16.7 ms and 99th under 33 ms [targets, not measured] |
+
+Rule for every item: no animated view is ever drawn inside the player's rectangle while the player exists, and the player itself is never animated (scaled, faded or rotated) while it plays.
+
+### 4.9 Open source and release
 
 #### O1. Repo and contributor docs
 - MIT `LICENSE`, `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue templates. Licences checked at build time with `app.cash.licensee`; an in-app licences screen from a generated list. Google's `oss-licenses-plugin` is not used because it brings in Play services.
@@ -425,7 +510,7 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 #### O4. Google Play release
 - §7 and §8.6.
 
-### 4.8 Moved out of v1.0
+### 4.10 Moved out of v1.0
 
 | Feature | Release | Why moved |
 |---|---|---|
@@ -445,13 +530,17 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | Activity summary and optional history | v1.1 | Daily totals already exist for T1 |
 | Break reminder, limit on Again | v1.1 | Calm extras |
 | New uploads wait for review | v1.1 | L6 covers strict parents |
-| Today's set (finite daily queue) | later | Calm alternative to a feed |
+| Preview as child (P7) | v1.1 | Made room for the reel; the parent can open kid mode to look |
+| Loop each Short up to 3 times | v1.1, parent option | YouTube Shorts loops; v1.0 stops each Short on "Watch again" (R4) |
+| Swiping on the player itself in the reel | only after a written answer from YouTube | May count as blocking player functionality (§5.7) |
+| Animated Teemu (Lottie or Rive) | when the brand team delivers rigged art | v1.0 animates the still poses (MO1) |
+| Today's set (finite daily queue) | later | Another calm way to watch a short list |
 | RSS refresh optimisation | later, only with a written policy answer | Unofficial feed; III.I.14 forbids "any technology other than YouTube API Services to access or retrieve API Data" |
 | Remote management (encrypted sync, PT §E.2) | later | No backend in v1.0 |
 | Taleemabad-owned offline lessons | later | Separate content and player |
 | F-Droid, Android TV, iOS | later | |
 
-### 4.9 Rejected, and why
+### 4.11 Rejected, and why
 
 | Idea | Who does it | Why rejected | Calm alternative |
 |---|---|---|---|
@@ -462,12 +551,13 @@ Quota: `channels.list`, `playlists.list`, `playlistItems.list` and `videos.list`
 | Background or audio-only play | — | III.I.9 | None |
 | Piped, Invidious, NewPipe, youtube_explode, RSS or page scraping as a data source | dreygur, KidTube, degipe's research | III.I.14; API ToS | Data API only |
 | Patching the YouTube Kids app | titaniumgui | Legal risk | None |
-| Swipe reel feed of approved videos | Tubely | **For:** content is approved; children know the gesture. **Against:** the harm is the format. A swipe that always yields one more is the endless scroll this app removes. Hiniker 2018: preschoolers "overwhelmingly tempted" to keep watching when the next video starts by itself; a swipe puts the next video one flick away with no stopping cue. Radesky 2022: lures and hard exits are common. **Decision:** rejected. | Finite pages, All done after every video, Next episode button, Today's set later |
+| An endless or algorithmic reel (YouTube Shorts as it is) | YouTube, Tubely's feed has no stated end | The two design features most linked to compulsive use: personalised curation and infinite scroll (§4.7) | The finite, parent-approved reel (R3 to R8) |
+| Shorts that start the next one by themselves, or loop without end | YouTube Shorts | Principle 9; Hiniker 2018 | The child swipes; each Short ends on "Watch again" (R4) |
 | Autoplay setting | PBS Kids | Principle 9 | Next episode button |
 | Search or browsing for the child | YouTube Kids, Visor, degipe | Opens all of YouTube | Request list (v1.1) |
 | Parent search in the app | WatchSafe, FamilyTube | `search.list` 100 calls a day for the whole project | Share from YouTube (P4) |
 | Streaks, gems, earn-time | CapiBrowser, WYKY | Lures | Daily limit with a kind ending |
-| Cloud AI safety score | TinyTuber, WhitelistVideo | Sends data off device; false alarms | Preview (P7), Made-for-Kids only (L8), vetted packs later |
+| Cloud AI safety score | TinyTuber, WhitelistVideo | Sends data off device; false alarms | Made-for-Kids only (L8), pick videos (L6), vetted packs later |
 | Accounts and cloud sync | Streamu, Kivvie | Friction; child-data duties | File export (P9) |
 | "100% safe" claims | Safe Vision | Untrue | Stated residual risks |
 | Default channel list switched on | Safe Vision, Channel Lab | Parents must choose | Opt-in vetted packs (v1.1) |
@@ -500,7 +590,7 @@ The player is disposable: one `YouTubePlayerView` plays one video once, then is 
 5. Backstop: if `onStateChange(ENDED)` comes first (a missed tick, a seek), release at once and show All done. The end grid may be visible for the time between ENDED and release; M1-2 measures it.
 6. Clear the resume point.
 
-Pausing one second early is a judgement: it costs at most one second of content and means the end grid is not drawn in the normal case. IFrame docs warn that `stopVideo` "could put the player into any not-playing state", so we never rely on it. With Owner decision 1 Option A every playable video is made for kids, where YouTube says creator end screens are not available.
+Pausing one second early is a judgement: it costs at most one second of content and means the end grid is not drawn in the normal case. IFrame docs warn that `stopVideo` "could put the player into any not-playing state", so we never rely on it. With Owner decision 1 Option A every playable video is made for kids, where YouTube says creator end screens are not available. Shorts in the reel use the same guard (§5.7).
 
 ### 5.3 Pause
 
@@ -546,7 +636,41 @@ On `PAUSED` (from our button or a tap on the player): wait 300 ms, save the posi
 | Referer | RMF; IFrame error 153 | Library sets `origin` and base URL to `https://<package>` |
 | III.I.9 background | Developer Policies | Release in `onStop` |
 
-**Question to send to YouTube API support (Owner decision 2):** "Our child-directed app (1) pauses the embedded player one second before the end and destroys it, then shows its own screen; (2) destroys the player when it is paused and recreates it on resume; (3) would like to send taps on player links to a parent PIN screen before opening them. Are (1), (2) and (3) consistent with III.I.4, III.I.6 and the Required Minimum Functionality?" Until answered, (1) and (2) ship because they use only documented calls; (3) does not ship. The same text goes into the audit form (§6.8).
+**Question to send to YouTube API support (Owner decision 2):** "Our child-directed app (1) pauses the embedded player one second before the end and destroys it, then shows its own screen; (2) destroys the player when it is paused and recreates it on resume; (3) would like to send taps on player links to a parent PIN screen before opening them; (4) shows parent-approved Shorts in a vertical pager, one embedded player at a time, started when the child swipes to it, and would like to capture vertical swipes that start on the player (taps still reach the player); (5) offers this finite, parent-chosen Shorts reel alongside a library of long videos. Are (1) to (4) consistent with III.I.4, III.I.6 and the Required Minimum Functionality, and is (5) acceptable under III.I.1?" Until answered, (1), (2) and the reel with swipes outside the player ship because they use only documented calls and touch nothing on the player; (3) and the swipe-on-player part of (4) do not ship. The same text goes into the audit form (§6.8).
+
+### 5.7 Shorts in the reel
+
+**Policy constraints, re-read for the reel.**
+- No overlays: nothing of ours in front of any part of the player (RMF). The reel's page indicator, buttons and Teemu sit in bands.
+- No change to the player (III.I.6, RMF): documented parameters and calls only.
+- One player: RMF says a page "must not have more than one autoplaying YouTube player at a time". We go further: one player exists at all, on the settled page.
+- Size: the viewport "must be at least 200px by 200px" (RMF).
+- Visibility: an app "must not initiate an automatic playback until the player is visible", and playback should start only when more than half of the player is visible (RMF).
+- III.I.1: clients must not "use YouTube API Services to create, offer, or act as a substitute for, or substantially similar service to" YouTube, which the policy explains as recreating YouTube's core experiences without significant independent value. A reel that feels like Shorts comes close to this line. Our independent value is the parent's choice of every Short, the limits and the finite end; we still ask in writing (question 5).
+
+**Layout.** The player is the largest 9:16 rectangle that fits between a top band (Back, title, "Grown-ups" lock; 64 to 72 dp) and a bottom band (Previous and Next, 64 to 96 dp round buttons, plus the 48 dp safe area) after system insets. On a 412x915 phone that is about 340x605 dp; on a 360x640 phone about 230x410 dp, above the 200x200 minimum. A true full-height 9:16 player is therefore not possible with our controls outside it; the reel is tall, not full-screen. On landscape tablets the 9:16 player sits in the centre and the bands become wide side gutters, which are natural swipe areas.
+
+**Where the swipe is captured.** The WebView takes every touch that lands on the player.
+
+| Option | How | Policy | Feel | Decision |
+|---|---|---|---|---|
+| (i) Swipe zones and buttons outside the player | `VerticalPager` with its own drag on the bands and gutters only (`userScrollEnabled = false`, our `pointerInput` on the band areas calls `animateScrollToPage`); Next and Previous buttons | Touches nothing on the player | Close to Shorts on tablets (wide gutters); on phones the child swipes in the bottom band or taps Next | **v1.0** |
+| (ii) Pager pages contain the player and rely on nested scrolling | Drag reaches the pager only if the WebView passes it up | Touches nothing | Like Shorts, if it works | Android's WebView does not take part in nested scrolling for a page that does not scroll, so drags on the player probably never reach the pager [to confirm in M1-6] |
+| (iii) Intercept vertical drags over the player after the touch slop; taps still go through | A parent `pointerInput` in the `Initial` pass consumes vertical drags past the slop; the WebView receives a cancel | III.I.6 bans blocking "any portion or functionality of a YouTube player". With `controls=0` a vertical drag does nothing in the player [to confirm in M1-6], so nothing visible is blocked, but input over the player is intercepted. Grey area | Same as Shorts | Built behind a flag, **off**; turned on only after a written yes to question 4 |
+
+**Starting the next Short.** The child's swipe or button press is a user action, and the new page is fully visible once it settles, so the next Short starts on settle: `cueVideo(id, 0)` then `play()`. This is not autoplay in the sense of principle 9: nothing starts without the child moving to it.
+
+**One player at a time.** When a drag or button press starts, the current Short is paused and the player released, so the moving pages show only our thumbnails (MO4). On settle, the player is attached to the new page. To save time on slow phones, `ReelPlayerPool` keeps a single `YouTubePlayerView` and moves it between page containers (detach from one, attach to the next, `cueVideo` the new ID) instead of creating a new WebView per Short [M1-6 measures both]. A debug-build assertion fails if two player views are ever attached.
+
+**When a Short ends.** YouTube's own app loops Shorts; the IFrame player shows its end screen instead. We use the end guard (§5.2) for every Short: pause one second before the end, release, show the Short's thumbnail with "Watch again" and the swipe hint. We do not use the `loop` parameter (it has "limited support in IFrame embeds" and needs a `playlist` parameter, PT §A2) and do not loop with `seekTo(0)` in v1.0. The S1 guard and pause rules (§5.3) apply unchanged.
+
+**Unknowns for spike M1-6, with exit tests.**
+1. A Short's ID plays in the embed with privacy-enhanced mode, and a vertical video fills a 9:16 player without bars. Exit: recordings of 10 Shorts on 2 phones.
+2. Time from page settle to the first frame, creating a new player versus moving one view. Exit: median under 1.5 s on the low-end phone with the chosen method [target].
+3. Whether a vertical drag that starts on the player reaches the pager without interception (option ii), and whether a vertical drag does anything in the player with `controls=0` (for question 4). Exit: yes or no, with a recording.
+4. What the player shows at a Short's natural end, and that the guard prevents it on 20 Shorts. Exit: no end grid visible on any of the 20, or the measured window recorded.
+5. `UUSH` and `UULF` completeness on 5 channels against the classifier (L5). Exit: counts match within the reasons the classifier lists.
+6. Never two players: exit is a 30-minute swipe test with the debug assertion on and zero failures.
 
 ---
 
@@ -554,19 +678,20 @@ On `PAUSED` (from our button or a tap on the player): wait 300 ms, save the posi
 
 The structure follows the Now in Android architecture guide: a data layer with Room as the single source of truth, repositories that expose `Flow`, ViewModels that expose one `UiState` per screen, unidirectional data flow, and fakes instead of mocks in tests.
 
-### 6.1 Modules (10 for v1.0)
+### 6.1 Modules (11 for v1.0)
 
 | Module | What it holds | Why it is a separate module |
 |---|---|---|
 | `app` | `MainActivity`, `ShareReceiverActivity`, navigation graph, Hilt graph, manifest | The only module that knows every other module |
-| `feature:child` | Child screens, their ViewModels, `PlaybackSession` (the pure playback state machine) | Child UI changes without touching parent code; `PlaybackSession` belongs to the one screen that plays video |
+| `feature:child` | Child shelf and long-video screens and their ViewModels | Child UI changes without touching parent code |
+| `feature:reel` | `ReelScreen`, `ReelViewModel`, the reel's end card and breathe screen | The reel has its own gestures, pager and limits; keeping it apart lets it be switched off or moved without touching the shelf |
 | `feature:parent` | Parent screens and ViewModels (onboarding, gate, library, add link, profiles, settings, export) | Separate room, separate rules (scrolling allowed, standard Material) |
-| `core:domain` | Model types (`Profile`, `Source`, `Video`, `ParsedLink`), `LinkParser`, `UsageMeter`, `PinHasher`, quota arithmetic | Pure Kotlin, no Android: fast JVM tests, can move to Kotlin Multiplatform |
+| `core:domain` | Model types (`Profile`, `Source`, `Video`, `VideoKind`, `ParsedLink`), `LinkParser`, `VideoKindClassifier`, `PlaybackSession` and `ReelSession` (pure state machines), `UsageMeter`, `PinHasher`, quota arithmetic | Pure Kotlin, no Android: fast JVM tests, can move to Kotlin Multiplatform |
 | `core:data` | Repository interfaces and implementations, Room database, DataStore, `SourceSyncer`, `RefreshWorker` | The single owner of persistence; features never see Room or the network |
 | `core:network` | `YouTubeDataApi` (Retrofit), DTOs, `ApiKeyProvider` | The only module with Retrofit and the API key; tested with recorded fixtures |
-| `core:player` | `PlayerBridge` interface, `AytpPlayerBridge` (the only code that imports android-youtube-player), `PlayerHost` composable | Keeps the third-party player behind one interface so everything else runs on a fake |
+| `core:player` | `PlayerBridge` interface, `AytpPlayerBridge` (the only code that imports android-youtube-player), `PlayerHost` composable, `ReelPlayerPool` (keeps the one player view and moves it between reel pages) | Keeps the third-party player behind one interface so everything else runs on a fake |
 | `core:platform` | `LockTaskController`, `WebViewCheck`, `DiagnosticsLog`, file share helpers | Android system calls behind interfaces, so features use fakes in tests |
-| `core:designsystem` | Theme and tokens from DESIGN.md, fonts, Teemu art, shared components | One place for the look |
+| `core:designsystem` | Theme and tokens from DESIGN.md, fonts, Teemu art and its motion (`TeemuFigure`), shared components and motion specs (MO1 to MO8), the `LocalMotionLevel` that "Remove animations" and "Less motion" set | One place for the look |
 | `core:testing` | Fakes for every interface above, test fixtures, test rules | Shared by all test source sets; never in the release build |
 
 ### 6.2 Dependency rules
@@ -575,6 +700,12 @@ The structure follows the Now in Android architecture guide: a data layer with R
 graph TD
   app --> fchild[feature:child]
   app --> fparent[feature:parent]
+  app --> freel[feature:reel]
+  freel --> data
+  freel --> player
+  freel --> platform
+  freel --> ds
+  freel --> domain
   fchild --> data[core:data]
   fchild --> player[core:player]
   fchild --> platform[core:platform]
@@ -626,20 +757,20 @@ Times are epoch milliseconds unless named `dayKey`.
 
 | Table | Fields |
 |---|---|
-| `profile` | `id` PK, `name` (any word), `avatarKey`, `ageBand` (LITTLE, BIG), `dailyLimitMinutes` (null = none), `graceMinutes` (default 5), `captionsOn`, `sortIndex`, `createdAt` |
-| `source` | `id` PK, `type` (CHANNEL, PLAYLIST, VIDEO_GROUP), `youtubeId`, `listId` (list actually walked), `originalUrl`, `mode` (ALL, PICKED), `includeShorts`, `autoAddNew`, `playInOrder`, `sortOrder` (NEWEST, OLDEST, PLAYLIST), `label` (parent's own name, optional), `apiTitle`, `apiThumbUrl`, `apiMadeForKids`, `apiVideoCount`, `apiFetchedAt`, `pendingPageToken`, `syncState` (OK, SYNCING, PAUSED_QUOTA, ERROR), `lastError`, `addedAt` |
+| `profile` | `id` PK, `name` (any word), `avatarKey`, `ageBand` (LITTLE, BIG), `dailyLimitMinutes` (null = none), `graceMinutes` (default 5), `captionsOn`, `shortsEnabled` (default false), `shortsDailyLimitMinutes` (default 15, null = none), `shortsPerSession` (default 10, null = all), `shortsRestGapMinutes` (default 30), `shortsBreakEvery` (null = off), `shortsOrder` (PARENT, SHUFFLE), `reelReplayAllowed` (default false), `sortIndex`, `createdAt` |
+| `source` | `id` PK, `type` (CHANNEL, PLAYLIST, VIDEO_GROUP), `youtubeId`, `listId` (list actually walked), `originalUrl`, `mode` (ALL, PICKED), `kinds` (LONG, SHORT, BOTH), `autoAddNew`, `playInOrder`, `sortOrder` (NEWEST, OLDEST, PLAYLIST), `label` (parent's own name, optional), `apiTitle`, `apiThumbUrl`, `apiMadeForKids`, `apiVideoCount`, `apiFetchedAt`, `pendingPageToken`, `syncState` (OK, SYNCING, PAUSED_QUOTA, ERROR), `lastError`, `addedAt` |
 | `profile_source` | `profileId`, `sourceId` (PK pair), `position`; cascade delete |
-| `video` | `videoId` PK, `title`, `channelId`, `thumbUrl`, `durationSec`, `madeForKids`, `embeddable`, `privacyStatus`, `liveBroadcastContent`, `regionAllowed`, `regionBlocked`, `embedWidth`, `embedHeight`, `status` (see L2), `lastErrorCode`, `fetchedAt` |
+| `video` | `videoId` PK, `title`, `channelId`, `thumbUrl`, `durationSec`, `madeForKids`, `embeddable`, `privacyStatus`, `liveBroadcastContent`, `regionAllowed`, `regionBlocked`, `embedWidth`, `embedHeight`, `kind` (LONG, SHORT), `kindOverride` (parent's "Show as a long video"), `status` (see L2), `lastErrorCode`, `fetchedAt` |
 | `source_video` | `sourceId`, `videoId` (PK pair), `position`, `publishedAt`, `picked`, `hidden`, `firstSeenAt` |
 | `playback_resume` | `profileId`, `videoId` (PK pair), `positionSec`, `updatedAt` |
-| `daily_usage` | `profileId`, `dayKey` (PK pair), `playedSeconds`, `extraSeconds`, `updatedAt`; rows older than 8 days deleted |
+| `daily_usage` | `profileId`, `dayKey` (PK pair), `playedSeconds`, `extraSeconds`, `shortsSeconds`, `shortsCount`, `lastReelEndAt`, `updatedAt`; rows older than 8 days deleted |
 | `sync_run` | `id`, `startedAt`, `finishedAt`, `unitsUsed`, `result`; kept 30 days |
 | `quota_ledger` | `pacificDayKey` PK, `unitsUsed` |
 | `pending_link` | `id`, `rawText`, `profileIds`, `createdAt` |
 
 Fields prefixed `api` and the `video` metadata columns are API data under the 30-day rule (L4). `label`, `name` and IDs are parent data.
 
-DataStore (Preferences, app-private, excluded from backup and transfer): `settings` (privacy version accepted, app language, lock mode, profile-switch gate, last active profile, parent's own API key) and `security` (PIN hash, salt, iterations, recovery-code hash, failed attempts, lockout times, biometric and phone-lock options). Plain Preferences DataStore, no custom serializer; see S3 for why the PIN file is not encrypted.
+DataStore (Preferences, app-private, excluded from backup and transfer): `settings` (privacy version accepted, app language, lock mode, profile-switch gate, last active profile, parent's own API key, "Less motion", the current reel session's seed and position) and `security` (PIN hash, salt, iterations, recovery-code hash, failed attempts, lockout times, biometric and phone-lock options). Plain Preferences DataStore, no custom serializer; see S3 for why the PIN file is not encrypted.
 
 ### 6.4 The player bridge
 
@@ -656,7 +787,9 @@ interface PlayerBridge {
 
 ### 6.5 Playback state machine
 
-`PlaybackSession` (in `feature:child`, pure Kotlin) receives `PlayerEvent`s and user actions, and returns a new state plus effects (`Cue`, `Play`, `Pause`, `Release`, `SaveResume`, `AddPlayedTime`). `PlayerViewModel` runs the effects against `PlayerBridge` and the repositories. The session never touches Android.
+`PlaybackSession` (in `core:domain`, pure Kotlin, used by both `feature:child` and `feature:reel`) receives `PlayerEvent`s and user actions, and returns a new state plus effects (`Cue`, `Play`, `Pause`, `Release`, `SaveResume`, `AddPlayedTime`). `PlayerViewModel` and `ReelViewModel` run the effects against `PlayerBridge` and the repositories. The session never touches Android. It moved from `feature:child` to `core:domain` when the reel became a second feature that plays video, because features may not depend on each other.
+
+`ReelSession` (also `core:domain`) wraps one `PlaybackSession` per Short and adds the reel rules: the list built once from approved Shorts in R8 order and cut to `shortsPerSession`; `Swipe(next|previous)` and button actions that emit `Release` at drag start and `Cue`, `Play` on settle; the breathe break every `shortsBreakEvery`; `ThatsAll` after the last item, with no wrap unless `reelReplayAllowed`; and the Shorts daily limit.
 
 ```mermaid
 stateDiagram-v2
@@ -679,6 +812,25 @@ stateDiagram-v2
   Blocked --> [*]: Back to your shelf
   TimeUp --> [*]: Rest screen
   Failed --> [*]: This one won't play
+```
+
+The reel around it:
+
+```mermaid
+stateDiagram-v2
+  [*] --> Settled: reel opened (Shorts on, limits and rest gap checked, list built)
+  Settled --> Playing: page settled / Cue, Play (one player)
+  Playing --> Dragging: drag in a band or button pressed / Pause, Release
+  Dragging --> Settled: new page settled
+  Playing --> ShortEnded: end guard / Pause, Release
+  ShortEnded --> Playing: Watch again / Cue, Play
+  ShortEnded --> Dragging: swipe or Next
+  Settled --> Breathe: count reached shortsBreakEvery
+  Breathe --> Settled: 20 s passed
+  Settled --> ThatsAll: past the last item or shortsPerSession reached
+  Playing --> TimeUp: Shorts or overall limit / Pause, Release
+  ThatsAll --> [*]: Back to shelf or Rest; rest gap starts
+  TimeUp --> [*]: That's all for Shorts today, or Rest
 ```
 
 ### 6.6 Traced example: from "child taps a tile" to "All done"
@@ -704,18 +856,22 @@ stateDiagram-v2
 
 ### 6.8 Quota budget, audit and what users see when it runs out
 
-**Per family** (8 channels of about 300 videos, Shorts excluded; 3 playlists of 30; 20 single videos):
+**Per family** (8 channels of about 300 long videos; 2 Shorts-only channels of about 300 Shorts each; 3 playlists of 30; 20 single videos; 15 single Shorts):
 
 | First setup | Units | Daily steady state | Units/day |
 |---|---|---|---|
-| Resolve 8 channels | 8 | First page of 8 channel lists | 8 |
-| Walk 2,400 items | 48 | Walk 3 playlists | 3 |
-| Details for 2,400 videos | 48 | Details for 1 to 3 new videos | 1 |
-| 3 playlists | 9 | Metadata refresh, every 20 days: (48 + 9 + 1) / 20 | 3 |
-| 20 single videos | 1 | | |
-| **Total** | **114** | **Total** | **about 15** |
+| Resolve 10 channels | 10 | First page of 10 channel lists | 10 |
+| Walk 2,400 long-video items | 48 | Walk 3 playlists | 3 |
+| Details for 2,400 videos | 48 | Details for 1 to 3 new videos or Shorts | 1 |
+| Walk 2 `UUSH` Shorts lists (600 items) | 12 | Metadata refresh, every 20 days: (48 + 12 + 9 + 1) / 20 | 4 |
+| Details for 600 Shorts | 12 | | |
+| 3 playlists | 9 | | |
+| 20 single videos and 15 single Shorts | 1 | | |
+| **Total** | **140** | **Total** | **about 18** |
 
-**At scale:** the default 10,000 units a day covers about 10,000 / 15 ≈ **660 active families**. 10,000 active families need about 150,000 units a day, plus about 11,400 for new installs if 1% set up each day: about **160,000 units a day**, 16 times the default.
+If `UUSH` fails the spike, a Shorts-only channel must be walked through its whole uploads list and classified (L5): for a channel of 1,000 uploads that is 41 units at setup instead of 13. Classification itself costs nothing extra, because the vertical check uses fields from the `videos.list` call we already make.
+
+**At scale:** the default 10,000 units a day covers about 10,000 / 18 ≈ **550 active families**. 10,000 active families need about 180,000 units a day, plus about 14,000 for new installs if 1% set up each day: about **195,000 units a day**, nearly 20 times the default.
 
 **Audit and extension, started early.** A quota extension needs an audit through the "YouTube API Services - Audit and Quota Extension Form" (support.google.com/youtube/contact/yt_api_form). The guide says the audit checks that "your project is in compliance with the YouTube API Services Terms of Service", gives no timeline ("will contact you as soon as possible"), and does not require an audit before launch, only for more quota. Plan: create the Cloud project in M0; file the form after M1 and before M2, with the spike results, the privacy policy draft, this plan's §5 and the §5.6 question; re-file with the closed-test build in M7.
 
@@ -749,6 +905,8 @@ stateDiagram-v2
 | 13 | Uninstall | possible | blocked | blocked | Family Link guide |
 | 14 | Voice assistant "open YouTube" | open | [to confirm in M1-4] | blocked | Family Link guide |
 | 15 | Split screen | open | blocked | blocked | — |
+| 16 | Watch Shorts past the parent's intent by swiping fast | session count, Shorts daily limit, rest gap | same | same | R5, R6; nothing loops or refills |
+| 17 | A Short's player link (logo, title) in the reel | as row 3 | as row 3 | blocked | Same as long videos (§5.4) |
 
 **What we cannot stop on a normal phone:** a child who unpins, uninstalls, uses another phone, or (without pinning) taps a player link. The app makes leaving harder; it does not make it impossible, and no text in the app, listing or README may say otherwise.
 
@@ -803,6 +961,8 @@ A checklist for the team, not legal advice. Nothing here has been reviewed by a 
 | Y17 | No other technology to retrieve API data | III.I.14 | No RSS, oEmbed or scraping | [ ] |
 | Y18 | Quota: do not get around limits; one API project | API ToS | §6.7, §6.8 | [ ] |
 | Y19 | No "YouTube", "YT", "Tube" in name or icon | Branding Guidelines | Principles 14 | [ ] |
+| Y20 | Not a substitute for YouTube | III.I.1: must not "use YouTube API Services to create, offer, or act as a substitute for, or substantially similar service to" YouTube | The Shorts reel comes closest; independent value is parent curation, limits and a finite end; written question 5 (§5.6) | [ ] |
+| Y21 | One autoplaying player at a time; playback only when visible; at least 200x200 | RMF | Reel: one player exists at all; starts on settle; smallest box about 230x410 dp (§5.7) | [ ] |
 
 **Y9, the notification mechanism.** III.J.1.b links "the tools provided" to support.google.com/policies/answer/9664901 ("Tools for designating websites and applications as child-directed"). Read on 2026-11-30, that page lists tools for websites (Search Console), Play apps (the Play Console "Target audience and content" page) and iOS apps, and links to the YouTube API terms, but it names **no tool for YouTube API clients**. The audit and quota form page does not say whether the form asks about it, and no player parameter for it exists in the player parameters page. So: (1) declare the children's audience in Play Console (which the linked page lists as the tool for Play apps); (2) state "child-directed" in the audit form's use-case text; (3) ask YouTube API support in writing which tool they mean [policy question to YouTube].
 
@@ -823,6 +983,7 @@ A checklist for the team, not legal advice. Nothing here has been reviewed by a 
 | F11 | Parent responsibility for added content stated | P1, listing | [ ] |
 | F12 | Target API 36 | §6 | [ ] |
 | F13 | Developer account and testing rule: the Play page says personal accounts created after 13 Nov 2023 need "a minimum of 12 testers who have been opted in continuously for at least 14 days"; it does not mention organisation accounts [to confirm in Play Console] | Owner of the Play account: [name]. If personal: tester list owner [name], 12 testers named before M7 | [ ] |
+| F14 | Nothing in the reel or the motion design uses "shocking or emotionally manipulative tactics" (Families policy wording on ads and purchases, applied here as a design rule) | §4.7 limits; §4.8 calm rule | [ ] |
 
 ### 7.3 Data safety form (draft, corrected)
 
@@ -845,7 +1006,7 @@ Method: run the release build through an on-device capture (for example PCAPdroi
 ### 7.4 Children's privacy law in brief
 
 - **COPPA (US):** applies to operators of child-directed apps that collect personal information from children under 13; this can include third parties collecting through the app [to confirm with counsel]. Owner decision 1 Option A keeps every played video in YouTube's made-for-kids regime. Amended rule details (PT §C) [to confirm with counsel].
-- **GDPR Article 8 / UK Children's Code:** our code sends nothing to us; YouTube's processing is disclosed. The Children's Code nudge standard matches our calm design (UI §2.5, read second-hand).
+- **GDPR Article 8 / UK Children's Code:** our code sends nothing to us; YouTube's processing is disclosed. The Children's Code nudge standard (UI §2.5, read second-hand) asks services to nudge toward breaks and wellbeing; the reel's breathe break, session count and rest gap are our answer for the one feature that pulls the other way. Shorts usage stays on the phone (R9).
 - **Pakistan:** no comprehensive data protection law in force; the draft bill bars tracking and targeted ads aimed at children (PT §C) [to confirm status at release].
 - **Never claim** "COPPA certified" or "GDPR compliant". Say what the app does.
 
@@ -869,13 +1030,14 @@ The policy (`PRIVACY.md`, now a draft that still needs legal review) is publishe
 
 | Layer | Runs where | What it covers |
 |---|---|---|
-| Unit (JVM) | CI | `LinkParser` (60+ URLs), status rules, Shorts rule, quota ledger, `UsageMeter` (buffering, force-quit, clock rollback, midnight), `PinHasher` and lockout, `PlaybackSession` (end guard, ENDED backstop, pause wait, switch detection, time up, errors), export and import round trip |
+| Unit (JVM) | CI | `LinkParser` (60+ URLs, including Shorts links), status rules, `VideoKindClassifier`, quota ledger, `ReelSession` (finite list, session count, no wrap without replay, breathe break, rest gap across restarts, shuffle seed stable when swiping back, Shorts and overall limits together), `UsageMeter` (buffering, force-quit, clock rollback, midnight), `PinHasher` and lockout, `PlaybackSession` (end guard, ENDED backstop, pause wait, switch detection, time up, errors), export and import round trip |
 | Repository and sync | CI | `SourceSyncer` and `RefreshWorker` against MockWebServer with recorded fixtures; Room in memory; 30-day deletion with a fake clock |
 | ViewModel | CI | Each ViewModel with fake repositories and `FakePlayerBridge`; assert `UiState` sequences with Turbine |
-| UI (Compose, Robolectric) | CI | Every child and parent screen; no vertical scroll on child screens; gate not passable by tap; no node intersects the player rectangle |
-| End to end on emulator | CI (Gradle managed devices, API 26 and 36) | Full flows with Hilt test modules swapping in fakes: first run → add a link (fixture API) → child shelf → play (`FakePlayerBridge` scripted to the end) → All done → Rest at the limit; background pause; RTL run |
+| UI (Compose, Robolectric) | CI | Every child and parent screen; no vertical scroll on child screens (the reel's pager is the one intended vertical gesture, and it moves only by bands and buttons); gate not passable by tap; no node intersects the player rectangle, in the player screen and on every reel page; never more than one `PlayerHost` composed; motion off when "Remove animations" or "Less motion" is set |
+| End to end on emulator | CI (Gradle managed devices, API 26 and 36) | Full flows with Hilt test modules swapping in fakes: first run → add a link (fixture API) → child shelf → play (`FakePlayerBridge` scripted to the end) → All done → Rest at the limit; reel: open → swipe in the band to Short 10 → "That's all" → rest gap; Shorts daily limit; background pause; RTL run |
 | Screenshot | CI (Roborazzi) | 360x640, 412x915, 600x960, 800x1280, 1280x800; LTR and RTL; font scale 1.0 and 1.3 (child), 2.0 (parent) |
-| Real player | devices, M1 and M7 only | Embeds, Referer, end and pause windows, link behaviour under pinning, ads, WebView versions |
+| Real player | devices, M1 and M7 only | Embeds, Referer, end and pause windows, link behaviour under pinning, ads, WebView versions, Shorts in a 9:16 player, settle-to-first-frame time (M1-6) |
+| Frame time | Macrobenchmark on a low-end phone, M6 and before release | `FrameTimingMetric` on shelf paging, reel swiping, All done celebration: 90th percentile under 16.7 ms, 99th under 33 ms [targets] |
 | Accessibility | CI and manual | Accessibility Test Framework checks; TalkBack script |
 | Device matrix | manual | Three phone brands common in Pakistan, one Android Go phone, a 7 inch and a 10 inch tablet [models to confirm, Taleemabad] |
 | Children | supervised, with parent consent | Can a 4-year-old find a video and stop? Can a 10-year-old leave the app? [plan only] |
@@ -888,7 +1050,7 @@ Live YouTube is never called in CI. The only code that talks to YouTube (`AytpPl
 |---|---|
 | No overlay | UI test: while `PlayerHost` is composed, no other node intersects its bounds; All done and Paused compose only after it leaves |
 | No background play | E2E: background the activity, assert `release()` was called |
-| No autoplay | `PlaybackSession` test: `Play` only follows a user action or the initial tile tap |
+| No autoplay | `PlaybackSession` and `ReelSession` tests: `Play` only follows a user action (tile tap, the Shorts tile tap, Again, Resume, Next episode, or a reel swipe or button press settling on a page); never after a Short ends or after "That's all" |
 | Links untouched | Code review rule and a lint check: no `WebViewClient` or `shouldOverrideUrlLoading` in `core:player` |
 | Allowed dependencies | `build-logic` compares the release runtime classpath with `allowed-dependencies.txt` |
 | Allowed permissions | merged release manifest allows only `INTERNET`, `ACCESS_NETWORK_STATE`, `USE_BIOMETRIC` and what WorkManager adds (`WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` [to confirm the list for the WorkManager version used]); fails on `AD_ID`, location, phone, contacts, storage, camera |
@@ -923,18 +1085,19 @@ Sizes: small (S), medium (M), large (L). No dates. Each milestone ends with a te
 
 | Milestone | Size | Scope | Exit test |
 |---|---|---|---|
-| **M0 Repo and skeleton** | S | Gradle project with the 10 modules (§6.1) and the dependency rule check; CI (unit, Robolectric, lint, dependency and permission checks, licence check); empty screens; Google Cloud project created and key restricted; Play account owner named | CI green; a test branch that adds a forbidden dependency or a cross-feature dependency fails CI |
-| **M1 Spikes** | M | M1-1 player in a WebView: Referer, privacy-enhanced mode, `play()` after a tile tap with no extra gesture, minimum WebView version, background release. M1-2 end and pause windows (how long suggestions are visible), what each player link does, bridge events during ads, switch detection (S1), re-load ads after pause. M1-3 `UULF` on 5 channels and the vertical-plus-duration rule. M1-4 pinning on 3 brands: setting needed first, does it stop the YouTube app opening from a player link, shade, assistant. M1-5 share of made-for-kids videos in 20 candidate learning and Urdu channels | Written reports in `docs/spikes/` with screen recordings; decisions recorded for `END_GUARD_SECONDS`, the S1 method, the Shorts method and the minimum WebView; numbers for Owner decision 1 |
+| **M0 Repo and skeleton** | S | Gradle project with the 11 modules (§6.1) and the dependency rule check; CI (unit, Robolectric, lint, dependency and permission checks, licence check); empty screens; Google Cloud project created and key restricted; Play account owner named | CI green; a test branch that adds a forbidden dependency or a cross-feature dependency fails CI |
+| **M1 Spikes** | M | M1-1 player in a WebView: Referer, privacy-enhanced mode, `play()` after a tile tap with no extra gesture, minimum WebView version, background release. M1-2 end and pause windows (how long suggestions are visible), what each player link does, bridge events during ads, switch detection (S1), re-load ads after pause. M1-3 `UULF` on 5 channels and the vertical-plus-duration rule. M1-4 pinning on 3 brands: setting needed first, does it stop the YouTube app opening from a player link, shade, assistant. M1-5 share of made-for-kids videos in 20 candidate learning and Urdu channels plus 10 Shorts-heavy children's channels, reported separately for long videos and Shorts. M1-6 the reel: the six unknowns and exit tests in §5.7 | Written reports in `docs/spikes/` with screen recordings; decisions recorded for `END_GUARD_SECONDS`, the S1 method, the Short classifier method, the minimum WebView and the reel's player method (new or moved view); numbers for Owner decision 1; the §5.7 exit tests met |
 | **Audit filing** (between M1 and M2) | S | File the YouTube audit and quota extension form with M1 results, the privacy policy draft and the §5.6 question; send the §5.6 question to YouTube API support | Form submitted; reference number recorded in `docs/policy-checklist.md` |
 | **M2 Library core** | M | `core:domain` parser, `core:network`, `core:data` (Room, DataStore, syncer, worker, quota ledger), P3, P4, P5, L1 to L10 | Fixture tests pass; adding 10 real sources on a device gives counts that match YouTube except for the reasons listed in L3; a fake-clock test proves 30-day deletion |
-| **M3 Child shelf and player** | L | C1 to C9, `core:player`, `PlaybackSession`, S1, S4, A3 | E2E with `FakePlayerBridge` passes; on 3 devices, 20 videos each end on All done with the end grid visible for no longer than the bound set in M1-2; overlap and background tests pass |
-| **M4 Gate, profiles, time** | M | P1, P2, P6, P7, S3, S5, T1 to T4 | Time tests pass; a tester cannot open the parent area without the PIN in 10 minutes; recovery code and RESET both work |
+| **M3 Child shelf and player** | L | C1 to C9, `core:player`, `PlaybackSession`, S1, S4, A3, the reel tile placeholder | E2E with `FakePlayerBridge` passes; on 3 devices, 20 videos each end on All done with the end grid visible for no longer than the bound set in M1-2; overlap and background tests pass |
+| **M3b Shorts reel** (added by owner decision A) | M | `feature:reel`, `ReelSession`, `ReelPlayerPool`, R1 to R9, L5 classifier in the add flow, reel E2E | E2E: open the reel, swipe in the band through 10 Shorts, reach "That's all", rest gap blocks re-entry, Shorts limit ends the reel; on 3 devices no end grid on 20 Shorts and never two players (debug assertion) in a 30-minute swipe test |
+| **M4 Gate, profiles, time** | M | P1, P2, P6, S3, S5, T1 to T4, Shorts limits in the profile screen | Time tests pass; a tester cannot open the parent area without the PIN in 10 minutes; recovery code and RESET both work |
 | **M5 Pinning, diagnostics, backup** | S | S2, S6, P8, P9, A5, backup rules | The M1-4 script passes on 3 brands; a forced crash produces a shareable report; export then import on a second phone restores the library; a phone-to-phone transfer does not copy app data |
-| **M6 Urdu, accessibility, design pass** | M | A1, A2, A4, DESIGN.md tokens, Teemu art | Urdu screenshots approved by a native reader; accessibility checks pass; TalkBack script done |
+| **M6 Urdu, accessibility, motion, design pass** | M | A1, A2, A4, MO1 to MO8 with the still poses (Lottie Teemu only if the brand team has delivered rigged art), DESIGN.md tokens | Urdu screenshots approved by a native reader; accessibility checks pass; TalkBack script done; frame-time targets met on the low-end phone; with "Remove animations" on, no screen animates |
 | **M7 Compliance and closed test** | M | Privacy policy published, Data safety from capture, checklist complete, closed test | Every row in §7 has evidence or "not applicable"; no unknown hosts in the capture; 14 days of closed test with no open P1 bug |
 | **v1.0 on Google Play** | S | Production release | Live; listing matches §8.6 |
-| **v1.1** | M | Items marked v1.1 in §4.8 | Each item's tests pass |
-| **Later** | — | Items marked later in §4.8 | Separate plans |
+| **v1.1** | M | Items marked v1.1 in §4.10 | Each item's tests pass |
+| **Later** | — | Items marked later in §4.10 | Separate plans |
 
 ---
 
@@ -961,6 +1124,14 @@ Sizes: small (S), medium (M), large (L). No dates. Each milestone ends with a te
 | R17 | "Teemu" autocorrects to "Temu"; trademark not searched | Play search by hand; trademark search | [name] |
 | R18 | Package id not confirmed (cannot change after first upload) | Taleemabad confirms before M0 ends | [name] |
 | R19 | WebView too old on many target phones | M1-1 minimum; A5 fallback | [name] |
+| R20 | The Shorts reel encourages compulsive watching, the pattern short-form research links to attention and self-control problems (§4.7) | Session count, separate Shorts limit, rest gap, breathe break and finite end all ship in v1.0 and cannot be cut; Shorts off by default; supervised sessions with children before release check whether children stop at "That's all"; review R9 usage numbers from closed-test families (shared by them, not collected) | [owner] |
+| R21 | YouTube reads the reel as "substantially similar" to YouTube (III.I.1) or the swipe-on-player capture as blocking functionality (III.I.6) | Written answer to questions 4 and 5 (§5.6); fall back to buttons and gutter swipes only | [name] |
+| R22 | The reel feels less like Shorts than the owner expects, because swipes on the player itself are off until YouTube answers | M1-6 recordings shown to the owner before M3b; if a "yes" arrives, switch the flag | [owner] |
+| R23 | Made-for-Kids only leaves few Shorts | M1-5 Shorts numbers; Owner decision 1 review | [owner] |
+| R24 | Creating or moving the player per Short is slow on low-end phones | M1-6 settle-to-first-frame time; `ReelPlayerPool` | [name] |
+| R25 | `UUSH` fails, so Shorts-only channels cost more quota and rely on the vertical-plus-duration rule | M1-3 and M1-6; classifier override in the parent area | [name] |
+| R26 | Animated Teemu assets have no owner or arrive late | Ship v1.0 with animated stills (MO1); owner for rigged art: [name] | [name] |
+| R27 | Lots of motion drops frames on low-end phones or pulls against the calm rules | Frame-time test in M6; low-RAM and "Less motion" fallbacks; no motion tied to watching more | [name] |
 
 ---
 
@@ -972,13 +1143,13 @@ Sizes: small (S), medium (M), large (L). No dates. Each milestone ends with a te
 3. Who owns the Play developer account, and whether it is an organisation account (Taleemabad).
 4. Owner decision 1 for the v1.0 data model (owner; the Option A default lets work start).
 
-**M1 spikes:** `play()` after the tile tap with the library's `mediaPlaybackRequiresUserGesture = false`; minimum WebView version; how long end and pause suggestions are visible; what each player link does with no `WebViewClient`; bridge events during ads; switch detection without the upstream change; re-load ads after pause; `UULF` and the 180 s Shorts limit; whether App pinning must be enabled first and whether pinning stops player links, the notification shade and the assistant on each brand; made-for-kids share in candidate channels.
+**M1 spikes:** `play()` after the tile tap with the library's `mediaPlaybackRequiresUserGesture = false`; minimum WebView version; how long end and pause suggestions are visible; what each player link does with no `WebViewClient`; bridge events during ads; switch detection without the upstream change; re-load ads after pause; `UULF`, `UUSH` and the 180 s Shorts limit; the six reel unknowns in §5.7 (Shorts in the embed, settle-to-first-frame time, drags over the player, a Short's natural end, never two players); whether App pinning must be enabled first and whether pinning stops player links, the notification shade and the assistant on each brand; made-for-kids share in candidate channels, for long videos and Shorts separately.
 
-**Policy questions to YouTube (one written message, Owner decision 2):** early pause and player removal (§5.6); gating player links (§5.4 b); which tool III.J.1.b means for YouTube API clients (Y9); whether "turn off tracking" needs more than privacy-enhanced mode (L8); whether IDs a parent typed in are API data (L4); RSS as an optimisation (§4.8).
+**Policy questions to YouTube (one written message, Owner decision 2):** early pause and player removal (§5.6); gating player links (§5.4 b); which tool III.J.1.b means for YouTube API clients (Y9); whether "turn off tracking" needs more than privacy-enhanced mode (L8); whether IDs a parent typed in are API data (L4); RSS as an optimisation (§4.10); the reel: one player started on swipe, swipe capture over the player, and III.I.1 (questions 4 and 5).
 
 **Play Console:** age groups and whether to tick 18 and over (F1); organisation exemption from the 12-tester rule (F13); Data safety wording for WebView data, IP-derived location, sharing, advertising purpose and Android vitals (§7.3); "webview of a website" (F10).
 
-**Taleemabad (including counsel):** COPPA view for the embedded player (§7.4); privacy policy legal review and hosting (§7.5); Pakistan bill status; Urdu translator and reviewer; brand decisions; trademark search; device models for testing; owners for every [name] above.
+**Taleemabad (including counsel):** COPPA view for the embedded player (§7.4); privacy policy legal review and hosting (§7.5); Pakistan bill status; Urdu translator and reviewer; brand decisions; animated Teemu assets (greeting, pointing, celebrating, breathing, sleepy) and who makes them; trademark search; device models for testing; owners for every [name] above.
 
 **Confirm in a later milestone:** `X-Android-Package` / `X-Android-Cert` headers (M2); PBKDF2 iteration floor and clock thresholds (M4); phone-to-phone transfer exclusion (M5); WorkManager's added permissions (M0); API 36 orientation rule on tablets (M0); expected host list (M7).
 

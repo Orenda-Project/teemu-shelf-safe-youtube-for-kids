@@ -1,6 +1,6 @@
 # Teemu Shelf: safe kids videos, chosen by parents
 
-**Teemu Shelf is a planned open-source Android app that works with YouTube. It is a parental control whitelist: parents paste approved channels, playlists and videos, and the child sees only that library. There is no feed, no Shorts, no recommendations, no autoplay and no endless scroll.** It is a kids video app made by [Taleemabad](https://taleemabad.com) [to confirm: Taleemabad web address]. Free, no ads, no accounts, no analytics of our own. Videos play in YouTube's own player.
+**Teemu Shelf is a planned open-source Android app that works with YouTube. It is a parental control whitelist: parents paste approved channels, playlists, videos and Shorts, and the child sees only that library: a shelf of long videos and, if the parent turns it on, a Shorts reel. The reel is the swipe experience children like, with the parent choosing every Short and setting the limits. No recommendations, no endless scroll: the shelf has a last page and the reel has a last Short.** It is a kids video app made by [Taleemabad](https://taleemabad.com) [to confirm: Taleemabad web address]. Free, no ads, no accounts, no analytics of our own. Videos play in YouTube's own player.
 
 > Not affiliated with or endorsed by YouTube or Google.
 
@@ -54,7 +54,9 @@ In brief (full detail and priorities in [docs/PLAN.md](docs/PLAN.md)):
 Planned for v1.0:
 
 - Approved library only. Nothing plays unless a parent added it. Only videos YouTube marks "made for kids" (owner decision pending, see the plan).
-- Paste a link, or share from the YouTube app, for channels, playlists and single videos.
+- Paste a link, or share from the YouTube app, for channels, playlists, single videos and Shorts.
+- A Shorts reel per child (off until the parent turns it on): swipe to the next Short, only parent-approved Shorts, a per-session count (default 10) ending on a "That's all" card, a separate daily Shorts limit, a rest gap between sessions and an optional breathe break.
+- Lots of friendly motion on the child side (Teemu, tiles, page turns, the reel), never over the video and never as a reward for watching more. It follows Android's "Remove animations" setting and a parent "Less motion" switch.
 - Up to 4 child profiles, each with its own library, daily time limit and layout. There are two age bands: Little (ages 3 to 5) and Big (ages 6 to 12).
 - An "All done" screen after every video. Nothing plays automatically. For a source set to "Play in order", the child can press a "Next episode" button.
 - A parent area behind a hold-and-PIN gate, with a recovery code.
@@ -71,7 +73,7 @@ Not in v1.0 (planned for v1.1 or later): bedtime window, starter and Urdu channe
 
 - No ads and no ad SDKs. No analytics. No accounts. Our code sends no child data anywhere. (YouTube's player receives data when it plays a video; the privacy policy says so.)
 - No hiding, blocking or disabling of YouTube's ads or of the links inside YouTube's player.
-- No feed, Shorts, recommendations, autoplay, comments or endless scroll. Nothing starts by itself; the child presses "Next episode" if they want the next one.
+- No recommendations, comments or endless scroll, and no Shorts the parent did not pick. Nothing starts by itself: on the shelf the child presses "Next episode"; in the reel the child swipes. The reel always ends.
 - No downloading or extracting YouTube video (NewPipe or yt-dlp style), and no offline copies of YouTube video.
 - No overlay in front of the player.
 - No background or audio-only play.

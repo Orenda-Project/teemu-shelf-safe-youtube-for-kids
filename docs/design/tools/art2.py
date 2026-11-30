@@ -136,5 +136,34 @@ def art(kind,txt=''):
     elif kind=='animals':
         h+=sky('#FFCF8A','#FFF3D6',u)+'<circle cx="124" cy="30" r="13" fill="#FFE27A"/><circle cx="124" cy="30" r="20" fill="#FFE27A" opacity=".3"/>'+hill(40,150,58,'#B8D94F')+hill(140,150,56,'#9BC83A')
         h+='<g transform="translate(34 66)"><rect x="-2" y="0" width="4" height="22" fill="#0F6B5C"/><ellipse cx="0" cy="-2" rx="20" ry="8" fill="#1F9D6A"/></g>'+elephant(88,72,1.05)
+    elif kind=='clips':
+        h+=sky('#5B3FC9','#E9A0E8',u)+star5(26,26,4,'#FFE27A')+star5(136,34,3,'#FFE27A')
+        h+='<rect x="30" y="22" width="48" height="84" rx="9" fill="#fff" opacity=".28" transform="rotate(-8 54 64)"/><rect x="82" y="22" width="48" height="84" rx="9" fill="#fff" opacity=".28" transform="rotate(8 106 64)"/>'
+        h+='<rect x="54" y="12" width="52" height="94" rx="10" fill="#fff"/><clipPath id="c%d"><rect x="58" y="16" width="44" height="86" rx="7"/></clipPath><g clip-path="url(#c%d)"><rect x="58" y="16" width="44" height="86" fill="#8FDAFF"/><circle cx="80" cy="110" r="34" fill="#4CC47C"/>' % (u,u)
+        h+='<image href="../assets/teemu/teemu-waving.png" x="60" y="36" width="40" height="46"/></g>'
+        h+='<path d="M120 52l8 -9l8 9M120 80l8 9l8 -9" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    elif kind=='clipsrest':
+        h+=sky('#14307A','#4A6BD6',u)+star5(26,24,3.5,'#FFD43B')+star5(136,40,3,'#FFD43B')
+        h+='<rect x="54" y="12" width="52" height="94" rx="10" fill="#fff" opacity=".9"/><rect x="58" y="16" width="44" height="86" rx="7" fill="#1E3A8A"/><circle cx="80" cy="56" r="17" fill="#FFF3C4"/>'+eyes(80,54,.6,6,True)+smile(80,61,3,.6)
+        h+='<g font-family="Fredoka" font-weight="700" fill="#fff"><text x="116" y="40" font-size="16">z</text><text x="126" y="28" font-size="12">z</text></g>'
+    h+='</svg>'
+    return h
+def artv(kind):
+    _n[0]+=1;u=_n[0]
+    h='<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">'
+    S={'chick':('#6FD0F7','#E3F8FF'),'fox':('#6B52D1','#FFBE86'),'whale':('#FFE9B0','#A5E2FF'),'cat':('#12296E','#4263CC')}[kind]
+    h+=f'<defs><linearGradient id="v{u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{S[0]}"/><stop offset="1" stop-color="{S[1]}"/></linearGradient></defs><rect width="90" height="160" fill="url(#v{u})"/>'
+    if kind=='chick':
+        h+='<circle cx="22" cy="22" r="9" fill="#fff" opacity=".9"/><circle cx="70" cy="40" r="7" fill="#fff" opacity=".9"/><circle cx="20" cy="150" r="60" fill="#6DDB8E"/><circle cx="80" cy="165" r="55" fill="#3FC172"/>'
+        h+=balloon(24,60,'#FF6F91','7',.9)+balloon(66,52,'#7B61FF','8',.9)
+        h+='<g transform="translate(-15 40) scale(1.2)">'+chick(50,70,1)+'</g>'
+    elif kind=='fox':
+        h+=star5(18,20,3.5,'#FFF3B0')+star5(70,30,3,'#FFF3B0')+'<circle cx="62" cy="16" r="9" fill="#FFF3C4"/><circle cx="10" cy="150" r="60" fill="#2E8F7E"/><circle cx="90" cy="160" r="58" fill="#1F7A6D"/>'+tree(16,112,1.1)+tree(76,118,1)
+        h+='<g transform="translate(-15 40) scale(1.2)">'+fox(50,70,1,book=True)+'</g>'
+    elif kind=='whale':
+        h+='<circle cx="68" cy="22" r="11" fill="#FFD43B"/><rect y="80" width="90" height="80" fill="#2A78DC"/><path d="M0 84q11 -7 22 0t22 0 22 0 24 0v8h-90z" fill="#fff" opacity=".4"/><path d="M0 120q11 -8 22 0t22 0 22 0 24 0v40h-90z" fill="#1F63CC"/>'
+        h+='<g transform="translate(-12 34) scale(1.15)">'+whale(50,70,.95)+'</g>'
+    else:
+        h+=star5(16,20,3.5,'#FFD43B')+star5(72,34,3,'#FFD43B')+star5(30,52,2.4,'#FFD43B')+'<circle cx="60" cy="26" r="13" fill="#FFF3C4"/>'+'<g transform="translate(-15 56) scale(1.2)">'+cloud(50,100,1.5)+cat(50,70,.9)+'</g>'
     h+='</svg>'
     return h

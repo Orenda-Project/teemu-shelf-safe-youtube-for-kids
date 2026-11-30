@@ -9,3 +9,4 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html.night{--floor:var(--blue-d)}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--d-press:100ms;--d-fast:200ms;--d-enter:320ms;--d-slide:380ms}

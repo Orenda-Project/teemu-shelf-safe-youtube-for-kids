@@ -1,14 +1,14 @@
 # Google Play store listing (DRAFT)
 
-**Draft only.** Nothing is built or submitted. Edit this text to match what actually ships. Do not claim a feature in the listing before it exists. The **Urdu text below has not been reviewed by a native speaker and needs that review before use**. This listing describes version 1.0 only, as set out in [PLAN.md](PLAN.md). It does not mention features planned for later (bedtime, starter packs, QR export, home-screen mode, recorded voice, night look). Policy wording comes from [research/naming-seo.md](research/naming-seo.md) and should be re-read on the live Google Play pages at submission.
+**Draft only.** Nothing is built or submitted. Edit this text to match what actually ships. Do not claim a feature in the listing before it exists. The **Urdu text below has not been reviewed by a native speaker and needs that review before use**. This listing describes version 1.0 only, as set out in [PLAN.md](PLAN.md). It does not mention features planned for later (bedtime, starter packs, QR export, home-screen mode, recorded voice, night look). The owner decided on 2026-11-30 to include a Shorts reel in v1.0; the text below reflects that. Policy wording comes from [research/naming-seo.md](research/naming-seo.md) and should be re-read on the live Google Play pages at submission.
 
 ## Fields
 
 | Field | Value | Length | Limit |
 |---|---|---|---|
 | App title | `Teemu Shelf: Safe Kids Videos` | 29 | 30 |
-| Short description (English) | `Parents pick the YouTube videos. Kids watch only those. No feed, no Shorts.` | 75 | 80 |
-| Short description (Urdu) | `والدین یوٹیوب ویڈیوز چنتے ہیں۔ بچے صرف وہی دیکھتے ہیں۔ نہ فیڈ، نہ شارٹس۔` | 72 | 80 |
+| Short description (English) | `Kids swipe and watch only the videos and Shorts parents pick. Limits included.` | 78 | 80 |
+| Short description (Urdu) | `بچے صرف وہی ویڈیوز اور شارٹس دیکھتے ہیں جو والدین چنیں۔ حد بھی آپ طے کریں۔` | 74 | 80 |
 | Developer name | Taleemabad [to confirm: Taleemabad or Orenda Project] | | |
 | Category | Parenting or Education [to confirm: follow Play Families guidance] | | |
 | Audience | Declared in Play Console; see the audience note below [to confirm] | | |
@@ -17,19 +17,20 @@ Rules followed: the title has no "YouTube", "YT" or "Tube" (YouTube branding gui
 
 ## Full description (English)
 
-Teemu Shelf is a safe YouTube alternative for kids. Parents paste the links to YouTube channels, playlists and videos they approve, and the child sees only that library: no feed, no Shorts, no recommendations, no endless scroll.
+Teemu Shelf is a safe YouTube alternative for kids. Parents paste the links to YouTube channels, playlists and videos they approve, and the child sees only that library. Children get the swipe-to-next Shorts reel they like, but every Short is one a parent picked, the reel ends after a set number, and Shorts have their own daily limit. No recommendations, no endless scroll.
 
 Teemu Shelf is a parental control app built around a whitelist. Nothing plays unless a parent added it.
 
 HOW IT WORKS
-1. A parent pastes a YouTube channel, playlist or video link.
+1. A parent pastes a YouTube channel, playlist, video or Shorts link.
 2. The link goes into the child's approved library.
-3. The child sees big pictures of the approved channels, and nothing else.
+3. The child sees big pictures of the approved channels, and nothing else. If the parent turned Shorts on, a Shorts tile opens the reel.
 4. A tap plays the video. When it ends, Teemu the parrot says "All done". Nothing plays automatically. If a parent set a source to play in order, the child can press a "Next episode" button.
 
 WHAT YOU GET
 - Approved library only
-- Paste a link to add a channel, playlist or video
+- Paste a link to add a channel, playlist, video or Short
+- A Shorts reel with only parent-picked Shorts: a set number per session (default 10), its own daily limit, a rest between sessions
 - Up to 4 child profiles, each with its own library and daily time limit
 - A layout for ages 3 to 5 and one for ages 6 to 12
 - Parent area behind a PIN
@@ -60,7 +61,7 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 
 ## Full description (Urdu) — needs native-speaker review
 
-ٹیمو شیلف بچوں کے لیے محفوظ یوٹیوب کا متبادل ہے۔ والدین ان یوٹیوب چینلز، پلے لسٹس اور ویڈیوز کے لنک پیسٹ کرتے ہیں جنہیں وہ منظور کرتے ہیں، اور بچہ صرف وہی لائبریری دیکھتا ہے۔ نہ فیڈ، نہ شارٹس، نہ سفارشات، نہ ختم نہ ہونے والی اسکرول۔
+ٹیمو شیلف بچوں کے لیے محفوظ یوٹیوب کا متبادل ہے۔ والدین ان یوٹیوب چینلز، پلے لسٹس اور ویڈیوز کے لنک پیسٹ کرتے ہیں جنہیں وہ منظور کرتے ہیں، اور بچہ صرف وہی لائبریری دیکھتا ہے۔ بچوں کو شارٹس کی سوائپ والی ریل ملتی ہے جو انہیں پسند ہے، مگر ہر شارٹ والدین کا چنا ہوا ہوتا ہے، ریل ایک طے شدہ تعداد کے بعد ختم ہو جاتی ہے، اور شارٹس کی روزانہ حد الگ ہے۔ نہ سفارشات، نہ ختم نہ ہونے والی اسکرول۔
 
 ٹیمو شیلف ایک پیرنٹل کنٹرول ایپ ہے۔ جب تک والدین کوئی ویڈیو شامل نہ کریں، وہ نہیں چلتی۔
 
@@ -72,7 +73,8 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 
 آپ کو کیا ملتا ہے
 - صرف منظور شدہ لائبریری
-- لنک پیسٹ کر کے چینل، پلے لسٹ یا ویڈیو شامل کریں
+- لنک پیسٹ کر کے چینل، پلے لسٹ، ویڈیو یا شارٹ شامل کریں
+- شارٹس کی ریل جس میں صرف والدین کے چنے ہوئے شارٹس ہوں: ہر بار ایک طے شدہ تعداد (عام طور پر 10)، الگ روزانہ حد، اور دو بار کے بیچ آرام
 - چار بچوں تک کے پروفائل، ہر ایک کی اپنی لائبریری اور روزانہ وقت کی حد
 - 3 سے 5 سال اور 6 سے 12 سال کے لیے الگ انداز
 - والدین کا حصہ پن کے پیچھے
@@ -103,7 +105,7 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 
 1. Only what parents approve
 2. Paste a link, add a channel
-3. No feed, no Shorts, no autoplay
+3. A Shorts reel with only parent-picked Shorts, and limits
 4. Up to 4 child profiles, with daily time limits
 5. English and Urdu
 6. Free, no ads, no accounts
@@ -114,8 +116,8 @@ Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
 From the autocomplete data in [research/naming-seo.md](research/naming-seo.md) (Google web suggestions, 2026-11-30). Google Play's own search and autocomplete could **not** be checked from that environment, so confirm in the Play app before final copy.
 
 - Use each phrase **once or twice, in natural sentences**. Play's metadata policy bars repetitive or unrelated keywords, keyword stuffing and all-caps tricks.
-- Phrases to cover: "safe YouTube for kids", "safe YouTube alternative for kids" (also "YouTube Kids alternative"), "safe videos for kids", "approved YouTube channels", "whitelist", "no YouTube Shorts for kids", "parental control".
-- Already covered in the English draft: safe YouTube alternative for kids, parental control, whitelist, no Shorts, safe/approved/kids.
+- Phrases to cover: "safe YouTube for kids", "safe YouTube alternative for kids" (also "YouTube Kids alternative"), "safe videos for kids", "approved YouTube channels", "whitelist", "safe YouTube Shorts for kids", "parental control".
+- Already covered in the English draft: safe YouTube alternative for kids, parental control, whitelist, Shorts reel with limits, safe/approved/kids.
 - "Kids video app parental control" returned no autocomplete suggestions, so the title is not built around it.
 - "Teemu" is one letter from "Temu", which stores may autocorrect. The draft says "Teemu the parrot" and keeps "Safe Kids Videos" in the title for this reason.
 - Do not use "YouTube", "YT" or "Tube" in the title or developer name. Do not use the YouTube logo as the main graphic. Teemu is the hero image.

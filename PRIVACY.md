@@ -22,13 +22,13 @@ Teemu Shelf is a tool for **parents and carers**. A parent sets it up and choose
 
 The app stores these on the phone only. Nothing in this list is sent to Taleemabad.
 
-- **Child profiles:** a name (any word the parent types), a picture choice, the age band (3 to 5 or 6 to 12), the daily time limit, and the captions setting. Up to 4 profiles.
+- **Child profiles:** a name (any word the parent types), a picture choice, the age band (3 to 5 or 6 to 12), the daily time limit, the captions setting, and the Shorts settings (Shorts on or off, the Shorts daily limit, Shorts per session, the rest gap, the breathe break and the order). Up to 4 profiles.
 - **The approved library:** the links a parent adds (as YouTube IDs), which child each one is for, the parent's own labels, and which videos the parent picked or hid.
 - **Details fetched from YouTube about those links:** titles, thumbnail addresses, lengths and play status. We refresh or delete these within 30 days.
 - **Where a child stopped:** the playback resume position for each video, kept for up to 30 days.
-- **Daily usage:** how many seconds each profile played today, and any extra minutes a parent gave. Rows older than 8 days are deleted.
+- **Daily usage:** how many seconds each profile played today, how many Shorts and how many seconds of Shorts, when the last Shorts session ended, and any extra minutes a parent gave. Rows older than 8 days are deleted. A parent can see the last 7 days in the app; it is never sent anywhere.
 - **Sync and quota bookkeeping:** a short record of recent refreshes (kept 30 days), how many YouTube API units the app used today, and links waiting to be added when YouTube allows.
-- **Settings:** language, whether switching profiles needs a grown-up, the last profile used, the lock mode, which privacy text version the parent accepted, and, if the parent chooses one, their own YouTube API key.
+- **Settings:** language, whether switching profiles needs a grown-up, the last profile used, the lock mode, which privacy text version the parent accepted, the "Less motion" choice, the order of the current Shorts session, and, if the parent chooses one, their own YouTube API key.
 - **The parent PIN:** stored as a salted hash, not as plain text. The recovery code is stored as a hash too, with the failed-attempt count and lockout times. Fingerprint or phone-lock unlock is optional and handled by Android; we never receive your fingerprint.
 - **A local diagnostics log:** a small rolling text file with the app version, Android version, phone model, WebView version, recent screen and player events and error codes. It has no child names and no video titles. It is never sent anywhere. A parent can read it and choose to share it, for example by email or WhatsApp.
 

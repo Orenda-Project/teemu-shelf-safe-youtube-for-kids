@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html.night{--floor:var(--blue-d)}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--d-press:100ms;--d-fast:200ms;--d-enter:320ms;--d-slide:380ms}
 body.parent{background:#fff;font-size:16px;line-height:24px;overflow:hidden}
 :root{--ink2:rgba(21,23,25,.72);--line:rgba(21,23,25,.55);--hair:var(--blue-l)}
 .pf{font-family:Fredoka,"Baloo Bhaijaan 2",sans-serif}
@@ -138,6 +139,8 @@ html[lang=ur] .h1{font-family:"Baloo Bhaijaan 2";font-weight:800}
 
 .h1,.h2,.h3{text-wrap:balance}
 .pack{height:100%}.packart{gap:2px;background:#fff}.grid2{align-items:stretch}
+.two .col{margin:0;max-width:none}
+.chip{min-width:48px;justify-content:center}
 .narrow{display:none}@media (max-width:419px){.wide{display:none}.narrow{display:inline}.hide-s{display:none}}
 </style></head>
 <body class="parent">

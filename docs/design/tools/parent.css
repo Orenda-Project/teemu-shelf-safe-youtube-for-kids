@@ -99,3 +99,5 @@ html[lang=ur] .h1{font-family:"Baloo Bhaijaan 2";font-weight:800}
 
 .h1,.h2,.h3{text-wrap:balance}
 .pack{height:100%}.packart{gap:2px;background:#fff}.grid2{align-items:stretch}
+.two .col{margin:0;max-width:none}
+.chip{min-width:48px;justify-content:center}

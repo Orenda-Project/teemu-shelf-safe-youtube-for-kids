@@ -3,7 +3,7 @@
 Teemu Shelf is meant for children. We aim to make it hard for a child to leave the app or reach unapproved content, and we say plainly what we cannot stop (see "Known limits"). The threat model is in [docs/PLAN.md](docs/PLAN.md) section 6.9. We treat these as security problems, not only ordinary bugs:
 
 - a way for a child to **leave the app** (for example to the real YouTube app, the browser or the home screen) that the plan does not already list as a known limit, or that works while the app is pinned;
-- a way for a child to **see content a parent did not approve** (a feed, Shorts, a recommendation, search results, a next video);
+- a way for a child to **see content a parent did not approve** (a recommendation, search results, a Short or video the parent did not approve, a next video that starts by itself, or a Shorts reel that does not end at its count);
 - a way for a child to **get past the parent PIN or the parental gate**;
 - **anything that sends child data off the device**, or any hidden network call;
 - a leaked **API key**, signing key or other secret;

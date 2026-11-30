@@ -26,6 +26,7 @@ IC={
 'paste':'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3.5h6V5"/>',
 'info':'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 'pictures':'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="10.5" r="1.5"/><path d="M3 16l4-3 3 2 3-3 4 4"/>','sleep':'<path d="M19 15.5A7.5 7.5 0 0 1 9 5a7.5 7.5 0 1 0 10 10.5z"/><path d="M14 3h4l-4 4h4"/>',
+'up':'<path d="M5 15l7-7 7 7"/>','down':'<path d="M5 9l7 7 7-7"/>','grip':'<circle cx="9" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="6" r="1.4" fill="currentColor"/><circle cx="9" cy="12" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="18" r="1.4" fill="currentColor"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/>','shuffle':'<path d="M4 7h4l8 10h4M4 17h4l3-4M13 11l3-4h4"/><path d="M18 5l2 2-2 2M18 15l2 2-2 2"/>','clipsic':'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9l-2 -2-2 2M20 15l-2 2-2-2"/>','hand':'<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v7M15 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 6-6 6s-5-2-7-5l-1-2a1.5 1.5 0 0 1 2.5-1.5L9 14"/>','breathe':'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/>',
 'adult':'<circle cx="9" cy="6" r="3.2"/><path d="M3 21v-6a6 6 0 0 1 12 0v6"/><path d="M19 8v6M16 11h6"/>',
 }
 def ic(n,s=24,sw=2,cls='',label=None):
@@ -83,4 +84,4 @@ def page(name,body,css,cls='',lang='en',dir='ltr',html_cls='',title=''):
 {body}
 </body></html>'''
 
-from art2 import art
+from art2 import art,artv

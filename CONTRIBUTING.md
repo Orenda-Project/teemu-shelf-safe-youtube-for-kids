@@ -56,7 +56,8 @@ These rules protect children, keep the app on Google Play and keep us inside You
 
 - No accounts, no sign-in to YouTube, no comments, likes or uploads.
 - No in-app YouTube search or browsing for the child, and no default channel list that a human has not reviewed.
-- No autoplay, no Shorts, no recommendations in the child area.
+- No autoplay and no recommendations in the child area. Shorts appear only if a parent approved each one (by link, channel or pick) and only in the finite reel: never an endless reel, never one that wraps to the start without the parent's permission, never a Short that starts unless the child swiped or tapped to it.
+- Motion: nothing animated over the player, no animation that rewards watching more, and every animation must stop when Android's "Remove animations" or the app's "Less motion" is on.
 - Parent controls stay behind the parental gate.
 - Every new permission needs a reason written in the pull request.
 - API keys never go in git. See [SECURITY.md](SECURITY.md).
@@ -79,7 +80,7 @@ There is no code yet, so no tooling is in place. The plan:
 
 - Kotlin official code style.
 - [ktlint](https://pinterest.github.io/ktlint/) for formatting and [detekt](https://detekt.dev/) for static checks, both run in CI. [planned: not set up]
-- Modules and dependency rules as in [docs/PLAN.md](docs/PLAN.md) §6: `app`, `feature:child`, `feature:parent`, `core:domain`, `core:data` (Room, DataStore and PIN storage), `core:network`, `core:player`, `core:platform`, `core:designsystem`, `core:testing`. Features never depend on each other; only `core:player` imports the player library; only `core:network` holds the API key. A build check enforces this.
+- Modules and dependency rules as in [docs/PLAN.md](docs/PLAN.md) §6: `app`, `feature:child`, `feature:reel`, `feature:parent`, `core:domain`, `core:data` (Room, DataStore and PIN storage), `core:network`, `core:player`, `core:platform`, `core:designsystem`, `core:testing`. Features never depend on each other; only `core:player` imports the player library; only `core:network` holds the API key. A build check enforces this.
 - Room is the single source of truth. Repositories return `Flow` of domain types; ViewModels expose one `StateFlow` of a sealed `UiState` per screen.
 - Compose: stateless composables, previews for each screen, `sp` for text and `dp` for spacing. Follow the tokens in [docs/DESIGN.md](docs/DESIGN.md).
 - Tests use fakes from `core:testing`, not mocking libraries. CI never calls live YouTube: the player runs on `FakePlayerBridge`, the Data API on recorded fixtures. [planned]
@@ -94,7 +95,7 @@ When the Gradle project exists, this section will list the exact commands.
 3. Say who it helps (parent or child), what problem it solves, and which policy rules it touches.
 4. Wait for a maintainer to reply before you build anything big.
 
-Features that make the child watch more, or longer, or that pull the child toward a feed, are unlikely to be accepted. The app's job is to help a child watch a few chosen things and then stop.
+Features that make the child watch more, or longer, or that remove an end or a limit (especially in the Shorts reel), are unlikely to be accepted. The app's job is to help a child watch a few chosen things and then stop.
 
 ## How to add a language
 
