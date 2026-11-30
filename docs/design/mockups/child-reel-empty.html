@@ -351,9 +351,32 @@ html[lang=ur] .little .tile .nm{min-height:72px;line-height:36px}
 .card .t.long{font-size:34px;line-height:42px}
 @media (orientation:landscape) and (min-width:900px){.card.row .t.long{font-size:36px;line-height:44px}}
 
+/* ---- fix round 3 ---- */
+.ch{white-space:nowrap}
+.ch.calm .rb{background:var(--blue);color:#fff}
+.ttl .tt1,.ttl .tt2{display:block}
+.ttl{position:relative}.ttl .tt2{position:absolute;left:0;top:0;opacity:0;animation:lab2 var(--d-fast) 1700ms forwards}.ttl .tt1{animation:lab1 var(--d-fast) 1700ms forwards}
+.seplay{display:flex;flex-direction:column;gap:12px;height:100%;max-width:100%}
+.thumbbox{flex:1;min-height:0;aspect-ratio:9/16;align-self:center;border:3px solid #fff;overflow:hidden;background:#000}
+.sepanel{flex:none;align-self:stretch;display:flex;align-items:center;gap:16px;background:var(--blue-d);border:3px solid var(--blue-l);border-radius:28px;padding:12px 16px;color:#fff}
+.sepanel .rb{width:72px;height:72px;background:var(--green);color:var(--ink);flex:none}
+.sepanel b{display:block;font:600 24px/28px Fredoka,"Baloo Bhaijaan 2",sans-serif}
+.sepanel .h{display:block;font:500 18px/24px Poppins,sans-serif}
+@media (max-height:700px){.sepanel{padding:8px 12px}.sepanel .rb{width:64px;height:64px}}
+.breath .cd{position:absolute;inset:0;margin:auto;height:min(94%,420px);width:auto;aspect-ratio:1}
+.breath .cdf{stroke-dasharray:100 100;animation:cdown 20s linear 1 forwards}
+@keyframes cdown{to{stroke-dashoffset:100}}
+/* celebration finishes, then the choices fade in; nothing moves once choices are visible */
+.confetti i{animation-delay:420ms;animation-duration:1000ms}
+.ch{animation:fadein 300ms var(--ease) 1500ms backwards}
+.ch:nth-child(n){animation-delay:1500ms}
+@media (orientation:landscape) and (min-width:900px){.rband{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:28px 24px}.rband .rprog,.rband .coach{order:-1;flex-basis:100%}}
+.breath .cd{width:96%;height:96%;aspect-ratio:auto}
+.breath img{height:64%}.breath .ring{height:min(62%,260px)}.breath .ring.r2{height:min(80%,340px)}
+
 </style></head>
 <body class="child">
-<main class="screen"><header class="bar"><a class="rb back" href="#" aria-label="Back to shelf"><svg class="ic flip" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span class="sp"></span><a class="lockp cmp" href="#" aria-label="Parent area. Hold for 3 seconds"><span class="li"><svg class="ic " aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lt">Grown-ups</span></a></header>
-<div class="center" style="flex-direction:column;gap:32px;align-items:center;justify-content:center"><div class="bubble"><span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--turq);flex:none;color:var(--blue-d)"><svg class="ic " aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9l-2 -2-2 2M20 15l-2 2-2-2"/></svg></span><span>Ask a grown-up to add Shorts</span></div>
-<img src="../assets/teemu/teemu-pointing.png" alt="Teemu points at the sign" style="height:clamp(160px,36vh,360px);width:auto"></div></main>
+<main class="screen"><header class="bar"><span class="sp"></span><a class="lockp" href="#" aria-label="Parent area. Hold for 3 seconds"><span class="li"><svg class="ic " aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lt">Grown-ups</span></a></header>
+<div class="center" style="flex-direction:column;gap:24px;align-items:center;justify-content:center"><div class="bubble"><span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--turq);flex:none;color:var(--blue-d)"><svg class="ic " aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M20 9l-2 -2-2 2M20 15l-2 2-2-2"/></svg></span><span>No Shorts yet</span></div>
+<img src="../assets/teemu/teemu-pointing.png" alt="Teemu points" style="height:clamp(140px,28vh,300px);width:auto"><a class="nq big" href="#">Back to shelf</a><p class="cap" style="text-align:center">Grown-up: add Shorts in the parent area</p></div></main>
 </body></html>

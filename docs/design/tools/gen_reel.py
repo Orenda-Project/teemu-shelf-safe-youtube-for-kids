@@ -1,19 +1,22 @@
 # Shorts (vertical reel) screens, child and parent. Executed from gen.py after the other screens.
-def reel_main(title,slides,first_use=False,count=(3,10),urdu=False,band=None):
+def reel_main(title,slides,first_use=False,count=(3,10),urdu=False,band=None,title2=None,stage=None):
     n,tot=count
     segs=''.join(f'<i class="{"d" if i<n-1 else ("c a1" if i==n-1 else ("n1" if i==n else ""))}"></i>' for i in range(tot))
     prog=(f'<div class="rprog" role="progressbar" aria-valuenow="{n}" aria-valuemin="1" aria-valuemax="{tot}" aria-label="Short {n} of {tot}"><div class="segs">{segs}</div>'
           f'<div class="rt"><span class="t1">{n} of {tot}</span><span class="t2">{n+1} of {tot}</span></div></div>')
     if first_use:
         prog=f'<div class="coach"><span class="hh">{ic("up",28,4)}{ic("hand",44,2.5)}</span>Swipe up here</div>'
-    prev=f'<a class="rbtn" href="#" aria-label="Previous Short"><span class="rb">{ic("up",40,4)}</span><span class="lb">Previous</span></a>'
-    nxt=f'<a class="rbtn" href="#" aria-label="Next Short"><span class="rb">{ic("down",40,4)}</span><span class="lb">Next</span></a>'
-    return (f'<main class="screen reel"><div class="rwrap"><div class="rtop">{bar(title,back=True)}<img class="rtm" src="../assets/teemu/teemu-waving.png" alt=""></div>'
-            f'<div class="rstage"><div class="rplayer" role="img" aria-label="Short: {title}">{slides}</div></div>'
+    prev=f'<a class="rbtn" href="#" aria-label="Previous Short"><span class="rb">{ic("back",40,4,"flip")}</span><span class="lb">Previous</span></a>'
+    nxt=f'<a class="rbtn" href="#" aria-label="Next Short"><span class="rb">{ic("next",40,4,"flip")}</span><span class="lb">Next</span></a>'
+    tt=title if not title2 else '<span class="tt1">'+title+'</span><span class="tt2">'+title2+'</span>'
+    tbar=bar(tt,back=True)
+    stg=(f'<div class="rstage">{stage}</div>' if stage else f'<div class="rstage"><div class="rplayer" role="img" aria-label="Short: {title}">{slides}</div></div>')
+    return (f'<main class="screen reel"><div class="rwrap"><div class="rtop">{tbar}<img class="rtm" src="../assets/teemu/teemu-waving.png" alt=""></div>'
+            +stg+
             f'<div class="rband">{band if band else prev+prog+nxt}</div></div></main>')
 sl=f'<div class="rs rs1">{artv("chick")}</div><div class="rs s2">{artv("fox")}</div>'
 REEL_CSS=CSS_C
-w('child-reel',page('child-reel',reel_main('Dancing chick',sl),REEL_CSS,'child','en','ltr','','Shorts'))
+w('child-reel',page('child-reel',reel_main('Dancing chick',sl,title2='Fox reads a book'),REEL_CSS,'child','en','ltr','','Shorts'))
 w('child-reel-first',page('child-reel-first',reel_main('Dancing chick',sl,first_use=True,count=(1,10)),REEL_CSS,'child','en','ltr','','Shorts, first use'))
 # end, break, time up, empty share the All done card
 def ch2(cls,icn,lab): return f'<a class="ch {cls}" href="#"><span class="rb">{ic(icn,52,3)}</span>{lab}</a>'
@@ -21,16 +24,25 @@ conf='<div class="confetti" aria-hidden="true">'+'<i></i>'*8+'</div>'
 def cardscreen(top,mid,choices,extra=''):
     return f'<main class="screen ad">{extra}<div class="center"><section class="card row">{top}<div class="right">{mid}<div class="choices">{choices}</div></div></section></div></main>'
 tm='<img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves">'
-body=cardscreen(tm+'<h1 class="t">That’s all</h1>',f'<div class="vt"><div class="th" style="aspect-ratio:4/3;width:96px">{art("clips")}</div><span>10 Shorts</span></div>',ch2('again','replay','Again')+ch2('pick','pictures','Back to shelf')+ch2('rest','sleep','Rest'),conf)
+def endbody(replay):
+    ch=(ch2('again','replay','Again') if replay else '')+ch2('pick','pictures','Shelf')+ch2('rest','sleep','Rest')
+    return cardscreen(tm+'<h1 class="t">That’s all</h1>',f'<div class="vt"><div class="th" style="aspect-ratio:4/3;width:96px">{art("clips")}</div><span>10 Shorts</span></div>',ch,conf)
+body=endbody(False)
 w('child-reel-end',page('child-reel-end',body,CSS_C,'child','en','ltr','','Shorts end'))
-brthe=f'<div class="breath"><span class="ring r2"></span><span class="ring"></span><img src="../assets/teemu/teemu-standing-techbook.png" alt="Teemu breathes with you"></div><h1 class="t">Breathe</h1>'
-body=cardscreen(brthe,'<p class="sub">Breathe in. Breathe out.</p>',ch2('again','play','Watch more')+ch2('pick','pictures','Back to shelf')+ch2('rest','sleep','Rest'))
-w('child-reel-break',page('child-reel-break',body,CSS_C+'.card.row .breath{flex:1 1 0}@media (orientation:landscape) and (min-width:900px){.card.row .breath{height:100%;max-width:44%}.breath img{height:90%}}','child','en','ltr','','Break'))
-body=cardscreen(tm+'<h1 class="t long">That’s all for Shorts today</h1>','<p class="sub">Your shelf videos are still here</p>',ch2('pick','pictures','Back to shelf')+ch2('rest','sleep','Rest'))
+w('child-reel-end-replay',page('child-reel-end-replay',endbody(True),CSS_C,'child','en','ltr','','Shorts end, replay allowed'))
+RING='<svg class="cd" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(27,67,149,.2)" stroke-width="5"/><circle class="cdf" cx="50" cy="50" r="46" fill="none" stroke="#1A4395" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 50 50)"/></svg>'
+brthe=f'<div class="breath"><span class="ring r2"></span><span class="ring"></span>{RING}<img src="../assets/teemu/teemu-standing-techbook.png" alt="Teemu breathes with you"></div><h1 class="t">Breathe with Teemu</h1>'
+body=f'<main class="screen ad"><div class="center"><section class="card row" aria-label="Breathe with Teemu">{brthe}<div class="right"><p class="sub">Breathe in. Breathe out.</p></div></section></div></main>'
+w('child-reel-break',page('child-reel-break',body,CSS_C+'.card.row .breath{flex:1 1 0}@media (orientation:landscape) and (min-width:900px){.card.row .breath{height:100%;max-width:44%}.breath img{height:90%}}','child','en','ltr','','Breathe with Teemu'))
+# after the breath: two equal, calm choices
+after=ch2('calm','pictures','Shelf')+ch2('calm','play','More')
+body=cardscreen(tm+'<h1 class="t">All calm</h1>','<p class="sub">Nice breathing</p>',after)
+w('child-reel-break-after',page('child-reel-break-after',body,CSS_C,'child','en','ltr','','After the breath'))
+body=cardscreen(tm+'<h1 class="t long">That’s all for Shorts today</h1>','<p class="sub">Your shelf videos are still here</p>',ch2('pick','pictures','Shelf')+ch2('rest','sleep','Rest'))
 w('child-reel-timeup',page('child-reel-timeup',body,CSS_C,'child','en','ltr','','Shorts time finished'))
-body=f'''<main class="screen">{bar("",back=True)}
-<div class="center" style="flex-direction:column;gap:32px;align-items:center;justify-content:center"><div class="bubble"><span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--turq);flex:none;color:var(--blue-d)">{ic("clipsic",44,2.5)}</span><span>Ask a grown-up to add Shorts</span></div>
-<img src="../assets/teemu/teemu-pointing.png" alt="Teemu points at the sign" style="height:clamp(160px,36vh,360px);width:auto"></div></main>'''
+body=f'''<main class="screen">{bar("",av=False)}
+<div class="center" style="flex-direction:column;gap:24px;align-items:center;justify-content:center"><div class="bubble"><span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--turq);flex:none;color:var(--blue-d)">{ic("clipsic",44,2.5)}</span><span>No Shorts yet</span></div>
+<img src="../assets/teemu/teemu-pointing.png" alt="Teemu points" style="height:clamp(140px,28vh,300px);width:auto"><a class="nq big" href="#">Back to shelf</a><p class="cap" style="text-align:center">Grown-up: add Shorts in the parent area</p></div></main>'''
 w('child-reel-empty',page('child-reel-empty',body,CSS_C,'child','en','ltr','','No clips yet'))
 # ---------------- parent ----------------
 def cliprow(i,t,meta,k,warn=None):
@@ -52,8 +64,8 @@ sh=f'''<div><h1 class="h1">Add a link</h1><p class="mut">Paste a YouTube channel
 w('parent-add-short',page('parent-add-short',papp('add',sh),CSS_P,'parent','en','ltr','','Add a Short'))
 
 # Short ended: player removed, our thumbnail, Watch again, swipe hint
-se=f'<div class="rs">{artv("chick")}<div class="shortend"><a class="rb" href="#" aria-label="Watch again">{ic("replay",52,4)}</a><b>Watch again</b><span class="h">Swipe for the next one</span></div></div>'
-w('child-reel-short-end',page('child-reel-short-end',reel_main('Dancing chick',se),CSS_C,'child','en','ltr','','Short ended'))
+se=f'<div class="seplay"><div class="thumbbox">{artv("chick")}</div><div class="sepanel"><a class="rb" href="#" aria-label="Watch again">{ic("replay",44,4)}</a><div><b>Watch again</b><span class="h">Swipe up for the next one</span></div></div></div>'
+w('child-reel-short-end',page('child-reel-short-end',reel_main('Dancing chick',None,stage=se),CSS_C,'child','en','ltr','','Short ended'))
 # loading: our thumbnail in the player box, Teemu thinking in the band
 ld=f'<div class="rs">{artv("chick")}</div>'
 think='<div class="thinking"><img src="../assets/teemu/teemu-standing-techbook.png" alt="Teemu is thinking"><i></i><i></i><i></i></div>'

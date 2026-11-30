@@ -73,7 +73,7 @@ Not in v1.0 (planned for v1.1 or later): bedtime window, starter and Urdu channe
 
 - No ads and no ad SDKs. No analytics. No accounts. Our code sends no child data anywhere. (YouTube's player receives data when it plays a video; the privacy policy says so.)
 - No hiding, blocking or disabling of YouTube's ads or of the links inside YouTube's player.
-- No recommendations, comments or endless scroll, and no Shorts the parent did not pick. Nothing starts by itself: on the shelf the child presses "Next episode"; in the reel the child swipes. The reel always ends.
+- No recommendations, comments or endless scroll, and no Shorts the parent did not pick. Nothing starts by itself: "Next episode" appears only for a source the parent set to play in order, and the child presses it; in the reel the child swipes or presses Next. The reel ends after the session count (default 10) with a "That's all" card, and wraps again within that count only if the parent turned on replay.
 - No downloading or extracting YouTube video (NewPipe or yt-dlp style), and no offline copies of YouTube video.
 - No overlay in front of the player.
 - No background or audio-only play.

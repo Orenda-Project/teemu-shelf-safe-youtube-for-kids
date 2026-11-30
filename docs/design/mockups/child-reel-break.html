@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr" class="">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Break - Teemu Shelf mockup</title>
+<title>Breathe with Teemu - Teemu Shelf mockup</title>
 <style>
 @font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/BalooBhaijaan2-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/BalooBhaijaan2-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -350,8 +350,31 @@ html[lang=ur] .little .tile .nm{min-height:72px;line-height:36px}
 .thinking i{width:14px;height:14px;border-radius:50%;background:#fff;animation:dotb 900ms ease-in-out infinite}.thinking i:nth-child(3){animation-delay:150ms}.thinking i:nth-child(4){animation-delay:300ms}
 .card .t.long{font-size:34px;line-height:42px}
 @media (orientation:landscape) and (min-width:900px){.card.row .t.long{font-size:36px;line-height:44px}}
+
+/* ---- fix round 3 ---- */
+.ch{white-space:nowrap}
+.ch.calm .rb{background:var(--blue);color:#fff}
+.ttl .tt1,.ttl .tt2{display:block}
+.ttl{position:relative}.ttl .tt2{position:absolute;left:0;top:0;opacity:0;animation:lab2 var(--d-fast) 1700ms forwards}.ttl .tt1{animation:lab1 var(--d-fast) 1700ms forwards}
+.seplay{display:flex;flex-direction:column;gap:12px;height:100%;max-width:100%}
+.thumbbox{flex:1;min-height:0;aspect-ratio:9/16;align-self:center;border:3px solid #fff;overflow:hidden;background:#000}
+.sepanel{flex:none;align-self:stretch;display:flex;align-items:center;gap:16px;background:var(--blue-d);border:3px solid var(--blue-l);border-radius:28px;padding:12px 16px;color:#fff}
+.sepanel .rb{width:72px;height:72px;background:var(--green);color:var(--ink);flex:none}
+.sepanel b{display:block;font:600 24px/28px Fredoka,"Baloo Bhaijaan 2",sans-serif}
+.sepanel .h{display:block;font:500 18px/24px Poppins,sans-serif}
+@media (max-height:700px){.sepanel{padding:8px 12px}.sepanel .rb{width:64px;height:64px}}
+.breath .cd{position:absolute;inset:0;margin:auto;height:min(94%,420px);width:auto;aspect-ratio:1}
+.breath .cdf{stroke-dasharray:100 100;animation:cdown 20s linear 1 forwards}
+@keyframes cdown{to{stroke-dashoffset:100}}
+/* celebration finishes, then the choices fade in; nothing moves once choices are visible */
+.confetti i{animation-delay:420ms;animation-duration:1000ms}
+.ch{animation:fadein 300ms var(--ease) 1500ms backwards}
+.ch:nth-child(n){animation-delay:1500ms}
+@media (orientation:landscape) and (min-width:900px){.rband{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:28px 24px}.rband .rprog,.rband .coach{order:-1;flex-basis:100%}}
+.breath .cd{width:96%;height:96%;aspect-ratio:auto}
+.breath img{height:64%}.breath .ring{height:min(62%,260px)}.breath .ring.r2{height:min(80%,340px)}
 .card.row .breath{flex:1 1 0}@media (orientation:landscape) and (min-width:900px){.card.row .breath{height:100%;max-width:44%}.breath img{height:90%}}
 </style></head>
 <body class="child">
-<main class="screen ad"><div class="center"><section class="card row"><div class="breath"><span class="ring r2"></span><span class="ring"></span><img src="../assets/teemu/teemu-standing-techbook.png" alt="Teemu breathes with you"></div><h1 class="t">Breathe</h1><div class="right"><p class="sub">Breathe in. Breathe out.</p><div class="choices"><a class="ch again" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Watch more</a><a class="ch pick" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="10.5" r="1.5"/><path d="M3 16l4-3 3 2 3-3 4 4"/></svg></span>Back to shelf</a><a class="ch rest" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15.5A7.5 7.5 0 0 1 9 5a7.5 7.5 0 1 0 10 10.5z"/><path d="M14 3h4l-4 4h4"/></svg></span>Rest</a></div></div></section></div></main>
+<main class="screen ad"><div class="center"><section class="card row" aria-label="Breathe with Teemu"><div class="breath"><span class="ring r2"></span><span class="ring"></span><svg class="cd" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(27,67,149,.2)" stroke-width="5"/><circle class="cdf" cx="50" cy="50" r="46" fill="none" stroke="#1A4395" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 50 50)"/></svg><img src="../assets/teemu/teemu-standing-techbook.png" alt="Teemu breathes with you"></div><h1 class="t">Breathe with Teemu</h1><div class="right"><p class="sub">Breathe in. Breathe out.</p></div></section></div></main>
 </body></html>

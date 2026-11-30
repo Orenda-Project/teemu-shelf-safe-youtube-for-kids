@@ -350,8 +350,31 @@ html[lang=ur] .little .tile .nm{min-height:72px;line-height:36px}
 .thinking i{width:14px;height:14px;border-radius:50%;background:#fff;animation:dotb 900ms ease-in-out infinite}.thinking i:nth-child(3){animation-delay:150ms}.thinking i:nth-child(4){animation-delay:300ms}
 .card .t.long{font-size:34px;line-height:42px}
 @media (orientation:landscape) and (min-width:900px){.card.row .t.long{font-size:36px;line-height:44px}}
+
+/* ---- fix round 3 ---- */
+.ch{white-space:nowrap}
+.ch.calm .rb{background:var(--blue);color:#fff}
+.ttl .tt1,.ttl .tt2{display:block}
+.ttl{position:relative}.ttl .tt2{position:absolute;left:0;top:0;opacity:0;animation:lab2 var(--d-fast) 1700ms forwards}.ttl .tt1{animation:lab1 var(--d-fast) 1700ms forwards}
+.seplay{display:flex;flex-direction:column;gap:12px;height:100%;max-width:100%}
+.thumbbox{flex:1;min-height:0;aspect-ratio:9/16;align-self:center;border:3px solid #fff;overflow:hidden;background:#000}
+.sepanel{flex:none;align-self:stretch;display:flex;align-items:center;gap:16px;background:var(--blue-d);border:3px solid var(--blue-l);border-radius:28px;padding:12px 16px;color:#fff}
+.sepanel .rb{width:72px;height:72px;background:var(--green);color:var(--ink);flex:none}
+.sepanel b{display:block;font:600 24px/28px Fredoka,"Baloo Bhaijaan 2",sans-serif}
+.sepanel .h{display:block;font:500 18px/24px Poppins,sans-serif}
+@media (max-height:700px){.sepanel{padding:8px 12px}.sepanel .rb{width:64px;height:64px}}
+.breath .cd{position:absolute;inset:0;margin:auto;height:min(94%,420px);width:auto;aspect-ratio:1}
+.breath .cdf{stroke-dasharray:100 100;animation:cdown 20s linear 1 forwards}
+@keyframes cdown{to{stroke-dashoffset:100}}
+/* celebration finishes, then the choices fade in; nothing moves once choices are visible */
+.confetti i{animation-delay:420ms;animation-duration:1000ms}
+.ch{animation:fadein 300ms var(--ease) 1500ms backwards}
+.ch:nth-child(n){animation-delay:1500ms}
+@media (orientation:landscape) and (min-width:900px){.rband{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:28px 24px}.rband .rprog,.rband .coach{order:-1;flex-basis:100%}}
+.breath .cd{width:96%;height:96%;aspect-ratio:auto}
+.breath img{height:64%}.breath .ring{height:min(62%,260px)}.breath .ring.r2{height:min(80%,340px)}
 @media (orientation:landscape) and (min-width:900px){.card.row{max-width:760px}}
 </style></head>
 <body class="child">
-<main class="screen ad"><div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="center"><section class="card row" aria-label="All done"><img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves"><h1 class="t">All done</h1><div class="right"><a class="nq big" href="#">Next episode</a><div class="choices"><a class="ch again" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></span>Again</a><a class="ch pick" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="10.5" r="1.5"/><path d="M3 16l4-3 3 2 3-3 4 4"/></svg></span>Pick another</a><a class="ch rest" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15.5A7.5 7.5 0 0 1 9 5a7.5 7.5 0 1 0 10 10.5z"/><path d="M14 3h4l-4 4h4"/></svg></span>Rest</a></div></div></section></div></main>
+<main class="screen ad"><div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="center"><section class="card row" aria-label="All done"><img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves"><h1 class="t">All done</h1><div class="right"><a class="nq big" href="#">Next episode</a><div class="choices"><a class="ch again" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></span>Again</a><a class="ch pick" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="10.5" r="1.5"/><path d="M3 16l4-3 3 2 3-3 4 4"/></svg></span>Shelf</a><a class="ch rest" href="#"><span class="rb"><svg class="ic " aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15.5A7.5 7.5 0 0 1 9 5a7.5 7.5 0 1 0 10 10.5z"/><path d="M14 3h4l-4 4h4"/></svg></span>Rest</a></div></div></section></div></main>
 </body></html>

@@ -26,7 +26,7 @@ The direction is **Teemu’s Shelf**, chosen in KUR section 6: finite pages of b
 
 | Goal | Why | Where it shows |
 |---|---|---|
-| Big, few, finite | NN/g: 2 cm targets for young children; tap and swipe work for all ages, scroll and drag do not (KUR 2.1). | 4 to 9 tiles a page, page dots, no vertical scroll on any child screen. |
+| Big, few, finite | NN/g: 2 cm targets for young children; tap and swipe work for all ages, scroll and drag do not (KUR 2.1). | 4 to 9 tiles a page and page dots. Shelves page sideways and never scroll. The Shorts reel is a finite vertical pager: one Short at a time, moved by a deliberate swipe or press, ending on a "That’s all" card. |
 | Pictures before words | Pre-readers; Khan Academy Kids library pattern (KUR 1). | Picture first, name second; every tile picture is a 4:3 crop. |
 | A real ending | Hiniker 2018: autoplay tempts preschoolers; Radesky 2022: manipulative features are common (KUR 2.5). | "All done" card, no autoplay, Rest screen. |
 | Nothing over the player | YouTube Required Minimum Functionality forbids overlays (PLAN 3 and 5). | Controls in bands beside or below the player; the player is removed before the All done or Paused screen. |
@@ -54,11 +54,11 @@ Where this design goes beyond KUR, because the checks found problems:
 4. Tap a video: the **player** loads (Teemu thinks in the band). Back to shelf, Pause and (Big band only) a seek bar sit outside the player.
 5. Tap Pause (or tap the player): the player is removed and the **Paused screen** appears. Resume builds a new player.
 6. The video nears its end: the app pauses one second before the end, removes the player and shows **All done**.
-7. Choose Again, Pick another or Rest (and Next episode if the parent turned on Play in order). Nothing starts by itself.
+7. Choose Again, Shelf or Rest (and Next episode if the parent turned on Play in order). Nothing starts by itself.
 8. **Shorts.** Tap the Shorts tile: the **reel page**. The first time, a hand and "Swipe up here" teach the swipe on the bottom band. Swipe up (starting in a band, or the side gutters on a tablet) or press Next for the next Short; Previous goes back. While the page moves only thumbnails move; the Short starts when the page settles.
 9. A Short ends: the player is removed and **Watch again** shows with "Swipe for the next one". There is no loop and no automatic next.
 10. Every N Shorts (the parent’s choice, default off) a **breathe break** runs for about 20 seconds. After the session count (default 10) the **"That’s all"** card shows, and the Shorts tile rests. When the daily Shorts time is used up: **"That’s all for Shorts today"**; the shelf stays open for long videos if overall time remains.
-11. When overall time is up, or after 60 seconds idle on All done: the **Rest screen**. Only the parent gate leaves it.
+11. When overall time is up, or after 60 seconds without a touch on All done, or 5 minutes without a touch on the shelf (PLAN T4): the **Rest screen**. Only the parent gate leaves it.
 12. At any time: hold the lock for 3 seconds to start the parent gate.
 
 ```mermaid
@@ -76,7 +76,7 @@ flowchart TD
   G -->|Back to shelf| E
   F -->|one second before end| H[Player removed, All done]
   H -->|Again| F
-  H -->|Pick another| D
+  H -->|Shelf| D
   H -->|Rest| R[Rest screen]
   H -->|Next episode, only if Play in order| F
   H -->|60 s idle| R
@@ -103,7 +103,7 @@ flowchart TD
 2. **Every later visit.** On the child side hold the lock for 3 seconds, then enter the PIN (or use fingerprint if enabled).
 3. **Library.** Pick the child, see the list, remove items, read why something cannot play.
 4. **Add a link.** Paste a link (or share from the YouTube app, which opens the gate first), read the preview, choose which kind to add (Both, Long videos or Shorts, with counts), choose All videos or Pick videos, choose children, Approve.
-5. **Child profile.** Name, picture, age band, daily limit, captions, Play in order, Less motion, and a **Shorts section** (off by default; Shorts each session, each day, rest between sessions, breathe break, order, watch again, and today’s usage). Language is app-wide and bedtime is v1.1.
+5. **Child profile.** Name, picture, age band, daily limit (default 60 minutes), captions, Play in order, Less motion, and a **Shorts section** (off by default; Shorts each session, each day, rest between sessions, breathe break, order, watch again, and today’s usage). Language is app-wide and bedtime is v1.1.
 5a. **Shorts list.** The approved Shorts in play order, My order or Shuffle, remove. Drag-to-reorder is not in v1.0. A single Short’s link shows a Short preview before approval.
 6. **Starter packs (v1.1 proposal).** Preview, then Add pack.
 7. **Leave.** One tap on "Back to child mode" in the app bar, then the **pin prompt**, then kid mode.
@@ -232,7 +232,7 @@ Other sizes: [360x640](design/screens/child-player-360x640.png) · [600x960](des
 
   *Annotation, not part of the UI:* the 16:9 rectangle holds an illustrated still. In the app it is YouTube’s embedded iframe, and everything we draw stays outside it. The panel under the player is our own view. We decided the lower half of a portrait phone shows the channel name and length (what the child already chose), the seek bar and Pause, and nothing else. It does not show "up next": that is a recommendation and an autoplay cue. The only next-video control is the Next episode button on the All done card, and only for sources a parent marked Play in order.
 - **Components.** Player frame (square corners), Back button, title, control panel (Blue dark, Blue light rim) with channel picture, name, length, seek bar with a plain 64 px knob (a dot, no arrow, so the playing state reads one way), Pause button.
-- **States.** Loading: our spinner sits in the Pause band, not on the player. Buffering: same, timer stopped. Error (embedding off, removed, no referer): a Teemu "This one won’t play" screen with Pick another and Home. Offline: the same card with "We need the internet to watch". Controls never hide on a timer.
+- **States.** Loading: our spinner sits in the Pause band, not on the player. Buffering: same, timer stopped. Error (embedding off, removed, no referer): a Teemu "This one won’t play" screen with Shelf and Home. Offline: the same card with "We need the internet to watch". Controls never hide on a timer.
 - **Copy, English.** The number seven song. Pause. Back to shelf
 - **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">نمبر سات کا گیت۔ روکیں۔ شیلف پر واپس</span>
 
@@ -255,10 +255,10 @@ Other sizes: [360x640](design/screens/child-paused-360x640.png) · [600x960](des
 Other sizes: [360x640](design/screens/child-all-done-360x640.png) · [600x960](design/screens/child-all-done-600x960.png) · [800x1280](design/screens/child-all-done-800x1280.png). Source: [`design/mockups/child-all-done.html`](design/mockups/child-all-done.html)
 
 - **What it is for.** The real end of a video. The player is removed first, then this card appears in its place, with our own thumbnail and title. Three equal choices. No timer on the card; after 60 seconds without a touch the app moves to the Rest screen. Nothing plays by itself.
-- **Components.** Card (Pale Turquoise, radius 28) that fills the screen, big Teemu waving, title, video chip, three round choices with 3 px Blue dark rims and a short label under each: Again (circular arrow, green), Pick another (pictures icon, yellow), Rest (moon with a z, blue). The old grid icon read as a menu and was replaced.
+- **Components.** Card (Pale Turquoise, radius 28) that fills the screen, big Teemu waving, title, video chip, three round choices with 3 px Blue dark rims and a short label under each: Again (circular arrow, green), Shelf (pictures icon, yellow), Rest (moon with a z, blue); every label is one word so it stays on one line at 360 px wide. The old grid icon read as a menu and was replaced.
 - **States.** Series source: see the next screen. Again limit reached (v1.1): Again shows greyed with a moon and a voice line. Time limit reached while the video ends: the Rest screen wins.
-- **Copy, English.** All done. Again. Pick another. Rest
-- **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">ختم ہو گیا۔ دوبارہ۔ اور چنیں۔ آرام</span>
+- **Copy, English.** All done. Again. Shelf. Rest
+- **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">ختم ہو گیا۔ دوبارہ۔ شیلف۔ آرام</span>
 
 ### Child: "All done" with Next episode
 
@@ -314,7 +314,7 @@ Other sizes: [360x640](design/screens/child-shelf-shorts-rest-360x640.png) · [6
 
 Other sizes: [360x640](design/screens/child-reel-360x640.png) · [600x960](design/screens/child-reel-600x960.png) · [800x1280](design/screens/child-reel-800x1280.png). Source: [`design/mockups/child-reel.html`](design/mockups/child-reel.html)
 
-- **What it is for.** One Short at a time in YouTube’s player, tall but not full-screen: a 9:16 rectangle that fills the space between a top band and a bottom band (measured in the mockups: 239 x 424 on a 360 x 640 phone, 359 x 639 at 412 x 915, 405 x 720 in landscape on 1280 x 800; PLAN asks for about 230 x 410 on the smallest phone; never under 200 x 200). Nothing is drawn on the player. The top band holds Back, the title and the Grown-ups lock; the bottom band holds Previous, the progress cue and Next. **Swipe:** in v1.0 a swipe works only when it starts in a band (or in the side gutters on a tablet or in landscape); a swipe on the video itself is not offered, because touches on the player belong to YouTube (PLAN section 5.7). Next and Previous are large round buttons, so the swipe is never the only way. Swipe up goes to the next Short, as in YouTube’s own feed. **Progress:** ten segments, finished ones short, the current one taller, with "3 of 10" under them; a pre-reader reads the segments, a reader reads the number. **One player at a time:** while the page moves, only our thumbnails move; the player is released at the start of a drag or press and attached on the settled page, and the Short starts when the page settles.
+- **What it is for.** One Short at a time in YouTube’s player, tall but not full-screen: a 9:16 rectangle that fills the space between a top band and a bottom band (measured in the mockups: 239 x 424 on a 360 x 640 phone, 359 x 639 at 412 x 915, 405 x 720 in landscape on 1280 x 800; PLAN asks for about 230 x 410 on the smallest phone; never under 200 x 200). Nothing is drawn on the player. The top band holds Back, the title and the Grown-ups lock; the bottom band holds Previous, the progress cue and Next. **Swipe:** in v1.0 a swipe works only when it starts in a band (or in the side gutters on a tablet or in landscape); a swipe on the video itself is not offered, because touches on the player belong to YouTube (PLAN section 5.7). **Buttons:** Previous is a left-pointing arrow in a yellow round button on the leading side, and Next a right-pointing arrow in a yellow round button on the trailing side (both mirrored in Urdu), with their words kept: the same arrow language the child already learned on the shelf pager. The swipe is never the only way. Swipe up on a band goes to the next Short, as in YouTube’s own feed, and the first-use coach shows it with a hand moving up. **Progress:** ten segments, finished ones short, the current one taller, with "3 of 10" under them; a pre-reader reads the segments, a reader reads the number. **One player at a time:** while the page moves, only our thumbnails move; the player is released at the start of a drag or press and attached on the settled page, and the Short starts when the page settles.
 - **Components.** Top band (Back, title, Grown-ups lock, Teemu in landscape), 9:16 stage with player frame, bottom band (Previous, progress cue, Next). Landscape and tablets: the 9:16 player is centred and the bands become side gutters (title and Teemu on one side, Previous, progress and Next stacked on the other).
 - **States.** Loading: next screen. Playing: as shown. Error (embedding off, removed): Teemu card "This one won’t play" with Next and Back to shelf. Offline: "We need the internet to watch". Between Shorts the segment and "3 of 10" change (see motion).
 - **Copy, English.** Dancing chick. 3 of 10. Previous. Next
@@ -350,10 +350,10 @@ Other sizes: [360x640](design/screens/child-reel-loading-360x640.png) · [600x96
 
 Other sizes: [360x640](design/screens/child-reel-short-end-360x640.png) · [600x960](design/screens/child-reel-short-end-600x960.png) · [800x1280](design/screens/child-reel-short-end-800x1280.png). Source: [`design/mockups/child-reel-short-end.html`](design/mockups/child-reel-short-end.html)
 
-- **What it is for.** When a Short ends the player is removed and its thumbnail shows with a big "Watch again" button and the hint "Swipe for the next one". It does not loop and does not move on by itself (PLAN R4). The overlay sits on our own thumbnail, not on the player.
-- **Components.** Thumbnail with Watch again (96 px green round) and hint; the same bands.
+- **What it is for.** When a Short ends the player is removed and its thumbnail shows with a big "Watch again" button and the hint "Swipe for the next one". It does not loop and does not move on by itself (PLAN R4). The text and the button sit on a solid panel below the thumbnail, never on the picture.
+- **Components.** Our thumbnail (no text on it), a solid Blue dark panel under it holding Watch again (a 72 px green round button) and the hint; the same bands.
 - **States.** Watch again builds a new player. Last Short of the session: the "That’s all" card follows when the child moves on.
-- **Copy, English.** Watch again. Swipe for the next one
+- **Copy, English.** Watch again. Swipe up for the next one
 - **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">دوبارہ دیکھیں۔ اگلے کے لیے سوائپ کریں</span>
 
 ### Child: Shorts, "That’s all"
@@ -362,23 +362,41 @@ Other sizes: [360x640](design/screens/child-reel-short-end-360x640.png) · [600x
 
 Other sizes: [360x640](design/screens/child-reel-end-360x640.png) · [600x960](design/screens/child-reel-end-600x960.png) · [800x1280](design/screens/child-reel-end-800x1280.png). Source: [`design/mockups/child-reel-end.html`](design/mockups/child-reel-end.html)
 
-- **What it is for.** After the last Short of the session (default 10), a card with Teemu: Again (only if the parent allows watching the reel again), Back to shelf, Rest. It never wraps to the first Short by itself. After this the Shorts tile rests for the gap (PLAN R5).
-- **Components.** All done card, three round choices, star burst once around the card.
-- **States.** Replay off: Again is not drawn and the two remaining choices centre.
-- **Copy, English.** That’s all. Again. Back to shelf. Rest
+- **What it is for.** After the last Short of the session (default 10), a card with Teemu: Again (only if the parent allows watching the reel again), Shelf, Rest. It never wraps to the first Short by itself. After this the Shorts tile rests for the gap (PLAN R5).
+- **Components.** All done card, round choices (Again only in the replay variant), star burst once around the card, finishing before the choices fade in.
+- **Variants.** Replay not allowed (the default, drawn above): Shelf and Rest. Replay allowed (a parent switch): Again, Shelf and Rest.
+
+<table><tr><td valign="top"><img src="design/screens/child-reel-end-replay-412x915.png" width="230" alt="child-reel-end-replay at 412x915"><br><sub>412x915</sub></td><td valign="top"><img src="design/screens/child-reel-end-replay-1280x800.png" width="460" alt="child-reel-end-replay at 1280x800"><br><sub>1280x800 landscape</sub></td></tr></table>
+
+Other sizes: [360x640](design/screens/child-reel-end-replay-360x640.png) · [600x960](design/screens/child-reel-end-replay-600x960.png) · [800x1280](design/screens/child-reel-end-replay-800x1280.png). Source: [`design/mockups/child-reel-end-replay.html`](design/mockups/child-reel-end-replay.html)
+
+- **States.** Replay off: Again is not drawn and the two remaining choices centre. Replay on: all three, as in the second render.
+- **Copy, English.** That’s all. Again (replay variant only). Shelf. Rest
 - **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">بس اتنا ہی۔ دوبارہ۔ شیلف پر واپس۔ آرام</span>
 
-### Child: breathe break
+### Child: breathe break (breathing state)
 
 <table><tr><td valign="top"><img src="design/screens/child-reel-break-412x915.png" width="230" alt="child-reel-break at 412x915"><br><sub>412x915</sub></td><td valign="top"><img src="design/screens/child-reel-break-1280x800.png" width="460" alt="child-reel-break at 1280x800"><br><sub>1280x800 landscape</sub></td></tr></table>
 
 Other sizes: [360x640](design/screens/child-reel-break-360x640.png) · [600x960](design/screens/child-reel-break-600x960.png) · [800x1280](design/screens/child-reel-break-800x1280.png). Source: [`design/mockups/child-reel-break.html`](design/mockups/child-reel-break.html)
 
-- **What it is for.** Optional, off by default; the parent picks every 3, 5 or 10 Shorts. The player is removed and Teemu breathes with the child for about 20 seconds: two white rings grow and shrink slowly, three times, and the words say "Breathe in. Breathe out." The child cannot skip it; the parent gate can. Then Watch more, Back to shelf or Rest (PLAN R7). The breathing is information, so it still runs with Less motion, but as a static ring with a filling bar.
-- **Components.** Card (Pale Turquoise), breathing rings, Teemu with his book, title, three round choices.
-- **States.** No states. Reduced motion: static ring plus bar.
-- **Copy, English.** Breathe. Breathe in. Breathe out. Watch more
-- **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">سانس لیں۔ سانس اندر۔ سانس باہر۔ مزید دیکھیں</span>
+- **What it is for.** Optional, off by default; the parent picks every 3, 5 or 10 Shorts. The player is removed and Teemu breathes with the child for about 20 seconds (PLAN R7). Two soft rings grow and shrink slowly, three times. A thin dark ring around them is the countdown: it shrinks away over the 20 seconds, so a pre-reader sees time running out without a number. There are no buttons at all; the child cannot skip it, only the parent gate can. The breathing is information, so it still runs with Less motion, as a static ring plus a filling bar.
+- **Components.** Card (Pale Turquoise), two breathing rings, countdown ring, Teemu with his book, title, one line of words. No controls.
+- **States.** The countdown ends and the card changes to the next screen. Reduced motion: static ring plus bar.
+- **Copy, English.** Breathe with Teemu. Breathe in. Breathe out.
+- **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">ٹیمو کے ساتھ سانس لیں۔ سانس اندر۔ سانس باہر۔</span>
+
+### Child: breathe break (after the breath)
+
+<table><tr><td valign="top"><img src="design/screens/child-reel-break-after-412x915.png" width="230" alt="child-reel-break-after at 412x915"><br><sub>412x915</sub></td><td valign="top"><img src="design/screens/child-reel-break-after-1280x800.png" width="460" alt="child-reel-break-after at 1280x800"><br><sub>1280x800 landscape</sub></td></tr></table>
+
+Other sizes: [360x640](design/screens/child-reel-break-after-360x640.png) · [600x960](design/screens/child-reel-break-after-600x960.png) · [800x1280](design/screens/child-reel-break-after-800x1280.png). Source: [`design/mockups/child-reel-break-after.html`](design/mockups/child-reel-break-after.html)
+
+- **What it is for.** When the 20 seconds end, two choices of equal size, shape and weight: Shelf and More. Both use the calm blue, neither is green or primary, so the break does not push the child back into the reel. Nothing moves.
+- **Components.** All-done style card, Teemu waving, title, one line, two round choices (Blue, white icon, label under).
+- **States.** No states.
+- **Copy, English.** All calm. Nice breathing. Shelf. More
+- **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">سکون۔ اچھی سانس۔ شیلف۔ مزید</span>
 
 ### Child: "That’s all for Shorts today"
 
@@ -399,9 +417,9 @@ Other sizes: [360x640](design/screens/child-reel-timeup-360x640.png) · [600x960
 Other sizes: [360x640](design/screens/child-reel-empty-360x640.png) · [600x960](design/screens/child-reel-empty-600x960.png) · [800x1280](design/screens/child-reel-empty-800x1280.png). Source: [`design/mockups/child-reel-empty.html`](design/mockups/child-reel-empty.html)
 
 - **What it is for.** By the plan the Shorts tile is hidden when there are no approved Shorts, so a child normally never sees this. It exists for the rare case where the last Short becomes unplayable during a session.
-- **Components.** Speech bubble with a vertical-phone icon, Teemu pointing, Back.
+- **Components.** Speech bubble with a vertical-phone icon, Teemu pointing, one clear action (a wide Back to shelf button), and one line for the grown-up. No other Back control.
 - **States.** Only state.
-- **Copy, English.** Ask a grown-up to add Shorts
+- **Copy, English.** No Shorts yet. Back to shelf. Grown-up: add Shorts in the parent area
 - **Copy, Urdu (needs a native-speaker review).** <span dir="rtl" lang="ur">کسی بڑے سے شارٹس شامل کرنے کو کہیں</span>
 
 ### Child: parent gate, step 1 (hold the lock)
@@ -661,10 +679,11 @@ Owner decision B asks for lots of animation. PLAN section 4.8 (MO1 to MO8) recon
 
 1. **Delight and feedback, never a hook.** Motion answers a touch (press, page turn), explains a change (tile to player, Short to Short) or marks a natural moment (hello, All done, bedtime). It never calls the child back, never sits on a choice to tip it, and never grows with the number of videos watched.
 2. **Nothing animates on or over the player, and the player is never animated.** No scale, fade, rotate or move of a live player. During a Short swipe the player is released and only our thumbnails move (PLAN MO4 and section 5.7). Bursts, stars and Teemu live in bands or on cards that replace the player.
-3. **The biggest moment is for stopping.** The star burst and Teemu's hop belong to All done and the end of a session, not to starting, and not to each Short. A Short's end has only a small pop of the Watch again button.
-4. **Few things move at once** (at most three), each once or a few times. Loops run only while something is loading. No idle loops, no shimmer over pictures, no blur, no animated shadow.
-5. **The parent side stays quiet:** standard Material motion only, no Teemu, no particles (MO7).
-6. **Every animation ends in the layout you would see with no animation.** That is how the static renders and the reduced-motion behaviour work.
+3. **Decision points stay still.** Where a choice is on screen, nothing moves. A celebration plays first, finishes, and only then do the choices fade in; after that the screen is still. Motion never sits next to a button to make it more tempting.
+4. **The biggest moment is for stopping.** The star burst and Teemu's hop belong to All done and the end of a session, not to starting, and not to each Short. A Short's end has only a small pop of the Watch again button.
+5. **Few things move at once** (at most three), each once or a few times. Loops run only while something is loading. No idle loops, no shimmer over pictures, no blur, no animated shadow.
+6. **The parent side stays quiet:** standard Material motion only, no Teemu, no particles (MO7).
+7. **Every animation ends in the layout you would see with no animation.** That is how the static renders and the reduced-motion behaviour work.
 
 **Duration and easing tokens**
 
@@ -690,14 +709,14 @@ Owner decision B asks for lots of animation. PLAN section 4.8 (MO1 to MO8) recon
 | Tile to player | The tile picture grows into the player rectangle; the shelf fades; the bands fade in | 520 ms | `SharedTransitionLayout` with `sharedBounds` on our image only; the player view is attached after the move ends | Cross-fade |
 | Player loading | Teemu bobs in the band, three dots pulse; stops when ready | loops while loading | `rememberInfiniteTransition` inside `if (loading)` | Static Teemu and dots |
 | Paused and Resume | Cross-fade between the player and the thumbnail screen | 200 ms | `AnimatedContent` with `fadeIn` and `fadeOut` | Instant |
-| All done | The card rises; Teemu hops with squash and stretch; one burst of at most 24 stars outward and fading; the three choices pop 100 ms apart | 420 ms; hop 800 ms; burst 1.3 s once; pops 380 ms | `AnimatedVisibility`; hop with `keyframes` on `translationY` and `scaleY`; burst on a `Canvas` with one `Animatable` and a particle list; pops with `ease.spring` | Card appears; no hop, no burst |
+| All done | The card rises; Teemu hops with squash and stretch; one burst of at most 24 stars outward and fading. The celebration plays once and is finished (about 1.4 s) before the choices fade in (300 ms, no movement). Once the choices are visible nothing moves | card 420 ms; hop 800 ms; burst 1 s; choices fade from 1.5 s | `AnimatedVisibility`; hop with `keyframes` on `translationY` and `scaleY`; burst on a `Canvas` with one `Animatable` and a particle list; `AnimatedVisibility(visible = celebrationDone, enter = fadeIn(tween(300)))` for the choices | Card and choices appear at once; no hop, no burst |
 | Rest screen | Moon and stars fade in; Teemu sways slowly (3 degrees); two "z" float up twice; floor turns to night | 0.9 s; sway 3.6 s once | `animateColorAsState` for the floor; `Animatable` rotation; `graphicsLayer` alpha and `translationY` for the z letters | Static |
 | Time limit reached | The current card cross-fades to the Rest or "That's all for Shorts today" card; no countdown, no shake | 200 ms | `AnimatedContent` | Instant |
 | Shorts tile | Same entrance as any tile; the resting tile fades its moon in once, no wiggle | 320 ms | as tiles | Instant |
 | Reel swipe or Next | The current thumbnail slides up and out while the next slides in from below; one progress segment shrinks and the next grows; "3 of 10" swaps to "4 of 10" | 380 ms; segments 200 ms | `VerticalPager` page offset with `graphicsLayer`; the player is released at drag start (`PlayerHost` leaves the composition); segments with `animateDpAsState`; the label with `AnimatedContent` | 100 ms cross-fade |
 | Swipe hint (first use) | A hand nudges up twice in the bottom band | 1.1 s, twice | `rememberInfiniteTransition` limited by a counter | Static hand |
 | Short ended | The thumbnail shows; Watch again pops in | 380 ms | `AnimatedVisibility` with `scaleIn(spring)` | Instant |
-| Breathe break | Two rings grow and shrink three times with Teemu; the words match | 4.2 s x 3 | `rememberInfiniteTransition` stopped after three cycles | Static ring and a filling bar (the timing is information) |
+| Breathe break | Two rings grow and shrink three times with Teemu; a thin countdown ring shrinks away over 20 s; the words match; no buttons until it ends, then two equal calm choices fade in | 4.2 s x 3; countdown 20 s | `rememberInfiniteTransition` stopped after three cycles | Static ring and a filling bar (the timing is information) |
 | Parent screens | Material defaults: screen transitions, ripples, switch and field animation | per Material | Material 3 components | Follows the system setting |
 
 **Teemu: what stills can do now, and what needs animated art.** The repo has four still poses in `design/assets/teemu/` (waving, pointing, presenting, standing with his book). The brand kit's fifth file is a logo lockup, not a pose, so there are four stills, not five. PLAN MO1 names five Teemu states (greeting, pointing, celebrating, breathing, sleepy); with stills they are made like this.
@@ -751,12 +770,12 @@ The night theme is a **v1.1 proposal**. Day: Blue floor. Night: Blue dark floor,
 | **Shorts tile** | A normal tile (first cell of page 1) whose 4:3 picture is a vertical phone with Teemu in it and two arrows; name "Shorts" | Hidden if Shorts is off or nothing is approved. Resting after a session: moon picture, does not open. No counter, no badge. |
 | **Reel stage** | A 9:16 player frame, square corners, between a top band and a bottom band; centred with side gutters on wide screens | The player is at least 200 x 200 dp (about 230 x 410 on a 360 x 640 phone). Nothing over it. One player at a time. Swipes start in the bands or gutters only. |
 | **Progress cue** | Row of segments (finished short, current tall, the rest dim) and "3 of 10" at 20 px | Position is the segment height, not colour. Readable without reading. |
-| **Next and Previous** | 72 px round, Yellow, down chevron for Next and up chevron for Previous (as in PLAN), label under on tall screens | Never the only way in the other direction: they are the fallback for the swipe. Same size and weight. |
+| **Next and Previous** | 72 px round, Yellow; Next has a right-pointing arrow on the trailing side, Previous a left-pointing arrow on the leading side (mirrored in Urdu), labels kept on tall screens | The same arrows as the shelf pager. They are the fallback for the swipe, which stays an up swipe on the bands. Same size and weight. |
 | **Swipe coach** | Up chevron, hand icon and "Swipe up here" in the bottom band | First use only; nudges twice, then gone. |
-| **Short-end overlay** | Watch again 96 px green round and "Swipe for the next one" on our own thumbnail | Only after the player is removed. |
-| **Break card** | All-done card with two breathing rings behind Teemu, title, three choices | The child cannot skip it. Static ring plus bar with Less motion. |
+| **Short-end panel** | A solid Blue dark panel under our thumbnail: Watch again (72 px green round) and "Swipe up for the next one" | Only after the player is removed. No text on the picture. |
+| **Break card** | Breathing state: card with two breathing rings and a shrinking countdown ring behind Teemu, no controls; after the breath: two equal calm choices | The child cannot skip it. Static ring plus bar with Less motion. |
 | **Thinking band** | Teemu bobbing with three pulsing dots | Only while loading. |
-| **Round choice** | 112 (96 under 420 px) round, 52 icon with 3 px stroke, label under | Again: circular arrow, Green. Pick another: pictures, Yellow. Rest: moon with a z, Blue with a white icon. |
+| **Round choice** | 112 (96 under 420 px) round, 52 icon with 3 px stroke, label under | Again: circular arrow, Green. Shelf: pictures, Yellow. Rest: moon with a z, Blue with a white icon. |
 | **Nuqta button** | Soft pointed-end hexagon, Green fill, 3 px rim, label 24 | For "Next episode" and any single wide child action. Never a plain pill. |
 | **Profile card** | White card, 1:1 face on a tint, name 28 | Faces are simple round characters; no photos of children. |
 | **Rest screen** | Night floor, yellow moon and two stars, Teemu, title, Grown-ups lock | The child cannot close it. |
@@ -768,7 +787,7 @@ The night theme is a **v1.1 proposal**. Day: Blue floor. Night: Blue dark floor,
 | **Option card** | Border 2 px; selected 4 px with a filled tick | Selection is thickness plus tick plus filled circle, not colour alone. |
 | **Switch** | 52 x 32 track, tick in the thumb when on, the word On or Off beside it | The whole row is 56 high. |
 | **Stepper** | Minus, value in Fredoka, plus; 48 targets | Steps of 5 minutes, 15 to 180. |
-| **Timer ring** | 128 ring, 14 px stroke, number inside, words "of 45 min" | Always has the number, never colour only. |
+| **Timer ring** | 128 ring, 14 px stroke, number inside, words "of 60 min" | Always has the number, never colour only. |
 | **Pack card** (v1.1 proposal) | Four pictures, title, language tag, count and ages, two buttons | Placeholders until packs are reviewed. |
 | **Banner** | Pale Turquoise, info icon, ink text | Information only. Errors use the red disc row. |
 
@@ -776,7 +795,7 @@ The night theme is a **v1.1 proposal**. Day: Blue floor. Night: Blue dark floor,
 
 - **TalkBack.** Every tile has a `contentDescription` equal to its title. Icon buttons are named for their purpose: "Back to shelf", "Pause", "Resume", "Next page", "Parent area. Hold for 3 seconds". The Grown-ups lock has a custom accessibility action "Open parent area" that still needs the PIN. The page dots are one element: "Page 1 of 3". The player placeholder is described by the video title. Reading order: top bar, grid left to right (right to left in Urdu), pager.
 - **Font scaling.** Parent screens must work at 200% with no clipping (wrap, grow, scroll). Child screens use fixed large sizes and must not clip at 130%; tile name areas have a minimum height for two lines and grow, and the grid rows share the height.
-- **Colour blindness.** State is never colour alone: selected cards add thickness and a tick; PIN dots change fill; the hold ring shows length; Rest is a moon, Again a circular arrow, Pick another a grid; warnings have an icon. The brand’s grayscale test passes because labels on Green and Yellow are ink.
+- **Colour blindness.** State is never colour alone: selected cards add thickness and a tick; PIN dots change fill; the hold ring shows length; Rest is a moon, Again a circular arrow, Shelf a grid; warnings have an icon. The brand’s grayscale test passes because labels on Green and Yellow are ink.
 - **Right to left.** Use `start` and `end`, never left and right. Mirror: grid order, pager direction, back and forward chevrons, bar order, the position of the avatar and the lock. Do not mirror: play and pause icons, Teemu, numbers and times, the clock icon. Wrap numbers and Latin names with `BidiFormatter.unicodeWrap`. Urdu tile names are Baloo Bhaijaan 2 at 24 sp with a 72 dp name area; parent paragraphs use Nastaliq at 18 sp or more with line height 2.
 - **Shorts reel, TalkBack.** Reading order: Back, title, the player frame ("Short 3 of 10: Dancing chick"), Previous, progress ("3 of 10"), Next, the Grown-ups lock last. The swipe is never required: Previous and Next are buttons, and the player frame has custom actions "Next Short" and "Previous Short". Page changes are announced politely ("Short 4 of 10"). Switch Access reaches both buttons. The breathing is also spoken as text ("Breathe in. Breathe out."). The progress cue is one element with `progressBarRangeInfo`.
 - **Reduced motion.** See section 4.5: the system setting and the parent’s "Less motion" switch both turn animation into instant changes or a 100 ms fade. The hold ring still fills (it is information), without easing.
@@ -794,7 +813,7 @@ The night theme is a **v1.1 proposal**. Day: Blue floor. Night: Blue dark floor,
 | Session count, then "That's all" | 10 (3 to 30) | Infinite scroll: the reel has an end and never wraps unless the parent allows replay |
 | Separate daily Shorts minutes | 15 (5 to 60) | Speed: a cap that is smaller than the overall limit |
 | Rest gap after a session | 30 minutes | The next session starting at once: the Shorts tile sleeps |
-| Breathe break every N Shorts | Off (3, 5 or 10) | Long unbroken runs: a 20-second pause the child cannot skip |
+| Breathe break every N Shorts | Off (3, 5 or 10) | Long unbroken runs: "Breathe with Teemu", a 20-second pause the child cannot skip, then two equal calm choices |
 | Watch again at the end of each Short, no loop, no auto-advance | Always | A Short that never ends, and a next Short the child did not choose |
 | Swipes start in the bands, plus big Next and Previous buttons | Always | Touching the player; also makes each move a deliberate act |
 
@@ -806,7 +825,7 @@ The night theme is a **v1.1 proposal**. Day: Blue floor. Night: Blue dark floor,
 | Scrolling lists on any child screen | Hard for under-9s (NN/g). The reel is a pager that moves one Short at a time; it is not a scroll. |
 | Looping a Short | One Short that never ends is the endless scroll in small. A parent option for a few loops is a v1.1 idea (PLAN). |
 | Streaks, badges, points or rewards for watching; animation that grows with how much was watched | Lures and guilt (Radesky 2022). There are no "new" badges in v1.0. |
-| Pulsing, sparkling or bouncing things at decision points | Lures. Motion is feedback and natural moments only (section 4.5). |
+| Pulsing, sparkling or bouncing things at decision points | Lures. Motion is feedback and natural moments only (section 4.5). On All done the hop and the stars finish before the choices fade in, and nothing moves once choices are visible. |
 | Fake urgency, countdowns on cards, "one more" | Time pressure. |
 | Characters that plead, sulk or cheer for watching | Guilt. Teemu waves goodbye and breathes with the child. |
 | Anything drawn over the YouTube player, any animation of the player, or controls that need a tap on the player | Policy: no overlays; touches on the player belong to YouTube. |
@@ -828,10 +847,10 @@ python3 docs/design/check.py --render   # also rewrite docs/design/screens/*.png
 The first full run found 33 items: single words alone on a last line in 28 places and "Paste" buttons 44 px high in 5 places. They were fixed (balanced wrapping, shorter names, taller field). Later runs after layout changes found a few more items (an overflow on the Rest screen, orphans, chips 46 px wide on the Shorts settings), also fixed. The renders use `prefers-reduced-motion: reduce`, so every PNG is a settled frame. **Final output of the last run:**
 
 ```
-checked 170 screen/size pairs (34 screens x 5 sizes); 0 finding(s)
+checked 180 screen/size pairs (36 screens x 5 sizes); 0 finding(s)
 ```
 
-What the script does not check, so a human must: contrast of text drawn on pictures (none of our text sits on pictures, so nothing needs it); spacing on the 4 px scale and nested radii (followed by construction in the CSS, not checked by the script); touch targets in dp on a real phone; Urdu line breaking by a native reader; that the Nuqta button matches the brand vector. The target rule uses CSS pixels as dp. The renders were also looked at by eye at 360x640, 412x915 and 1280x800 for the key screens.
+What the script does not check, so a human must: contrast of text drawn on pictures (none of our interface text sits on a picture: the title, labels, buttons and hints are on bands, panels, cards or the floor; the numbers and letters inside the illustrations belong to the picture); spacing on the 4 px scale and nested radii (followed by construction in the CSS, not checked by the script); touch targets in dp on a real phone; Urdu line breaking by a native reader; that the Nuqta button matches the brand vector. The target rule uses CSS pixels as dp. The renders were also looked at by eye at 360x640, 412x915 and 1280x800 for the key screens.
 
 ## 9. How to contribute a design change
 
@@ -866,11 +885,10 @@ What the script does not check, so a human must: contrast of text drawn on pictu
 
 **Still different from PLAN.md.** Nothing in behaviour or scope. PLAN.md and this design agree on every screen that is drawn.
 
-**Reel and motion (owner decisions A and B).** The mockups follow PLAN sections 4.7, 4.8 and 5.7 where they say something. Where I would choose differently, the plan's version is what is drawn and my alternative is listed here for the owner:
+**Reel and motion (owner decisions A and B).** The reel buttons follow the shelf's arrow language (Previous left, Next right, mirrored in Urdu), and the plan now says the same. The mockups follow PLAN sections 4.7, 4.8 and 5.7 where they say something. Where I would choose differently, the plan's version is what is drawn and my alternative is listed here for the owner:
 
 | Topic | Drawn (as PLAN) | My alternative |
 |---|---|---|
-| Next and Previous arrows | Next is a down arrow, Previous an up arrow | Next with the up arrow, to match "swipe up for the next" and the coach hand |
 | Order of Shorts | My order (library order) or Shuffle; no drag | The owner's brief also asked for drag-to-reorder; it would fit the Shorts list as a handle on each row |
 | Feature name | "Shorts" | A neutral name such as "Clips" avoids using YouTube's name |
 | Empty reel | Tile hidden when nothing is approved; the empty reel screen exists only for a mid-session failure | Drop the screen |

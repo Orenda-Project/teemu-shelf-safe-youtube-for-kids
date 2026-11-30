@@ -53,7 +53,7 @@ GOOD TO KNOW
 - Some videos cannot be embedded and will not play.
 - Teemu Shelf asks Android to pin the app to the screen. This helps keep the child in the app, but it does not make leaving impossible: a child can learn to unpin. Without pinning, a link inside YouTube's player can open the YouTube app. Use your phone's own controls and Family Link too.
 
-Teemu Shelf is made by Taleemabad. Teemu is our green parrot. The code is public on GitHub: https://github.com/Orenda-Project/teemu-shelf-safe-kids-videos
+Teemu Shelf is made by Taleemabad. Teemu is our green parrot. The code will be public on GitHub (draft: the repository is not public yet): https://github.com/Orenda-Project/teemu-shelf-safe-kids-videos
 
 Not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
 

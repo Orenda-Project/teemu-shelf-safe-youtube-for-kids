@@ -67,7 +67,7 @@ body=pb(f'<div class="thumb">{art("blocks","5,6,7")}</div>',playbtn('play','Resu
 w('child-paused',page('child-paused',body,CSS_C,'child','en','ltr','','Paused'))
 # all done
 def ch(cls,icn,lab): return f'<a class="ch {cls}" href="#"><span class="rb">{ic(icn,52,3)}</span>{lab}</a>'
-chs=ch('again','replay','Again')+ch('pick','pictures','Pick another')+ch('rest','sleep','Rest')
+chs=ch('again','replay','Again')+ch('pick','pictures','Shelf')+ch('rest','sleep','Rest')
 def alldone(series=False):
     if series:
         top=f'<img class="tm" src="../assets/teemu/teemu-waving.png" alt="Teemu waves"><h1 class="t">All done</h1>'
