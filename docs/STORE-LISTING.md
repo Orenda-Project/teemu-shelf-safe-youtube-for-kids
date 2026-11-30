@@ -1,0 +1,127 @@
+# Google Play store listing (DRAFT)
+
+**Draft only.** Nothing is built or submitted. Edit this text to match what actually ships. Do not claim a feature in the listing before it exists. The **Urdu text below has not been reviewed by a native speaker and needs that review before use**. Policy wording comes from [research/naming-seo.md](research/naming-seo.md) and should be re-read on the live Google Play pages at submission.
+
+## Fields
+
+| Field | Value | Length | Limit |
+|---|---|---|---|
+| App title | `Teemu Shelf: Safe Kids Videos` | 29 | 30 |
+| Short description (English) | `Parents pick the YouTube videos. Kids watch only those. No feed, no Shorts.` | 75 | 80 |
+| Short description (Urdu) | `والدین یوٹیوب ویڈیوز چنتے ہیں۔ بچے صرف وہی دیکھتے ہیں۔ نہ فیڈ، نہ شارٹس۔` | 72 | 80 |
+| Developer name | Taleemabad [to confirm: Taleemabad or Orenda Project] | | |
+| Category | Parenting or Education [to confirm: follow Play Families guidance] | | |
+| Audience | Declared in Play Console; see the audience note below [to confirm] | | |
+
+Rules followed: the title has no "YouTube", "YT" or "Tube" (YouTube branding guidelines), no emoji, no ranking claim and no repeated keywords. "YouTube" appears only in descriptions, as "works with YouTube".
+
+## Full description (English)
+
+Teemu Shelf is a safe YouTube alternative for kids. Parents paste the links to YouTube channels, playlists and videos they approve, and the child sees only that library: no feed, no Shorts, no recommendations, no endless scroll.
+
+Teemu Shelf is a parental control app built around a whitelist. Nothing plays unless a parent added it.
+
+HOW IT WORKS
+1. A parent pastes a YouTube channel, playlist or video link.
+2. The link goes into the child's approved library.
+3. The child sees big pictures of the approved channels, and nothing else.
+4. A tap plays the video. When it ends, Teemu the parrot says "all done". Nothing plays next on its own.
+
+WHAT YOU GET
+- Approved library only
+- Paste a link to add a channel, playlist or video
+- A separate library for each child
+- Parent area behind a PIN
+- Plays in YouTube's own player
+- English and Urdu
+- Free, with no ads and no accounts
+- Open source (MIT)
+
+YOUR PRIVACY
+- No account, no sign-in
+- No analytics, no ad SDKs
+- Your library and settings stay on your phone
+
+GOOD TO KNOW
+- Teemu Shelf works with YouTube. Videos play in YouTube's player, and YouTube's own ads may appear on some videos.
+- Parents choose the channels. We do not review them. A channel can have videos you would not choose, so check what you add.
+- Some videos cannot be embedded and will not play.
+- A child who knows how can leave the app. Use your phone's own controls too.
+
+Teemu Shelf is made by Taleemabad. Teemu is our green parrot. The code is public on GitHub: https://github.com/Orenda-Project/teemu-shelf-safe-kids-videos
+
+Not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
+
+Privacy policy: [to confirm: URL of the published PRIVACY.md after legal review]
+
+## Full description (Urdu) — needs native-speaker review
+
+ٹیمو شیلف بچوں کے لیے محفوظ یوٹیوب کا متبادل ہے۔ والدین ان یوٹیوب چینلز، پلے لسٹس اور ویڈیوز کے لنک پیسٹ کرتے ہیں جنہیں وہ منظور کرتے ہیں، اور بچہ صرف وہی لائبریری دیکھتا ہے۔ نہ فیڈ، نہ شارٹس، نہ سفارشات، نہ ختم نہ ہونے والی اسکرول۔
+
+ٹیمو شیلف ایک پیرنٹل کنٹرول ایپ ہے۔ جب تک والدین کوئی ویڈیو شامل نہ کریں، وہ نہیں چلتی۔
+
+یہ کیسے کام کرتی ہے
+1. والدین یوٹیوب چینل، پلے لسٹ یا ویڈیو کا لنک پیسٹ کرتے ہیں۔
+2. لنک بچے کی منظور شدہ لائبریری میں چلا جاتا ہے۔
+3. بچے کو منظور شدہ چینلز کی بڑی تصویریں نظر آتی ہیں، اور کچھ نہیں۔
+4. ٹیپ کرنے سے ویڈیو چلتی ہے۔ ختم ہونے پر طوطا ٹیمو کہتا ہے "ختم"۔ اس کے بعد کچھ خود بخود نہیں چلتا۔
+
+آپ کو کیا ملتا ہے
+- صرف منظور شدہ لائبریری
+- لنک پیسٹ کر کے چینل، پلے لسٹ یا ویڈیو شامل کریں
+- ہر بچے کی الگ لائبریری
+- والدین کا حصہ پن کے پیچھے
+- ویڈیو یوٹیوب کے اپنے پلیئر میں چلتی ہے
+- اردو اور انگریزی
+- مفت، بغیر اشتہار اور بغیر اکاؤنٹ
+- اوپن سورس (ایم آئی ٹی)
+
+آپ کی پرائیویسی
+- اکاؤنٹ یا لاگ اِن نہیں
+- کوئی اینالیٹکس نہیں، کوئی اشتہاری ایس ڈی کے نہیں
+- آپ کی لائبریری اور سیٹنگز آپ کے فون پر رہتی ہیں
+
+جاننے کی باتیں
+- ٹیمو شیلف یوٹیوب کے ساتھ کام کرتی ہے۔ ویڈیو یوٹیوب کے پلیئر میں چلتی ہے، اور کچھ ویڈیوز پر یوٹیوب کے اپنے اشتہار آ سکتے ہیں۔
+- چینل والدین چنتے ہیں۔ ہم انہیں جانچتے نہیں۔ کسی چینل میں ایسی ویڈیوز ہو سکتی ہیں جو آپ نہ چنتے، اس لیے جو شامل کریں اسے دیکھ لیں۔
+- کچھ ویڈیوز ایمبیڈ نہیں ہو سکتیں اور نہیں چلیں گی۔
+- جو بچہ طریقہ جانتا ہو وہ ایپ سے باہر نکل سکتا ہے۔ اپنے فون کے اپنے کنٹرول بھی استعمال کریں۔
+
+ٹیمو شیلف تعلیم آباد نے بنائی ہے۔ ٹیمو ہمارا سبز طوطا ہے۔ کوڈ گِٹ ہب پر سب کے لیے کھلا ہے۔
+
+یوٹیوب یا گوگل سے کوئی تعلق یا ان کی منظوری نہیں۔ YouTube گوگل ایل ایل سی کا ٹریڈ مارک ہے۔
+
+## Feature bullets (for the listing graphics and the "What's new" box)
+
+1. Only what parents approve
+2. Paste a link, add a channel
+3. No feed, no Shorts, no autoplay
+4. One library for each child
+5. English and Urdu
+6. Free, no ads, no accounts
+7. Open source
+
+## Keyword notes
+
+From the autocomplete data in [research/naming-seo.md](research/naming-seo.md) (Google web suggestions, 2026-11-30). Google Play's own search and autocomplete could **not** be checked from that environment, so confirm in the Play app before final copy.
+
+- Use each phrase **once or twice, in natural sentences**. Play's metadata policy bars repetitive or unrelated keywords, keyword stuffing and all-caps tricks.
+- Phrases to cover: "safe YouTube for kids", "safe YouTube alternative for kids" (also "YouTube Kids alternative"), "safe videos for kids", "approved YouTube channels", "whitelist", "no YouTube Shorts for kids", "parental control".
+- Already covered in the English draft: safe YouTube alternative for kids, parental control, whitelist, no Shorts, safe/approved/kids.
+- "Kids video app parental control" returned no autocomplete suggestions, so the title is not built around it.
+- "Teemu" is one letter from "Temu", which stores may autocorrect. The draft says "Teemu the parrot" and keeps "Safe Kids Videos" in the title for this reason.
+- Do not use "YouTube", "YT" or "Tube" in the title or developer name. Do not use the YouTube logo as the main graphic. Teemu is the hero image.
+- Do not claim "best", "#1", "100% safe" or "can't be bypassed".
+- Another app, KidShelf Safe Videos, exists on the App Store with a similar word. Keep "Teemu" attached to "Shelf" everywhere. [to confirm: check Google Play]
+- Trademark search for "Teemu Shelf" has **not** been done. [to confirm]
+
+## Audience note
+
+The research lists two options: declare the app as aimed at children (Families Policy applies), or position it as a parent tool. The research file says the listing, screenshots and onboarding must match whichever is declared. This draft is written to be safe either way. The decision is open. [to confirm: audience declaration, content rating (IARC) and the Data safety answers, which must come from a real network capture after the app exists]
+
+## Before this listing can be used
+
+- The app must exist and match every claim above.
+- A native Urdu speaker must review the Urdu text.
+- The privacy policy must pass legal review and be published at a public address.
+- Policy wording must be re-read on the live pages.

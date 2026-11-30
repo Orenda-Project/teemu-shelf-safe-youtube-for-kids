@@ -1,6 +1,6 @@
-# Kids safe video app (Taleemabad product): competitor research
+# Teemu Shelf: first-pass competitor research
 
-**Started:** 2026-11-30. **Decision:** Kamal said "we are going to build this as a Taleemabad product." Working name: TBD.
+**Started:** 2026-11-30. **Decision:** build this as a Taleemabad product. Final name chosen later: Teemu Shelf.
 **Idea:** parents add channel or video URLs; the child watches only that, in an app that replaces scrolling YouTube. Parent controls what the child consumes.
 **Source note:** everything below comes from App Store / Play Store / directory listings (developer marketing). Nothing was tested hands-on.
 
@@ -47,10 +47,10 @@ Also seen, not examined: Safe Stream (pastes links and video IDs), TinyTuber (da
 - Reel-style swipe feed built only from approved links: none found. Caution: it recreates the scroll habit; needs a deliberate end-of-feed.
 - Offline downloads for low-connectivity homes (not seen).
 
-## Open questions (for Kamal)
+## Open questions (at the time; see docs/PLAN.md for the current list)
 
 - Name, target age range, and whether it ships inside the Rumi/Taleemabad brand.
-- Platform: Android first? Flutter or Godot? (Kamal's other apps use com.oyekamal.* but this is a Taleemabad product, so the package name needs deciding.)
+- Platform: Android first? Which toolkit? The package name needs deciding with Taleemabad.
 - YouTube terms: embedding via the official IFrame/API player is the safe route; downloading or re-streaming is not. Offline would need own or licensed content.
 - Child-data rules: children's accounts and watch history are sensitive; collect the minimum.
 
