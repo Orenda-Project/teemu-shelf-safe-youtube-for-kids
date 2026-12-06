@@ -1,10 +1,11 @@
 # Handoff: where we are and what to do next
 
-Last updated: 2026-11-30. Read this first when picking the project back up.
+Last updated: 2026-12-06. Read this first when picking the project back up.
 
 ## State
 
-- **No app code exists.** The repo holds research, the plan, the design and the project files.
+- **Web app first (owner, 2026-12-06).** `web/` is a working Vite + React app: parent gate, child profiles, add-by-link, YouTube-like home, watch page, Shorts reel, daily limit. See `web/README.md`. Android comes after the web app.
+- Three critic rounds against live YouTube screenshots: after round 2 the critics preferred ours on 7 of 8 watch and Shorts comparisons. Channel and playlist adding is written but not yet run against the real Data API (needs a key).
 - The plan is `docs/PLAN.md`. Its box at the top lists the decisions the owner must make.
 - The design is `docs/DESIGN.md`: 36 screens at five sizes in `docs/design/screens/`, motion previews in `docs/design/motion/`.
 - The repo is private. Before it is made public, the git history must be squashed (the first commit holds a personal first name) and the contact placeholders filled.
@@ -20,7 +21,13 @@ Last updated: 2026-11-30. Read this first when picking the project back up.
 
 Not done: no test with children, no real phone, no lawyer, no native Urdu reader, no answer from YouTube.
 
-## Next session: start building
+## Next session
+
+1. Test channel and playlist adding with a real YouTube Data API key.
+2. Put the web app online (GitHub Pages or Netlify) once the owner says where.
+3. Then the Android steps below.
+
+## Android (after the web app)
 
 Work in this order. Each step maps to the roadmap in `docs/PLAN.md` section 9.
 

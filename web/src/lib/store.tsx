@@ -143,7 +143,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setVideoDuration: (videoId, sec) =>
         update((s) => {
           const v = s.videos[videoId]
-          if (!v || v.durationSec === Math.round(sec) || sec <= 0) return s
+          // ponytail: first known length wins; a pre-roll ad reports its own short duration and must not overwrite it
+          if (!v || v.durationSec || sec <= 0) return s
           return { ...s, videos: { ...s.videos, [videoId]: { ...v, durationSec: Math.round(sec) } } }
         }),
       addPlayedSeconds: (profileId, sec) => update((s) => ({ ...s, usage: { ...s.usage, [profileId]: addSeconds(s.usage[profileId], today(), sec) } })),
