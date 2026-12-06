@@ -1,0 +1,126 @@
+import { useEffect, useMemo, useState } from 'react'
+import { YouTubePlayer } from '../ui/YouTubePlayer'
+import { ChannelAvatar } from '../ui/Avatar'
+import { ReplayIcon, ArrowLeftIcon } from '../ui/Icons'
+import { VideoCard } from './Cards'
+import { EmptyShelf } from './Home'
+import { usePlaytime } from '../lib/usePlaytime'
+import { useStore } from '../lib/store'
+import { cleanTitle } from '../lib/format'
+import { go } from '../lib/router'
+import type { Profile, Video } from '../lib/types'
+
+const COUNTDOWN = 5
+
+export function Watch({ profile, video, long }: { profile: Profile; video?: Video; long: Video[] }) {
+  const { setVideoDuration } = useStore()
+  const track = usePlaytime(profile.id)
+  const [ended, setEnded] = useState(false)
+  const [round, setRound] = useState(0) // bumped by "Watch again" to remount the player
+  const [blocked, setBlocked] = useState(false)
+
+  useEffect(() => {
+    setEnded(false)
+    setBlocked(false)
+    setRound(0)
+  }, [video?.id])
+
+  const upNext = useMemo(() => {
+    if (!video) return []
+    const others = long.filter((v) => v.id !== video.id)
+    return [...others.filter((v) => v.channelKey === video.channelKey), ...others.filter((v) => v.channelKey !== video.channelKey)]
+  }, [long, video])
+
+  if (!video) return <EmptyShelf pid={profile.id} title="That video is not on your shelf" text="Go back home to pick something to watch." />
+  const next = upNext[0]
+
+  return (
+    <div className="watch">
+      <section className="watch-main" aria-label="Video">
+        <div className="stage">
+          {blocked ? (
+            <StagePanel title="This one can’t play here" text="The video’s owner does not allow it outside YouTube.">
+              <a className="btn btn-primary" href={`#/c/${profile.id}`}>Pick another</a>
+            </StagePanel>
+          ) : ended ? (
+            <EndPanel
+              pid={profile.id}
+              next={profile.autoplayNext ? next : undefined}
+              onAgain={() => {
+                setEnded(false)
+                setRound((r) => r + 1)
+              }}
+            />
+          ) : (
+            <YouTubePlayer
+              key={`${video.id}:${round}`}
+              videoId={video.id}
+              onState={(_, playing) => track(playing)}
+              onEnded={() => setEnded(true)}
+              onError={(code) => (code === 101 || code === 150 || code === 100 || code === 5 ? setBlocked(true) : undefined)}
+              onDuration={(d) => setVideoDuration(video.id, d)}
+            />
+          )}
+        </div>
+        <h1 className="watch-title">{cleanTitle(video.title)}</h1>
+        <a className="watch-channel" href={`#/c/${profile.id}/channel/${encodeURIComponent(video.channelKey)}`}>
+          <ChannelAvatar name={video.channel} url={video.avatarUrl} size={44} />
+          <span>
+            <strong>{video.channel}</strong>
+            {video.handle && <small>{video.handle}</small>}
+          </span>
+        </a>
+      </section>
+      <aside className="watch-side" aria-label="More from your shelf">
+        <h2>More from your shelf</h2>
+        {upNext.length === 0 && <p className="muted">That is the only video on the shelf for now.</p>}
+        {upNext.slice(0, 12).map((v) => (
+          <VideoCard key={v.id} video={v} pid={profile.id} compact />
+        ))}
+      </aside>
+    </div>
+  )
+}
+
+function StagePanel({ title, text, children }: { title: string; text?: string; children: React.ReactNode }) {
+  return (
+    <div className="stage-panel">
+      <img src="./teemu/teemu-waving.png" alt="" width={112} height={112} />
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+      <div className="stage-actions">{children}</div>
+    </div>
+  )
+}
+
+/** Shown where the player was, once it has ended. It replaces the player; it is never drawn over it. */
+function EndPanel({ pid, next, onAgain }: { pid: string; next?: Video; onAgain: () => void }) {
+  const [left, setLeft] = useState(COUNTDOWN)
+  const [stopped, setStopped] = useState(false)
+  useEffect(() => {
+    if (!next || stopped) return
+    if (left <= 0) {
+      go(`/c/${pid}/watch/${next.id}`)
+      return
+    }
+    const t = setTimeout(() => setLeft((l) => l - 1), 1000)
+    return () => clearTimeout(t)
+  }, [left, next, stopped, pid])
+
+  const counting = !!next && !stopped
+  return (
+    <StagePanel title="All done" text={counting ? `Next video in ${left}: ${cleanTitle(next.title)}` : 'That was the whole video.'}>
+      <button className="btn btn-primary" onClick={onAgain}>
+        <ReplayIcon size={20} /> Watch again
+      </button>
+      <a className="btn btn-secondary" href={`#/c/${pid}`}>
+        <ArrowLeftIcon size={20} /> Pick another
+      </a>
+      {counting && (
+        <button className="btn btn-quiet" onClick={() => setStopped(true)}>
+          Stop countdown
+        </button>
+      )}
+    </StagePanel>
+  )
+}
