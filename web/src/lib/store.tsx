@@ -55,6 +55,7 @@ interface Store {
   setVideoDuration(videoId: string, sec: number): void
   addPlayedSeconds(profileId: string, sec: number): void
   addBonusMinutes(profileId: string, minutes: number): void
+  toggleFavourite(profileId: string, videoId: string): void
   setTheme(theme: 'light' | 'dark'): void
   loadDemo(): void
   resetAll(): void
@@ -147,6 +148,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }),
       addPlayedSeconds: (profileId, sec) => update((s) => ({ ...s, usage: { ...s.usage, [profileId]: addSeconds(s.usage[profileId], today(), sec) } })),
       addBonusMinutes: (profileId, minutes) => update((s) => ({ ...s, usage: { ...s.usage, [profileId]: addBonus(s.usage[profileId], today(), minutes) } })),
+      toggleFavourite: (profileId, videoId) =>
+        update((s) => ({
+          ...s,
+          profiles: s.profiles.map((p) => {
+            if (p.id !== profileId) return p
+            const fav = p.favourites ?? []
+            return { ...p, favourites: fav.includes(videoId) ? fav.filter((x) => x !== videoId) : [...fav, videoId] }
+          }),
+        })),
       setTheme: (theme) => update((s) => ({ ...s, settings: { ...s.settings, theme } })),
       loadDemo() {
         const now = Date.now()

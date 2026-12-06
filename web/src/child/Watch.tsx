@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { YouTubePlayer } from '../ui/YouTubePlayer'
 import { ChannelAvatar } from '../ui/Avatar'
-import { ReplayIcon, ArrowLeftIcon } from '../ui/Icons'
+import { ReplayIcon, ArrowLeftIcon, FlagIcon } from '../ui/Icons'
+import { FavButton } from './FavButton'
 import { VideoCard } from './Cards'
 import { EmptyShelf } from './Home'
 import { usePlaytime } from '../lib/usePlaytime'
 import { useStore } from '../lib/store'
-import { cleanTitle } from '../lib/format'
+import { cleanTitle, formatDuration } from '../lib/format'
 import { go } from '../lib/router'
 import type { Profile, Video } from '../lib/types'
 
 const COUNTDOWN = 5
 
 export function Watch({ profile, video, long }: { profile: Profile; video?: Video; long: Video[] }) {
-  const { setVideoDuration } = useStore()
+  const { state, setVideoDuration } = useStore()
   const track = usePlaytime(profile.id)
   const [ended, setEnded] = useState(false)
   const [round, setRound] = useState(0) // bumped by "Watch again" to remount the player
@@ -33,11 +34,13 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
 
   if (!video) return <EmptyShelf pid={profile.id} title="That video is not on your shelf" text="Go back home to pick something to watch." />
   const next = upNext[0]
+  const addedAt = Math.min(...state.sources.filter((x) => x.profileIds.includes(profile.id) && x.videoIds.includes(video.id)).map((x) => x.addedAt))
+  const added = Number.isFinite(addedAt) ? new Date(addedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
 
   return (
     <div className="watch">
       <section className="watch-main" aria-label="Video">
-        <div className="stage">
+        <div className={blocked || ended ? 'stage has-panel' : 'stage'}>
           {blocked ? (
             <StagePanel title="This one can’t play here" text="The video’s owner does not allow it outside YouTube.">
               <a className="btn btn-primary" href={`#/c/${profile.id}`}>Pick another</a>
@@ -63,13 +66,29 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
           )}
         </div>
         <h1 className="watch-title">{cleanTitle(video.title)}</h1>
-        <a className="watch-channel" href={`#/c/${profile.id}/channel/${encodeURIComponent(video.channelKey)}`}>
-          <ChannelAvatar name={video.channel} url={video.avatarUrl} size={44} />
-          <span>
-            <strong>{video.channel}</strong>
-            {video.handle && <small>{video.handle}</small>}
-          </span>
-        </a>
+        <div className="watch-bar">
+          <a className="watch-channel" href={`#/c/${profile.id}/channel/${encodeURIComponent(video.channelKey)}`}>
+            <ChannelAvatar name={video.channel} url={video.avatarUrl} size={44} />
+            <span>
+              <strong>{video.channel}</strong>
+              {video.handle && <small>{video.handle}</small>}
+            </span>
+          </a>
+          <div className="watch-actions">
+            <FavButton profile={profile} videoId={video.id} />
+            <a className="btn btn-quiet" href={`#/gate/parent/${profile.id}`}>
+              <FlagIcon size={20} /> Report or remove
+            </a>
+          </div>
+        </div>
+        <div className="desc">
+          <p className="desc-title">{video.title}</p>
+          <p className="desc-meta">
+            {video.channel}
+            {video.durationSec ? ` · ${formatDuration(video.durationSec)}` : ''}
+          </p>
+          {added && <p className="desc-meta">Added by your grown-up on {added}</p>}
+        </div>
       </section>
       <aside className="watch-side" aria-label="More from your shelf">
         <h2>More from your shelf</h2>
@@ -117,7 +136,7 @@ function EndPanel({ pid, next, onAgain }: { pid: string; next?: Video; onAgain: 
         <ArrowLeftIcon size={20} /> Pick another
       </a>
       {counting && (
-        <button className="btn btn-quiet" onClick={() => setStopped(true)}>
+        <button className="btn btn-secondary" onClick={() => setStopped(true)}>
           Stop countdown
         </button>
       )}

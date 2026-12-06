@@ -13,6 +13,8 @@ export interface Profile {
   shortsEnabled: boolean
   shortsPerSession: number
   autoplayNext: boolean
+  /** Video ids this child hearted. Local only: nothing is sent to YouTube. */
+  favourites?: string[]
 }
 
 export interface Video {

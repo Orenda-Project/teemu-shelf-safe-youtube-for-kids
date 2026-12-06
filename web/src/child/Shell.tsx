@@ -23,7 +23,7 @@ export function ChildShell({ profile, section, channels, hasShorts, activeChanne
   const pid = profile.id
   const wide = section === 'watch' || section === 'shorts'
   return (
-    <div className={wide ? "shell shell-focus" : "shell"} data-age={profile.age}>
+    <div className={wide ? "shell shell-focus" : "shell"} data-age={profile.age} data-section={section}>
       <header className="topbar">
         <a href={`#/c/${pid}`} className="topbar-logo" aria-label="Teemu Shelf home">
           <Logo size={32} />

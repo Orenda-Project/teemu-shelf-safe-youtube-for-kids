@@ -51,19 +51,26 @@ export function Home({ profile, long, shorts, channels, query }: { profile: Prof
   const [chip, setChip] = useState<string>('all')
   const q = query.trim().toLowerCase()
   const match = (v: Video) => !q || v.title.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q)
-  const videos = long.filter((v) => (chip === 'all' || v.channelKey === chip) && match(v))
-  const shortList = shorts.filter((v) => (chip === 'all' || v.channelKey === chip) && match(v))
+  const favs = profile.favourites ?? []
+  const inChip = (v: Video) => (chip === 'all' ? true : chip === 'fav' ? favs.includes(v.id) : v.channelKey === chip)
+  const videos = long.filter((v) => inChip(v) && match(v))
+  const shortList = shorts.filter((v) => inChip(v) && match(v))
 
   if (long.length === 0 && shorts.length === 0) {
     return <EmptyShelf pid={profile.id} title="Your shelf is empty" text="A grown-up chooses the videos that go here. Ask one to add some." />
   }
   return (
     <>
-      {!q && channels.length > 1 && (
+      {!q && (channels.length > 1 || favs.length > 0) && (
         <div className="chips" role="group" aria-label="Filter by channel">
           <button className={chip === 'all' ? 'chip active' : 'chip'} aria-pressed={chip === 'all'} onClick={() => setChip('all')}>
             All
           </button>
+          {favs.length > 0 && (
+            <button className={chip === 'fav' ? 'chip active' : 'chip'} aria-pressed={chip === 'fav'} onClick={() => setChip('fav')}>
+              Favourites
+            </button>
+          )}
           {channels.map((c) => (
             <button key={c.key} className={chip === c.key ? 'chip active' : 'chip'} aria-pressed={chip === c.key} onClick={() => setChip(c.key)}>
               {c.name}

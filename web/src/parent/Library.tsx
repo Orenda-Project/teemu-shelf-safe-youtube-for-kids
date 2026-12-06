@@ -52,7 +52,7 @@ function SourceRow({ source }: { source: Source }) {
   return (
     <li className="card source">
       <div className="source-top">
-        {thumb && <img className="source-thumb" src={thumb} alt="" loading="lazy" />}
+        {thumb && <img className="source-thumb" src={thumb} alt="" />}
         <div className="grow">
           <h2 className="source-title">{cleanTitle(source.title || first?.title || 'Untitled')}</h2>
           <p className="muted">

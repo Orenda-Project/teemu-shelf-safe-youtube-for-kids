@@ -30,4 +30,8 @@ export const ShelfIcon = (p: P) => <Icon {...p}><rect x="4" y="4" width="16" hei
 export const GearIcon = (p: P) => <Icon {...p}><circle cx="12" cy="12" r="3" /><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" /></Icon>
 export const MoonIcon = (p: P) => <Icon {...p}><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" /></Icon>
 export const InfoIcon = (p: P) => <Icon {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8v.1" /></Icon>
+export const HeartIcon = ({ size = 24, filled = false }: P & { filled?: boolean }) => (
+  <Icon size={size} fill={filled ? 'currentColor' : 'none'}><path d="M12 19.5s-7-4.3-7-9.6A4 4 0 0 1 12 7.6a4 4 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z" /></Icon>
+)
+export const FlagIcon = (p: P) => <Icon {...p}><path d="M6 20.5V4.5M6 5h11l-2 4 2 4H6" /></Icon>
 export const UsersIcon = FamilyIcon

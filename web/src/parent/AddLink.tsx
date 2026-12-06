@@ -121,7 +121,7 @@ export function AddLink() {
       <section className="card form">
         <Field label="YouTube link" hint="A video, a Short, a playlist or a channel. For example youtube.com/watch?v=… or youtube.com/@name">
           <form className="inline" onSubmit={(e) => { e.preventDefault(); void check() }}>
-            <input className="input grow" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a link" inputMode="url" autoComplete="off" spellCheck={false} aria-label="YouTube link" />
+            <input className="input grow" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a link, for example youtube.com/watch?v=…" inputMode="url" autoComplete="off" spellCheck={false} aria-label="YouTube link" />
             <button type="submit" className="btn btn-primary" disabled={busy || !text.trim()}>
               <LinkIcon size={20} /> {busy && !preview ? 'Checking' : 'Check link'}
             </button>

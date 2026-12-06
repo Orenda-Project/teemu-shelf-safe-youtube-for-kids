@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { YouTubePlayer } from '../ui/YouTubePlayer'
 import { ChannelAvatar } from '../ui/Avatar'
-import { ArrowLeftIcon, ChevronDownIcon, ChevronUpIcon, ReplayIcon } from '../ui/Icons'
+import { ArrowLeftIcon, ChevronDownIcon, ChevronUpIcon, HomeIcon, ReplayIcon } from '../ui/Icons'
 import { EmptyShelf } from './Home'
+import { FavButton } from './FavButton'
 import { usePlaytime } from '../lib/usePlaytime'
 import { useStore } from '../lib/store'
 import { cleanTitle } from '../lib/format'
@@ -77,55 +78,61 @@ export function Reel({ profile, shorts, startId }: { profile: Profile; shorts: V
 
   return (
     <div className="reel" ref={page}>
-      <div className="reel-stage">
-        <div className="reel-col">
-        <div className="reel-frame">
-          {done ? (
-            <ReelPanel title="That’s all" text={`You watched ${total} ${total === 1 ? 'Short' : 'Shorts'}. Time to do something else.`}>
-              <a className="btn btn-primary" href={`#/c/${profile.id}`}>
-                <ArrowLeftIcon size={20} /> Back to shelf
-              </a>
-            </ReelPanel>
-          ) : blocked ? (
-            <ReelPanel title="This one can’t play here" text="The owner does not allow it outside YouTube.">
-              <button className="btn btn-primary" onClick={() => move(1)}>Next</button>
-            </ReelPanel>
-          ) : ended ? (
-            <ReelPanel title="All done" text="Swipe or press Next for another one.">
-              <button className="btn btn-primary" onClick={() => move(1)}>
-                {index + 1 >= total ? 'Finish' : 'Next Short'}
-              </button>
-              <button
-                className="btn btn-secondary"
-                onClick={() => {
-                  setEnded(false)
-                  setRound((r) => r + 1)
-                }}
-              >
-                <ReplayIcon size={20} /> Watch again
-              </button>
-            </ReelPanel>
-          ) : (
-            <YouTubePlayer
-              key={`${current.id}:${round}`}
-              videoId={current.id}
-              onState={(_, playing) => track(playing)}
-              onEnded={() => setEnded(true)}
-              onError={(c) => (c === 101 || c === 150 || c === 100 || c === 5 ? setBlocked(true) : undefined)}
-              onDuration={(d) => setVideoDuration(current.id, d)}
-            />
-          )}
-        </div>
-        <ReelInfo current={current} done={done} index={index} total={total} />
-        </div>
+      <div className="reel-frame">
+        {done ? (
+          <ReelPanel title="That’s all" text={`You watched ${total} ${total === 1 ? 'Short' : 'Shorts'}. Time to do something else.`}>
+            <a className="btn btn-primary" href={`#/c/${profile.id}`}>
+              <ArrowLeftIcon size={20} /> Back to shelf
+            </a>
+          </ReelPanel>
+        ) : blocked ? (
+          <ReelPanel title="This one can’t play here" text="The owner does not allow it outside YouTube.">
+            <button className="btn btn-primary" onClick={() => move(1)}>Next</button>
+          </ReelPanel>
+        ) : ended ? (
+          <ReelPanel title="All done" text="Swipe or press Next for another one.">
+            <button className="btn btn-primary" onClick={() => move(1)}>
+              {index + 1 >= total ? 'Finish' : 'Next Short'}
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => {
+                setEnded(false)
+                setRound((r) => r + 1)
+              }}
+            >
+              <ReplayIcon size={20} /> Watch again
+            </button>
+          </ReelPanel>
+        ) : (
+          <YouTubePlayer
+            key={`${current.id}:${round}`}
+            videoId={current.id}
+            onState={(_, playing) => track(playing)}
+            onEnded={() => setEnded(true)}
+            onError={(c) => (c === 101 || c === 150 || c === 100 || c === 5 ? setBlocked(true) : undefined)}
+            onDuration={(d) => setVideoDuration(current.id, d)}
+          />
+        )}
+      </div>
 
-        <div className="reel-side">
-          <button className="round-btn" onClick={() => move(-1)} disabled={index === 0} aria-label="Previous Short">
-            <ChevronUpIcon size={28} />
+      {/* Beside the video on desktop, in a thin band under it on phones. Never over the player. */}
+      <div className="reel-rail">
+        <ReelInfo current={current} done={done} index={index} total={total} />
+        <div className="reel-actions">
+          <button className="rail-btn" onClick={() => move(-1)} disabled={index === 0} aria-label="Previous Short">
+            <span className="round-btn"><ChevronUpIcon size={28} /></span>
+            <span className="rail-label">Previous</span>
           </button>
-          <button className="round-btn round-btn-primary" onClick={() => move(1)} disabled={done} aria-label="Next Short">
-            <ChevronDownIcon size={28} />
+          <button className="rail-btn rail-primary" onClick={() => move(1)} disabled={done} aria-label="Next Short">
+            <span className="round-btn round-btn-primary"><ChevronDownIcon size={28} /></span>
+            <span className="rail-label">Next</span>
           </button>
+          {current && !done ? <FavButton profile={profile} videoId={current.id} variant="round" /> : <span className="rail-btn rail-ghost" aria-hidden="true" />}
+          <a className="rail-btn" href={`#/c/${profile.id}`} aria-label="Back to home">
+            <span className="round-btn"><HomeIcon size={26} /></span>
+            <span className="rail-label">Home</span>
+          </a>
         </div>
       </div>
     </div>
