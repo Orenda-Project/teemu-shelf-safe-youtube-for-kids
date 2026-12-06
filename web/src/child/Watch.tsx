@@ -7,7 +7,7 @@ import { VideoCard } from './Cards'
 import { EmptyShelf } from './Home'
 import { usePlaytime } from '../lib/usePlaytime'
 import { useStore } from '../lib/store'
-import { cleanTitle, formatDuration } from '../lib/format'
+import { cleanTitle, formatDuration, shortDate } from '../lib/format'
 import { go } from '../lib/router'
 import type { Profile, Video } from '../lib/types'
 
@@ -35,7 +35,7 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
   if (!video) return <EmptyShelf pid={profile.id} title="That video is not on your shelf" text="Go back home to pick something to watch." />
   const next = upNext[0]
   const addedAt = Math.min(...state.sources.filter((x) => x.profileIds.includes(profile.id) && x.videoIds.includes(video.id)).map((x) => x.addedAt))
-  const added = Number.isFinite(addedAt) ? new Date(addedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+  const added = Number.isFinite(addedAt) ? shortDate(addedAt) : ''
 
   return (
     <div className="watch">
@@ -82,11 +82,8 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
           </div>
         </div>
         <div className="desc">
-          <p className="desc-title">{video.title}</p>
-          <p className="desc-meta">
-            {video.channel}
-            {video.durationSec ? ` · ${formatDuration(video.durationSec)}` : ''}
-          </p>
+          <p className="desc-title">{video.channel}</p>
+          {video.durationSec ? <p className="desc-meta">Length {formatDuration(video.durationSec)}</p> : null}
           {added && <p className="desc-meta">Added by your grown-up on {added}</p>}
         </div>
       </section>
@@ -128,7 +125,7 @@ function EndPanel({ pid, next, onAgain }: { pid: string; next?: Video; onAgain: 
 
   const counting = !!next && !stopped
   return (
-    <StagePanel title="All done" text={counting ? `Next video in ${left}: ${cleanTitle(next.title)}` : 'That was the whole video.'}>
+    <StagePanel title="All done" text={counting ? `Next video in ${left}` : 'That was the whole video.'}>
       <button className="btn btn-primary" onClick={onAgain}>
         <ReplayIcon size={20} /> Watch again
       </button>

@@ -37,10 +37,10 @@ function NewChild({ onDone }: { onDone: (p?: { name: string; color: string; age:
   return (
     <section className="card form">
       <Field label="Name"><input className="input" aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} maxLength={20} /></Field>
-      <Field label="Colour">
-        <div className="swatches" role="radiogroup" aria-label="Avatar colour">
+      <Field label="Pick a friend">
+        <div className="swatches" role="radiogroup" aria-label="Avatar">
           {Object.entries(AVATAR_COLORS).map(([k, c]) => (
-            <button key={k} role="radio" aria-checked={color === k} aria-label={c.label} className={color === k ? 'swatch on' : 'swatch'} style={{ background: c.bg }} onClick={() => setColor(k)} />
+            <button type="button" key={k} role="radio" aria-checked={color === k} aria-label={c.label} className={color === k ? 'swatch on' : 'swatch'} onClick={() => setColor(k)}><ProfileAvatar name="" color={k} size={44} /></button>
           ))}
         </div>
       </Field>
@@ -72,7 +72,7 @@ function KidCard({ p }: { p: Profile }) {
             <button className="btn btn-quiet" onClick={() => setConfirm(false)}>Keep</button>
           </div>
         ) : (
-          <button className="icon-btn" onClick={() => setConfirm(true)} aria-label={`Remove ${p.name}`}><TrashIcon size={22} /></button>
+          <button className="btn btn-quiet remove-btn" onClick={() => setConfirm(true)} title={`Remove ${p.name}`} aria-label={`Remove ${p.name}`}><TrashIcon size={20} /> Remove</button>
         )}
       </div>
       <div className="settings-grid">

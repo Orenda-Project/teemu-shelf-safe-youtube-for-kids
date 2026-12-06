@@ -165,11 +165,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           const vids = { ...s.videos }
           for (const v of demoVideos(now)) vids[v.id] = { ...v, durationSec: vids[v.id]?.durationSec ?? v.durationSec }
           const mk = (title: string, type: 'long' | 'short', ids: string[]): Source => ({ id: uid(), type: 'playlist', title, videoIds: ids, profileIds, take: type, addedAt: now, fetchedAt: now })
-          const sources = s.sources.filter((x) => x.title !== 'Sample videos' && x.title !== 'Sample Shorts')
+          const sources = s.sources.filter((x) => !['Sample videos', 'Sample Shorts', 'Starter pack: songs and science', 'Starter Shorts'].includes(x.title))
           return {
             ...s,
             videos: vids,
-            sources: [...sources, mk('Sample videos', 'long', DEMO_LONG_IDS), mk('Sample Shorts', 'short', DEMO_SHORT_IDS)],
+            sources: [...sources, mk('Starter pack: songs and science', 'long', DEMO_LONG_IDS), mk('Starter Shorts', 'short', DEMO_SHORT_IDS)],
             profiles: s.profiles.map((p) => ({ ...p, shortsEnabled: true })),
           }
         })

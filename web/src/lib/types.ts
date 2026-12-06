@@ -67,13 +67,15 @@ export interface AppState {
   settings: Settings
 }
 
-export const AVATAR_COLORS: Record<string, { bg: string; fg: string; label: string }> = {
-  blue: { bg: '#3860C1', fg: '#FFFFFF', label: 'Blue' },
-  green: { bg: '#0F7B3F', fg: '#FFFFFF', label: 'Green' },
-  yellow: { bg: '#F2B63C', fg: '#1B1F2A', label: 'Yellow' },
-  turquoise: { bg: '#8FDCEE', fg: '#14323A', label: 'Turquoise' },
-  coral: { bg: '#D6455A', fg: '#FFFFFF', label: 'Coral' },
-  violet: { bg: '#6B54C4', fg: '#FFFFFF', label: 'Violet' },
+/** The `color` key on a profile also picks the animal face, so one choice sets both. */
+export const AVATAR_COLORS: Record<string, { bg: string; fg: string; label: string; animal: Animal }> = {
+  blue: { bg: '#3860C1', fg: '#FFFFFF', label: 'Cat', animal: 'cat' },
+  green: { bg: '#0F7B3F', fg: '#FFFFFF', label: 'Frog', animal: 'frog' },
+  yellow: { bg: '#F2B63C', fg: '#1B1F2A', label: 'Owl', animal: 'owl' },
+  turquoise: { bg: '#8FDCEE', fg: '#14323A', label: 'Bunny', animal: 'bunny' },
+  coral: { bg: '#D6455A', fg: '#FFFFFF', label: 'Fox', animal: 'fox' },
+  violet: { bg: '#6B54C4', fg: '#FFFFFF', label: 'Bear', animal: 'bear' },
 }
+export type Animal = 'cat' | 'frog' | 'owl' | 'bunny' | 'fox' | 'bear'
 
 export const MAX_PROFILES = 4

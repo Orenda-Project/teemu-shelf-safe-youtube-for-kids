@@ -27,7 +27,6 @@ export function Library() {
     <>
       <div className="page-head">
         <h1>Library</h1>
-        <a className="btn btn-primary" href="#/parent/add"><PlusIcon size={20} /> Add a link</a>
       </div>
       <ul className="plain-list cards">
         {state.sources.map((s) => (
@@ -69,8 +68,8 @@ function SourceRow({ source }: { source: Source }) {
             <button className="btn btn-quiet" onClick={() => setConfirm(false)}>Keep</button>
           </div>
         ) : (
-          <button className="icon-btn" onClick={() => setConfirm(true)} aria-label={`Remove ${source.title || 'this item'}`}>
-            <TrashIcon size={22} />
+          <button className="btn btn-quiet remove-btn" onClick={() => setConfirm(true)} title="Remove from the library" aria-label={`Remove ${source.title || 'this item'}`}>
+            <TrashIcon size={20} /> Remove
           </button>
         )}
       </div>

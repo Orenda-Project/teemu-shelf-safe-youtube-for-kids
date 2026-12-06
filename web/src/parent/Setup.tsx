@@ -140,10 +140,10 @@ function ChildrenStep({ profiles, add, remove, onNext }: { profiles: ReturnType<
           <Field label="Name">
             <input className="input" aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="Child’s first name" autoComplete="off" />
           </Field>
-          <Field label="Colour">
-            <div className="swatches" role="radiogroup" aria-label="Avatar colour">
+          <Field label="Pick a friend">
+            <div className="swatches" role="radiogroup" aria-label="Avatar">
               {colors.map((c) => (
-                <button type="button" key={c} role="radio" aria-checked={color === c} aria-label={AVATAR_COLORS[c].label} className={color === c ? 'swatch on' : 'swatch'} style={{ background: AVATAR_COLORS[c].bg }} onClick={() => setColor(c)} />
+                <button type="button" key={c} role="radio" aria-checked={color === c} aria-label={AVATAR_COLORS[c].label} className={color === c ? 'swatch on' : 'swatch'} onClick={() => setColor(c)}><ProfileAvatar name="" color={c} size={44} /></button>
               ))}
             </div>
           </Field>

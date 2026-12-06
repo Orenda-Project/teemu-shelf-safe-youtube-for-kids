@@ -13,5 +13,17 @@ export function formatMinutes(sec: number): string {
 
 /** Strips trailing hashtags that clutter titles ("... #sesamestreet"). */
 export function cleanTitle(title: string): string {
-  return title.replace(/(\s+#[\p{L}\p{N}_]+)+\s*$/u, '').trim() || title
+  const t = title
+    .replace(/(\s+#[\p{L}\p{N}_]+)+\s*$/u, '')
+    .replace(/\p{Extended_Pictographic}\uFE0F?/gu, '') // emoji out of titles
+    .replace(/\b(\d+)\s*(HOURS?|MINUTES?|MINS?)\b/g, (_, n: string, u: string) => `${n} ${u.toLowerCase()}`)
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+\|\s*(?=\|)/g, ' ')
+    .trim()
+  return t || title
+}
+
+/** Short date for small cards: "6 Dec". */
+export function shortDate(ms: number): string {
+  return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 }
