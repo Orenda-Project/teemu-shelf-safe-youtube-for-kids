@@ -59,7 +59,7 @@ export function TrustedChannels() {
     <section className="trusted" aria-labelledby="trusted-h">
       <h2 id="trusted-h" className="trusted-title">Or pick from trusted channels</h2>
       <p className="lead">
-        Every channel here was checked by hand for age fit, safe content and calm pacing. Open one to see its videos and Shorts, untick any you don’t want, then add it.{' '}
+        Every channel here was chosen for real teaching, age fit and calm pacing, with reasons you can read. Open one to see its videos and Shorts, untick any you don’t want, then add it.{' '}
         <a href={CRITERIA_URL} target="_blank" rel="noreferrer">How we choose</a>
       </p>
       <div className="chips browse-chips" role="group" aria-label="Category">

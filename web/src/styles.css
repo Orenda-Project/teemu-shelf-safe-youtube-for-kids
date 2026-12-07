@@ -463,3 +463,17 @@ small { font-size: var(--fs-xs); }
   .sheet { border-radius: var(--r-lg); }
   .rv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* trusted channel grid: 3 per row from 1024, 4 from 1400, smaller covers */
+@media (min-width: 1024px) {
+  .pmain.wide { max-width: 1240px; }
+  .pmain.wide > :not(.trusted) { max-width: 880px; }
+  .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1400px) {
+  .pmain.wide { max-width: 1400px; }
+  .browse-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.bcard-cover { aspect-ratio: 16 / 9; }
+.bcard-body { gap: var(--s2); padding: var(--s3); padding-block-start: 0; }
+.bcard-name { font-size: var(--fs-md); }

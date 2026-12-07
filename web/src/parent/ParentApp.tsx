@@ -39,7 +39,7 @@ export function ParentApp({ route, onLeave }: { route: Route; onLeave: () => voi
           </a>
         ))}
       </nav>
-      <main className="pmain">{body}</main>
+      <main className={tab === 'add' ? 'pmain wide' : 'pmain'}>{body}</main>
     </div>
   )
 }
