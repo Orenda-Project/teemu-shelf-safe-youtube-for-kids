@@ -6,6 +6,8 @@ import { useStore } from '../lib/store'
 import { go } from '../lib/router'
 import { Field, ProfilePicks, Segmented } from './widgets'
 import { LinkIcon } from '../ui/Icons'
+import { ReviewSheet } from './ReviewSheet'
+import { TrustedChannels } from './TrustedChannels'
 import type { Video } from '../lib/types'
 
 type Preview =
@@ -23,6 +25,7 @@ export function AddLink() {
   const [scope, setScope] = useState<'video' | 'playlist'>('video')
   const [profileIds, setProfileIds] = useState<string[]>(state.profiles.map((p) => p.id))
   const [added, setAdded] = useState('')
+  const [review, setReview] = useState<{ title: string; thumb?: string; ref: { playlistId: string; channelId?: string }; take: Take; videos: Video[] } | null>(null)
 
   const needsKey = (message: string) => setError({ message, needsKey: true })
 
@@ -46,7 +49,7 @@ export function AddLink() {
       if (parsed.type === 'channel') {
         const info = await api.resolveChannel(parsed)
         if (!info) return setError({ message: 'YouTube could not find that channel. Check the link.' })
-        setPreview({ kind: 'channel', info, take: parsed.shortsTab ? 'short' : 'long' })
+        setPreview({ kind: 'channel', info, take: parsed.shortsTab ? 'short' : 'both' })
       } else {
         const info = await api.playlistInfo(parsed.id)
         if (!info) return setError({ message: 'YouTube could not find that playlist. It may be private.' })
@@ -97,13 +100,21 @@ export function AddLink() {
       }
       const { ids, videos } = await syncList(api, playlistId, take)
       if (ids.length === 0) return setError({ message: 'Nothing playable was found there. Videos that block embedding or are private are skipped.' })
-      addSource({ type: preview.kind === 'channel' ? 'channel' : 'playlist', title, thumbUrl: thumb, videoIds: ids, profileIds, take, ref, fetchedAt: now }, videos)
-      done(title)
+      setReview({ title, thumb, ref, take, videos })
     } catch (e) {
       setError({ message: e instanceof ApiError ? e.message : 'Something went wrong. Try again.' })
     } finally {
       setBusy(false)
     }
+  }
+
+  function confirmReview(ids: string[], kids: string[]) {
+    if (!review || !preview) return
+    const now = Date.now()
+    const keep = review.videos.filter((v) => ids.includes(v.id))
+    addSource({ type: preview.kind === 'channel' ? 'channel' : 'playlist', title: review.title, thumbUrl: review.thumb, videoIds: keep.map((v) => v.id), profileIds: kids, take: review.take, ref: review.ref, fetchedAt: now }, keep)
+    setReview(null)
+    done(review.title)
   }
 
   function done(title: string) {
@@ -113,10 +124,11 @@ export function AddLink() {
   }
 
   const playlistChoice = preview?.kind === 'video' && preview.playlistId
+  const single = preview?.kind === 'video' && scope === 'video'
   return (
     <>
       <div className="page-head">
-        <h1>Add a link</h1>
+        <h1>Add videos</h1>
       </div>
       <section className="card form">
         <Field label="YouTube link" hint="A video, a Short, a playlist or a channel. For example youtube.com/watch?v=… or youtube.com/@name">
@@ -189,18 +201,30 @@ export function AddLink() {
             </Field>
           )}
 
-          <Field label="Show to">
-            {state.profiles.length ? <ProfilePicks profiles={state.profiles} selected={profileIds} onChange={setProfileIds} /> : <p className="hint">Add a child first.</p>}
-          </Field>
+          {single && (
+            <Field label="Show to">
+              {state.profiles.length ? <ProfilePicks profiles={state.profiles} selected={profileIds} onChange={setProfileIds} /> : <p className="hint">Add a child first.</p>}
+            </Field>
+          )}
 
           <div className="actions">
-            <button className="btn btn-primary" onClick={approve} disabled={busy || profileIds.length === 0 || (scope === 'playlist' && !apiKey)}>
-              {busy ? 'Adding' : 'Approve and add'}
+            <button className="btn btn-primary" onClick={approve} disabled={busy || (single && profileIds.length === 0) || (scope === 'playlist' && !apiKey)}>
+              {busy ? (single ? 'Adding' : 'Loading videos') : single ? 'Approve and add' : 'Review videos'}
             </button>
             <button className="btn btn-quiet" onClick={() => setPreview(null)}>Cancel</button>
           </div>
-          {profileIds.length === 0 && <p className="hint">Pick at least one child.</p>}
+          {single && profileIds.length === 0 && <p className="hint">Pick at least one child.</p>}
         </section>
+      )}
+      <TrustedChannels />
+      {review && (
+        <ReviewSheet
+          title={review.title}
+          items={review.videos.map((v) => ({ id: v.id, title: v.title, short: v.short }))}
+          profiles={state.profiles}
+          onConfirm={confirmReview}
+          onClose={() => setReview(null)}
+        />
       )}
       <p className="hint foot"><button className="link-btn" onClick={() => go('/parent/library')}>Back to library</button></p>
     </>

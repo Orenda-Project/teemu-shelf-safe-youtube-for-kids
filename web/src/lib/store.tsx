@@ -3,7 +3,8 @@ import { createPinRecord, type PinRecord } from './pin'
 import { addBonus, addSeconds, localDateKey, remainingSeconds } from './timeLimit'
 import { isShort } from './shortsClassifier'
 import { purgeExpired } from './freshness'
-import { demoVideos, DEMO_LONG_IDS, DEMO_SHORT_IDS } from './demo'
+import { demoVideos, DEMO_SHORT_IDS } from './demo'
+import { addCatalogChannel, starterChannels, type CatalogChannel } from './catalog'
 import { MAX_PROFILES, type AgeBand, type AppState, type Profile, type Source, type Video } from './types'
 
 const KEY = 'teemu.shelf.v1'
@@ -58,6 +59,8 @@ interface Store {
   toggleFavourite(profileId: string, videoId: string): void
   setTheme(theme: 'light' | 'dark'): void
   loadDemo(): void
+  /** Adds catalog channels (their verified example videos) for these children. Returns nothing; a no-op for ones already there. */
+  addCatalogChannels(channels: CatalogChannel[], profileIds: string[], ids?: Record<string, string>, videoIds?: string[]): void
   resetAll(): void
   /** Approved videos for a child. */
   videosFor(profileId: string): Video[]
@@ -159,20 +162,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           }),
         })),
       setTheme: (theme) => update((s) => ({ ...s, settings: { ...s.settings, theme } })),
+      addCatalogChannels(channels, profileIds, ids = {}, videoIds) {
+        const now = Date.now()
+        update((s) => channels.reduce((acc, c) => addCatalogChannel(acc, c, profileIds, now, ids[c.handle] ?? uid(), videoIds), s))
+      },
       loadDemo() {
         const now = Date.now()
         update((s) => {
           const profileIds = s.profiles.map((p) => p.id)
-          const vids = { ...s.videos }
+          const oldTitles = ['Sample videos', 'Sample Shorts', 'Starter pack: songs and science', 'Starter Shorts']
+          let next: AppState = { ...s, sources: s.sources.filter((x) => !oldTitles.includes(x.title)) }
+          next = starterChannels().reduce((acc, c) => addCatalogChannel(acc, c, profileIds, now, uid()), next)
+          const vids = { ...next.videos }
           for (const v of demoVideos(now)) vids[v.id] = { ...v, durationSec: vids[v.id]?.durationSec ?? v.durationSec }
-          const mk = (title: string, type: 'long' | 'short', ids: string[]): Source => ({ id: uid(), type: 'playlist', title, videoIds: ids, profileIds, take: type, addedAt: now, fetchedAt: now })
-          const sources = s.sources.filter((x) => !['Sample videos', 'Sample Shorts', 'Starter pack: songs and science', 'Starter Shorts'].includes(x.title))
-          return {
-            ...s,
-            videos: vids,
-            sources: [...sources, mk('Starter pack: songs and science', 'long', DEMO_LONG_IDS), mk('Starter Shorts', 'short', DEMO_SHORT_IDS)],
-            profiles: s.profiles.map((p) => ({ ...p, shortsEnabled: true })),
-          }
+          const shorts: Source = { id: uid(), type: 'playlist', title: 'Starter Shorts', videoIds: DEMO_SHORT_IDS, profileIds, take: 'short', addedAt: now, fetchedAt: now }
+          return { ...next, videos: vids, sources: [...next.sources, shorts], profiles: next.profiles.map((p) => ({ ...p, shortsEnabled: true })) }
         })
       },
       resetAll() {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Logo } from '../ui/Logo'
 import { PinPad } from '../ui/Gate'
 import { ProfileAvatar } from '../ui/Avatar'
-import { PlusIcon, TrashIcon } from '../ui/Icons'
+import { PlusIcon, SearchIcon, TrashIcon } from '../ui/Icons'
 import { Field, Segmented } from './widgets'
 import { useStore } from '../lib/store'
 import { go } from '../lib/router'
@@ -28,16 +28,16 @@ export function Setup({ onUnlock }: { onUnlock: () => void }) {
         {step === 3 && (
           <>
             <h1>Choose what your children can watch</h1>
-            <p className="lead">Only what you add will ever show up. Paste links to YouTube videos, Shorts, playlists or channels.</p>
+            <p className="lead">Only what you add will ever show up. Pick from channels we checked by hand, or paste your own links.</p>
             <div className="stack">
               <button className="btn btn-primary" onClick={() => {
                   onUnlock()
                   go('/parent/add')
                 }}>
-                <PlusIcon size={20} /> Add a link
+                <SearchIcon size={20} /> Pick from trusted channels
               </button>
               <button
-                className="btn btn-secondary"
+                className="btn btn-quiet"
                 onClick={() => {
                   onUnlock()
                   loadDemo()
@@ -46,7 +46,7 @@ export function Setup({ onUnlock }: { onUnlock: () => void }) {
               >
                 Try with sample videos
               </button>
-              <p className="hint">Sample videos are real videos from children’s channels. They also switch Shorts on, so you can see the reel.</p>
+              <p className="hint">The sample set is two vetted channels per topic. It also switches Shorts on, so you can see the reel.</p>
             </div>
           </>
         )}

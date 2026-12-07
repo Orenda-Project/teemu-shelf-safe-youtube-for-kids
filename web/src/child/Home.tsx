@@ -4,6 +4,7 @@ import { ShortCard, VideoCard } from './Cards'
 import type { Profile, Video } from '../lib/types'
 import type { ChannelEntry } from './useLibrary'
 import { useRef } from 'react'
+import { CATALOG_CATEGORIES } from '../lib/catalog'
 
 const SHELF_AFTER = 4
 
@@ -47,12 +48,13 @@ export function ShortsShelf({ shorts, pid }: { shorts: Video[]; pid: string }) {
   )
 }
 
-export function Home({ profile, long, shorts, channels, query }: { profile: Profile; long: Video[]; shorts: Video[]; channels: ChannelEntry[]; query: string }) {
+export function Home({ profile, long, shorts, channels, catsOf, query }: { profile: Profile; long: Video[]; shorts: Video[]; channels: ChannelEntry[]; catsOf: (id: string) => string[]; query: string }) {
   const [chip, setChip] = useState<string>('all')
   const q = query.trim().toLowerCase()
   const match = (v: Video) => !q || v.title.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q)
   const favs = profile.favourites ?? []
-  const inChip = (v: Video) => (chip === 'all' ? true : chip === 'fav' ? favs.includes(v.id) : v.channelKey === chip)
+  const myCats = CATALOG_CATEGORIES.filter((c) => [...long, ...shorts].some((v) => catsOf(v.id).includes(c.id)))
+  const inChip = (v: Video) => (chip === 'all' ? true : chip === 'fav' ? favs.includes(v.id) : chip.startsWith('cat:') ? catsOf(v.id).includes(chip.slice(4)) : v.channelKey === chip)
   const videos = long.filter((v) => inChip(v) && match(v))
   const shortList = shorts.filter((v) => inChip(v) && match(v))
 
@@ -61,8 +63,8 @@ export function Home({ profile, long, shorts, channels, query }: { profile: Prof
   }
   return (
     <>
-      {!q && (channels.length > 1 || favs.length > 0) && (
-        <div className="chips" role="group" aria-label="Filter by channel">
+      {!q && (channels.length > 1 || favs.length > 0 || myCats.length > 0) && (
+        <div className="chips" role="group" aria-label="Filter by topic or channel">
           <button className={chip === 'all' ? 'chip active' : 'chip'} aria-pressed={chip === 'all'} onClick={() => setChip('all')}>
             All
           </button>
@@ -71,6 +73,12 @@ export function Home({ profile, long, shorts, channels, query }: { profile: Prof
               Favourites
             </button>
           )}
+          {myCats.map((c) => (
+            <button key={c.id} className={chip === `cat:${c.id}` ? 'chip active' : 'chip'} aria-pressed={chip === `cat:${c.id}`} onClick={() => setChip(`cat:${c.id}`)}>
+              {c.label}
+            </button>
+          ))}
+          {myCats.length > 0 && channels.length > 1 && <span className="chip-sep" aria-hidden="true" />}
           {channels.map((c) => (
             <button key={c.key} className={chip === c.key ? 'chip active' : 'chip'} aria-pressed={chip === c.key} onClick={() => setChip(c.key)}>
               {c.name}

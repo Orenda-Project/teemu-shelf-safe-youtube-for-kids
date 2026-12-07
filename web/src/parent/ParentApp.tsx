@@ -10,7 +10,7 @@ import { Settings } from './Settings'
 
 const TABS = [
   { id: 'library', label: 'Library', icon: ShelfIcon },
-  { id: 'add', label: 'Add a link', icon: PlusIcon },
+  { id: 'add', label: 'Add videos', icon: PlusIcon },
   { id: 'kids', label: 'Children', icon: FamilyIcon },
   { id: 'settings', label: 'Settings', icon: GearIcon },
 ] as const

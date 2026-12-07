@@ -51,6 +51,9 @@ export interface Source {
   ref?: { playlistId?: string; channelId?: string }
   addedAt: number
   fetchedAt: number
+  /** Set when this came from the vetted catalog: the channel handle, and its categories. */
+  catalogHandle?: string
+  categories?: string[]
 }
 
 export interface Settings {

@@ -30,7 +30,7 @@ function ChildPages({ profile, route }: { profile: Profile; route: Route }) {
 
   return (
     <ChildShell profile={profile} section={section} channels={lib.channels} hasShorts={lib.shorts.length > 0} activeChannel={channelKey} query={query}>
-      {section === 'home' && <Home profile={profile} long={lib.long} shorts={lib.shorts} channels={lib.channels} query={query} />}
+      {section === 'home' && <Home profile={profile} long={lib.long} shorts={lib.shorts} channels={lib.channels} catsOf={lib.catsOf} query={query} />}
       {section === 'watch' && <Watch profile={profile} video={lib.long.find((v) => v.id === arg)} long={lib.long} />}
       {section === 'shorts' && <Reel key={arg ?? 'reel'} profile={profile} shorts={lib.shorts} startId={arg} />}
       {section === 'channel' && <Channel profile={profile} channel={lib.channels.find((c) => c.key === channelKey)} long={lib.long} shorts={lib.shorts} />}

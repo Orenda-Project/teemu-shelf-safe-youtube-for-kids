@@ -37,3 +37,20 @@ export const HeartIcon = ({ size = 24, filled = false }: P & { filled?: boolean 
 )
 export const FlagIcon = (p: P) => <Icon {...p}><path d="M6 20.5V4.5M6 5h11l-2 4 2 4H6" /></Icon>
 export const UsersIcon = FamilyIcon
+
+const CAT_PATHS: Record<string, string> = {
+  all: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  'science-nature': 'M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19l7-7',
+  maths: 'M5 8h7M8.5 4.5v7M14 15h5M14 19h5',
+  'reading-phonics': 'M4 5.5c3-1 5.5-1 8 .5v13c-2.5-1.5-5-1.5-8-.5zM20 5.5c-3-1-5.5-1-8 .5v13c2.5-1.5 5-1.5 8-.5z',
+  'english-language': 'M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+  urdu: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  'stories-read-aloud': 'M7 4h10v16l-5-4-5 4z',
+  'art-making': 'M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3A8 8 0 0 0 12 4zM8 11h.1M12 8h.1M16 10h.1',
+  'music-movement': 'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
+  'history-world': 'M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16',
+  'coding-tech': 'm8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12',
+  'life-skills-feelings': 'M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0zM8.5 14a4 4 0 0 0 7 0M9 10h.1M15 10h.1',
+  'yoga-calm': 'M12 4v3M5.5 7.5l2 2M18.5 7.5l-2 2M5 17a7 7 0 0 1 14 0z',
+}
+export const CategoryIcon = ({ id, size = 24 }: { id: string; size?: number }) => <Icon size={size}><path d={CAT_PATHS[id] ?? CAT_PATHS.all} /></Icon>

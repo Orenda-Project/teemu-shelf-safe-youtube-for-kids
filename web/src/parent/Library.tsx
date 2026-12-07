@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useStore, videoIsShort } from '../lib/store'
 import { thumbUrl } from '../lib/youtube'
 import { cleanTitle, formatDuration } from '../lib/format'
-import { ChevronDownIcon, ChevronUpIcon, PlusIcon, TrashIcon } from '../ui/Icons'
+import { CRITERIA_URL } from '../lib/catalog'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, PlusIcon, TrashIcon } from '../ui/Icons'
 import { ProfilePicks, Segmented } from './widgets'
 import type { Source } from '../lib/types'
 
@@ -17,8 +18,8 @@ export function Library() {
         <h1>Nothing on the shelf yet</h1>
         <p className="lead">Your children will see only what you add here.</p>
         <div className="stage-actions">
-          <a className="btn btn-primary" href="#/parent/add"><PlusIcon size={20} /> Add a link</a>
-          <button className="btn btn-secondary" onClick={loadDemo}>Try with sample videos</button>
+          <a className="btn btn-primary" href="#/parent/add"><PlusIcon size={20} /> Add videos</a>
+          <button className="btn btn-quiet" onClick={loadDemo}>Try with sample videos</button>
         </div>
       </section>
     )
@@ -27,6 +28,7 @@ export function Library() {
     <>
       <div className="page-head">
         <h1>Library</h1>
+        <a className="btn btn-quiet" href={CRITERIA_URL} target="_blank" rel="noreferrer">How we vet channels</a>
       </div>
       <ul className="plain-list cards">
         {state.sources.map((s) => (
@@ -60,6 +62,7 @@ function SourceRow({ source }: { source: Source }) {
             {single && first.channel && ` · ${first.channel}`}
             {stale && ' · needs refresh'}
           </p>
+          {source.catalogHandle && <p className="vetted"><CheckIcon size={16} /> Vetted by Teemu Shelf</p>}
         </div>
         {confirm ? (
           <div className="confirm" role="alert">
