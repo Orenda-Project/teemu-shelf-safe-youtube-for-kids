@@ -220,36 +220,40 @@ button { cursor: pointer; }
 @media (max-height: 520px) and (min-width: 700px) { .stage-panel img { display: none; } }
 
 /* ---------- shorts reel ----------
-   The player fills the space. Actions sit beside it (desktop) or in a thin band under it (phones), never over it. */
-.shell[data-section='shorts'] .content { padding: 0; }
-.reel { display: flex; flex-direction: column; align-items: stretch; }
-.reel-frame { position: relative; width: 100%; height: calc(100dvh - var(--topbar) - 112px); background: #0b0f1a; overflow: hidden; }
-.reel-panel { background: var(--blue-tint); }
-.reel-rail { display: flex; flex-direction: column; gap: var(--s1); height: 112px; padding-inline: var(--s4); padding-block: var(--s1) var(--s2); background: var(--bg); border-block-start: 1px solid var(--line); }
-.reel-info { display: flex; align-items: center; gap: var(--s3); min-height: 40px; min-width: 0; }
+   A scroll-snap feed like YouTube Shorts: one slide per Short, the live player only on the current one.
+   Buttons and text sit beside or under the video, never over it. */
+.shell[data-section='shorts'] .content { padding: 0; background: #05070d; }
+.reel { --slide: calc(100dvh - var(--topbar)); --railw: 64px; --vw: calc((var(--slide) - 96px) * 0.5625); position: relative; height: var(--slide); background: #05070d; color: #E8ECF5; }
+.reel-scroller { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.reel-scroller::-webkit-scrollbar { display: none; }
+.reel-slide { height: var(--slide); scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, var(--vw)) var(--railw); justify-content: center; align-content: center; column-gap: var(--s2); padding-inline: var(--s2); }
+.reel-main { min-width: 0; display: grid; gap: var(--s3); align-content: center; }
+.reel-video { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: #0b0f1a; }
+.reel-video img.reel-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-video .player { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel-video .reel-panel { position: absolute; inset: 0; }
+.reel-panel { background: var(--blue-tint); color: var(--text); }
+.reel-info { display: flex; align-items: center; gap: var(--s3); min-width: 0; min-height: 48px; }
 .reel-text { min-width: 0; }
-.reel-title { font-weight: 500; font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.reel-sub { color: var(--text-2); font-size: var(--fs-sm); }
-.reel-actions { display: flex; justify-content: space-around; align-items: center; gap: var(--s2); }
-.rail-btn { display: grid; justify-items: center; gap: var(--s1); border: 0; background: none; padding: 0; color: var(--text); min-width: 56px; }
+.reel-title { font-weight: 500; font-size: var(--fs-sm); color: #E8ECF5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reel-sub { color: #B8C0D2; font-size: var(--fs-sm); }
+.reel-actions { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--s3); padding-block-end: 48px; }
+.rail-btn { display: grid; justify-items: center; gap: var(--s1); border: 0; background: none; padding: 0; color: #E8ECF5; min-width: 44px; }
 .rail-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.rail-ghost { width: 56px; height: 56px; }
-.rail-label { display: none; font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); }
-.rail-btn.on .round-btn { color: var(--danger); background: var(--danger-tint); }
-.round-btn { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); transition: background-color var(--t-fast) var(--ease); }
-.rail-btn:hover:not(:disabled) .round-btn { background: var(--surface-2); }
-.round-btn-primary { background: var(--blue); color: var(--on-blue); border-color: transparent; }
-.rail-btn:hover:not(:disabled) .round-btn-primary { background: var(--blue); filter: brightness(0.93); }
+.rail-label { display: none; }
+.rail-btn.on .round-btn { color: #FF8FA3; background: rgba(255, 143, 163, 0.18); }
+.round-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; transition: background-color var(--t-fast) var(--ease); }
+.rail-btn:hover:not(:disabled) .round-btn { background: rgba(255, 255, 255, 0.22); }
+.round-btn-primary { background: var(--blue); color: var(--on-blue); }
+.rail-btn.sound .round-btn { background: var(--blue); }
+.reel-nav { position: absolute; inset-inline-end: var(--s2); inset-block-start: 50%; transform: translateY(-50%); display: grid; gap: var(--s3); z-index: 2; }
+.reel-nav .rail-btn { min-width: 48px; }
+.reel-nav .round-btn { width: 48px; height: 48px; }
 @media (min-width: 1024px) {
-  .shell[data-section='shorts'] .content { padding: var(--s4); display: grid; justify-content: center; }
-  .reel { flex-direction: row; align-items: flex-end; justify-content: center; gap: var(--s6); }
-  .reel-frame { width: auto; aspect-ratio: 9 / 16; height: calc(100dvh - var(--topbar) - var(--s8)); border-radius: var(--r-lg); }
-  .reel-rail { height: auto; width: 224px; padding: 0 0 var(--s2); border: 0; gap: var(--s5); justify-content: flex-end; }
-  .reel-info { order: 2; align-items: flex-start; }
-  .reel-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-  .reel-actions { order: 1; flex-direction: column; align-items: flex-start; gap: var(--s4); }
-  .rail-btn { grid-auto-flow: column; justify-items: start; align-items: center; gap: var(--s3); }
-  .rail-label { display: inline; }
+  .reel { --railw: 72px; }
+  .reel-slide { column-gap: var(--s4); }
+  .reel-nav { inset-inline-end: var(--s6); }
+  .reel-nav .round-btn { width: 56px; height: 56px; }
 }
 @media (max-width: 1023px) { .shell[data-section='shorts'] .tabbar { display: none; } }
 
@@ -403,9 +407,6 @@ small { font-size: var(--fs-xs); }
   .stage.has-panel .stage-panel { position: relative; min-height: 420px; padding-block: var(--s6); }
 }
 .player { color-scheme: dark; }
-/* A 9:16 player centred in the reel frame; any spare width is our dark backdrop, not an iframe margin. */
-.reel-frame { background: #05070d; }
-.reel-frame .player { position: relative; inset: auto; width: auto; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; margin-inline: auto; }
 
 .remove-btn { color: var(--text-2); padding-inline: var(--s3); flex: none; }
 .shell .content, .shell[data-section='watch'] .content { padding-block-end: calc(var(--tabbar) + var(--s8) + env(safe-area-inset-bottom)); }

@@ -5,6 +5,17 @@ interface YTPlayer {
   destroy(): void
   getDuration(): number
   playVideo(): void
+  mute(): void
+  unMute(): void
+  isMuted(): boolean
+}
+
+/** What a parent may do to the player: sound only. Nothing is drawn on it. */
+export interface PlayerHandle {
+  mute(): void
+  unMute(): void
+  isMuted(): boolean
+  play(): void
 }
 interface YTEvent {
   data: number
@@ -55,16 +66,22 @@ export interface PlayerProps {
   /** YouTube error codes: 101 and 150 mean the owner blocks embedding. */
   onError?: (code: number) => void
   onDuration?: (sec: number) => void
+  /** Start muted (some browsers only allow muted autoplay). */
+  muted?: boolean
+  /** Called when the browser blocks autoplay. */
+  onAutoplayBlocked?: () => void
+  /** Filled with sound controls once the player is ready. */
+  handleRef?: React.MutableRefObject<PlayerHandle | null>
 }
 
 /**
  * The official embedded player (youtube-nocookie.com) through the IFrame API.
  * Nothing is ever drawn on top of it: the parent decides what sits beside or after it.
  */
-export function YouTubePlayer({ videoId, autoplay = true, onState, onEnded, onError, onDuration }: PlayerProps) {
+export function YouTubePlayer({ videoId, autoplay = true, muted = false, onState, onEnded, onError, onDuration, onAutoplayBlocked, handleRef }: PlayerProps) {
   const box = useRef<HTMLDivElement>(null)
-  const cb = useRef({ onState, onEnded, onError, onDuration })
-  cb.current = { onState, onEnded, onError, onDuration }
+  const cb = useRef({ onState, onEnded, onError, onDuration, onAutoplayBlocked })
+  cb.current = { onState, onEnded, onError, onDuration, onAutoplayBlocked }
   const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
@@ -85,6 +102,7 @@ export function YouTubePlayer({ videoId, autoplay = true, onState, onEnded, onEr
           height: '100%',
           playerVars: {
             autoplay: autoplay ? 1 : 0,
+            mute: muted ? 1 : 0,
             playsinline: 1,
             rel: 0,
             modestbranding: 1,
@@ -94,6 +112,7 @@ export function YouTubePlayer({ videoId, autoplay = true, onState, onEnded, onEr
           },
           events: {
             onReady: (e: YTEvent) => {
+              if (handleRef) handleRef.current = { mute: () => e.target.mute(), unMute: () => e.target.unMute(), isMuted: () => e.target.isMuted(), play: () => e.target.playVideo() }
               const d = e.target.getDuration()
               if (d > 0) cb.current.onDuration?.(d)
             },
@@ -106,12 +125,14 @@ export function YouTubePlayer({ videoId, autoplay = true, onState, onEnded, onEr
               if (e.data === PlayerState.ENDED) cb.current.onEnded?.()
             },
             onError: (e: YTEvent) => cb.current.onError?.(e.data),
+            onAutoplayBlocked: () => cb.current.onAutoplayBlocked?.(),
           },
         })
       })
       .catch((err: Error) => !dead && setLoadError(err.message))
     return () => {
       dead = true
+      if (handleRef) handleRef.current = null
       cb.current.onState?.(PlayerState.PAUSED, false)
       try {
         player?.destroy()
@@ -120,6 +141,8 @@ export function YouTubePlayer({ videoId, autoplay = true, onState, onEnded, onEr
       }
       host.replaceChildren()
     }
+    // `muted` and `handleRef` are read when a player is created, not reactive.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [videoId, autoplay])
 
   return (

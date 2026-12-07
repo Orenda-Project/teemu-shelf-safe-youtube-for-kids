@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { YouTubePlayer } from '../ui/YouTubePlayer'
+import { YouTubePlayer, type PlayerHandle } from '../ui/YouTubePlayer'
 import { ChannelAvatar } from '../ui/Avatar'
-import { ArrowLeftIcon, ChevronDownIcon, ChevronUpIcon, HomeIcon, ReplayIcon } from '../ui/Icons'
+import { ArrowLeftIcon, ChevronDownIcon, ChevronUpIcon, HomeIcon, ReplayIcon, VolumeOffIcon } from '../ui/Icons'
 import { EmptyShelf } from './Home'
 import { FavButton } from './FavButton'
 import { usePlaytime } from '../lib/usePlaytime'
 import { useStore } from '../lib/store'
 import { cleanTitle } from '../lib/format'
+import { thumbUrl } from '../lib/youtube'
 import type { Profile, Video } from '../lib/types'
 
 /** Builds this visit's finite list: starts at the tapped Short, wraps once through the rest, cut to the per-session count. */
@@ -19,121 +20,172 @@ export function Reel({ profile, shorts, startId }: { profile: Profile; shorts: V
   const { setVideoDuration } = useStore()
   const track = usePlaytime(profile.id)
   const [session] = useState(() => buildSession(shorts, startId, profile.shortsPerSession))
-  const [index, setIndex] = useState(0)
-  const [ended, setEnded] = useState(false)
-  const [round, setRound] = useState(0)
-  const [blocked, setBlocked] = useState(false)
-
   const total = session.length
-  const done = index >= total
-  const current = session[index]
+  const [active, setActive] = useState(0) // slide index; `total` is the "That's all" slide
+  const [ended, setEnded] = useState<string | null>(null)
+  const [blocked, setBlocked] = useState<string | null>(null)
+  const [round, setRound] = useState(0)
+  const [muted, setMuted] = useState(false) // true once the browser forced muted autoplay
+  const handle = useRef<PlayerHandle | null>(null)
+  const playing = useRef(false)
+  const scroller = useRef<HTMLDivElement>(null)
 
-  const move = useCallback(
-    (delta: number) => {
-      setIndex((i) => Math.min(Math.max(i + delta, 0), total))
-      setEnded(false)
-      setBlocked(false)
-      setRound(0)
-    },
-    [total],
-  )
+  const goTo = useCallback((i: number) => {
+    const el = scroller.current?.children[Math.min(Math.max(i, 0), total)] as HTMLElement | undefined
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [total])
 
-  // Wheel, swipe and arrow keys. They work on everything except the player itself, which is a cross-origin iframe
-  // that keeps its own events, so the buttons below are always there too.
-  const page = useRef<HTMLDivElement>(null)
+  // The slide that is at least 60% visible becomes the current one (and the only one with a live player).
   useEffect(() => {
-    const el = page.current
+    const root = scroller.current
+    if (!root) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i))
+      },
+      { root, threshold: 0.6 },
+    )
+    Array.from(root.children).forEach((c) => io.observe(c))
+    return () => io.disconnect()
+  }, [total])
+
+  // Leaving a slide stops the clock; a new slide starts from "not playing yet".
+  useEffect(() => {
+    playing.current = false
+    track(false)
+    setRound(0)
+  }, [active, track])
+
+  // Autoplay with sound first. If the browser has not started it after 2.5 s, fall back to muted and show Unmute.
+  useEffect(() => {
+    if (active >= total) return
+    const t = window.setTimeout(() => {
+      if (!playing.current && handle.current) {
+        handle.current.mute()
+        handle.current.play()
+        setMuted(true)
+      }
+    }, 2500)
+    return () => window.clearTimeout(t)
+  }, [active, round, total])
+
+  // One wheel notch or one trackpad flick = one Short, like YouTube Shorts. (Native snap alone returns small deltas to the same slide.)
+  const activeRef = useRef(0)
+  activeRef.current = active
+  useEffect(() => {
+    const el = scroller.current
     if (!el) return
     let lock = 0
-    let startY = 0
     const wheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 20 || Date.now() < lock) return
-      lock = Date.now() + 700
-      move(e.deltaY > 0 ? 1 : -1)
+      e.preventDefault()
+      if (Math.abs(e.deltaY) < 4 || Date.now() < lock) return
+      lock = Date.now() + 650
+      goTo(activeRef.current + (e.deltaY > 0 ? 1 : -1))
     }
-    const ts = (e: TouchEvent) => (startY = e.touches[0].clientY)
-    const te = (e: TouchEvent) => {
-      const dy = startY - e.changedTouches[0].clientY
-      if (Math.abs(dy) > 56) move(dy > 0 ? 1 : -1)
-    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [goTo, total])
+
+  useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') move(1)
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') move(-1)
+      if (e.key === 'ArrowDown') { e.preventDefault(); goTo(active + 1) }
+      if (e.key === 'ArrowUp') { e.preventDefault(); goTo(active - 1) }
     }
-    el.addEventListener('wheel', wheel, { passive: true })
-    el.addEventListener('touchstart', ts, { passive: true })
-    el.addEventListener('touchend', te, { passive: true })
     window.addEventListener('keydown', key)
-    return () => {
-      el.removeEventListener('wheel', wheel)
-      el.removeEventListener('touchstart', ts)
-      el.removeEventListener('touchend', te)
-      window.removeEventListener('keydown', key)
-    }
-  }, [move])
+    return () => window.removeEventListener('keydown', key)
+  }, [active, goTo])
 
   if (total === 0) return <EmptyShelf pid={profile.id} title="No Shorts yet" text="A grown-up chooses the Shorts that go here. Ask one to add some." />
 
+  const unmute = () => {
+    handle.current?.unMute()
+    handle.current?.play()
+    setMuted(false)
+  }
+
   return (
-    <div className="reel" ref={page}>
-      <div className="reel-frame">
-        {done ? (
-          <ReelPanel title="That’s all" text={`You watched ${total} ${total === 1 ? 'Short' : 'Shorts'}. Time to do something else.`}>
-            <a className="btn btn-primary" href={`#/c/${profile.id}`}>
-              <ArrowLeftIcon size={20} /> Back to shelf
+    <div className="reel">
+      <div className="reel-scroller" ref={scroller}>
+        {session.map((v, i) => {
+          const live = i === active
+          return (
+            <section className="reel-slide" data-i={i} key={v.id} aria-label={`Short ${i + 1} of ${total}`}>
+              <div className="reel-main">
+                <div className="reel-video">
+                  <img className="reel-thumb" src={thumbUrl(v.id)} alt="" />
+                  {live && blocked === v.id ? (
+                    <ReelPanel title="This one can’t play here" text="The owner does not allow it outside YouTube.">
+                      <button className="btn btn-primary" onClick={() => goTo(i + 1)}>Next</button>
+                    </ReelPanel>
+                  ) : live && ended === v.id ? (
+                    <ReelPanel title="All done" text="Swipe up or press Next for another one.">
+                      <button className="btn btn-primary" onClick={() => goTo(i + 1)}>{i + 1 >= total ? 'Finish' : 'Next Short'}</button>
+                      <button className="btn btn-secondary" onClick={() => { setEnded(null); setRound((r) => r + 1) }}>
+                        <ReplayIcon size={20} /> Watch again
+                      </button>
+                    </ReelPanel>
+                  ) : live ? (
+                    <YouTubePlayer
+                      key={`${v.id}:${round}`}
+                      videoId={v.id}
+                      muted={muted}
+                      handleRef={handle}
+                      onState={(_, p) => { playing.current = p; track(p) }}
+                      onEnded={() => setEnded(v.id)}
+                      onAutoplayBlocked={() => { handle.current?.mute(); handle.current?.play(); setMuted(true) }}
+                      onError={(c) => (c === 101 || c === 150 || c === 100 || c === 5 ? setBlocked(v.id) : undefined)}
+                      onDuration={(d) => setVideoDuration(v.id, d)}
+                    />
+                  ) : null}
+                </div>
+                <div className="reel-info">
+                  <ChannelAvatar name={v.channel} url={v.avatarUrl} size={36} />
+                  <div className="reel-text">
+                    <p className="reel-title">{cleanTitle(v.title)}</p>
+                    <p className="reel-sub">{v.channel} · {i + 1} of {total}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="reel-actions">
+                {live && muted && !ended && !blocked ? (
+                  <button type="button" className="rail-btn sound" onClick={unmute} aria-label="Turn sound on">
+                    <span className="round-btn"><VolumeOffIcon size={26} /></span>
+                  </button>
+                ) : null}
+                <FavButton profile={profile} videoId={v.id} variant="round" />
+                <a className="rail-btn" href={`#/c/${profile.id}`} aria-label="Back to home">
+                  <span className="round-btn"><HomeIcon size={26} /></span>
+                </a>
+              </div>
+            </section>
+          )
+        })}
+        <section className="reel-slide" data-i={total} aria-label="End of Shorts">
+          <div className="reel-main">
+            <div className="reel-video">
+              <ReelPanel title="That’s all" text={`You watched ${total} ${total === 1 ? 'Short' : 'Shorts'}. Time to do something else.`}>
+                <a className="btn btn-primary" href={`#/c/${profile.id}`}><ArrowLeftIcon size={20} /> Back to shelf</a>
+              </ReelPanel>
+            </div>
+          </div>
+          <div className="reel-actions">
+            <a className="rail-btn" href={`#/c/${profile.id}`} aria-label="Back to home">
+              <span className="round-btn"><HomeIcon size={26} /></span>
             </a>
-          </ReelPanel>
-        ) : blocked ? (
-          <ReelPanel title="This one can’t play here" text="The owner does not allow it outside YouTube.">
-            <button className="btn btn-primary" onClick={() => move(1)}>Next</button>
-          </ReelPanel>
-        ) : ended ? (
-          <ReelPanel title="All done" text="Swipe or press Next for another one.">
-            <button className="btn btn-primary" onClick={() => move(1)}>
-              {index + 1 >= total ? 'Finish' : 'Next Short'}
-            </button>
-            <button
-              className="btn btn-secondary"
-              onClick={() => {
-                setEnded(false)
-                setRound((r) => r + 1)
-              }}
-            >
-              <ReplayIcon size={20} /> Watch again
-            </button>
-          </ReelPanel>
-        ) : (
-          <YouTubePlayer
-            key={`${current.id}:${round}`}
-            videoId={current.id}
-            onState={(_, playing) => track(playing)}
-            onEnded={() => setEnded(true)}
-            onError={(c) => (c === 101 || c === 150 || c === 100 || c === 5 ? setBlocked(true) : undefined)}
-            onDuration={(d) => setVideoDuration(current.id, d)}
-          />
-        )}
+          </div>
+        </section>
       </div>
 
-      {/* Beside the video on desktop, in a thin band under it on phones. Never over the player. */}
-      <div className="reel-rail">
-        <ReelInfo current={current} done={done} index={index} total={total} />
-        <div className="reel-actions">
-          <button className="rail-btn" onClick={() => move(-1)} disabled={index === 0} aria-label="Previous Short">
-            <span className="round-btn"><ChevronUpIcon size={28} /></span>
-            <span className="rail-label">Previous</span>
-          </button>
-          <button className="rail-btn rail-primary" onClick={() => move(1)} disabled={done} aria-label="Next Short">
-            <span className="round-btn round-btn-primary"><ChevronDownIcon size={28} /></span>
-            <span className="rail-label">Next</span>
-          </button>
-          {current && !done ? <FavButton profile={profile} videoId={current.id} variant="round" /> : <span className="rail-btn rail-ghost" aria-hidden="true" />}
-          <a className="rail-btn" href={`#/c/${profile.id}`} aria-label="Back to home">
-            <span className="round-btn"><HomeIcon size={26} /></span>
-            <span className="rail-label">Home</span>
-          </a>
-        </div>
+      {/* Prev/Next for people who don't swipe. Outside the video rectangle, never over the player. */}
+      <div className="reel-nav">
+        <button className="rail-btn" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous Short">
+          <span className="round-btn"><ChevronUpIcon size={28} /></span>
+        </button>
+        <button className="rail-btn" onClick={() => goTo(active + 1)} disabled={active >= total} aria-label="Next Short">
+          <span className="round-btn round-btn-primary"><ChevronDownIcon size={28} /></span>
+        </button>
       </div>
     </div>
   )
@@ -146,28 +198,6 @@ function ReelPanel({ title, text, children }: { title: string; text: string; chi
       <h2>{title}</h2>
       <p>{text}</p>
       <div className="stage-actions">{children}</div>
-    </div>
-  )
-}
-
-function ReelInfo({ current, done, index, total }: { current?: Video; done: boolean; index: number; total: number }) {
-  return (
-    <div className="reel-info">
-      {current && !done ? (
-        <>
-          <ChannelAvatar name={current.channel} url={current.avatarUrl} size={36} />
-          <div className="reel-text">
-            <p className="reel-title">{cleanTitle(current.title)}</p>
-            <p className="reel-sub">
-              {current.channel} · {index + 1} of {total}
-            </p>
-          </div>
-        </>
-      ) : (
-        <p className="reel-sub">
-          {total} of {total}
-        </p>
-      )}
     </div>
   )
 }
