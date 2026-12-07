@@ -1,10 +1,12 @@
-# Teemu Shelf: safe kids videos, chosen by parents
+# Teemu Shelf: Safe YouTube for Kids, a Free Open-Source YouTube Kids Alternative
 
-**A free, open-source web app where parents choose exactly which YouTube videos and Shorts their child can watch. The child gets a familiar YouTube-style home, watch page and swipeable Shorts reel, but only with what a parent approved. No recommendations, no endless scroll: the shelf has a last page and the reel has a last Short.** Made by [Taleemabad](https://taleemabad.com). Free, no ads, no accounts, no analytics. Videos play in YouTube's own player.
+**Teemu Shelf is a free, open-source, parent-controlled YouTube app for kids. Parents whitelist the exact YouTube videos, Shorts and trusted channels their child may watch; the child sees only that approved shelf.** It looks like YouTube (home, watch page, swipeable Shorts reel) but has no recommendations, no endless scroll and no autoplay by default: the shelf has a last page and the reel has a last Short. Free, no ads, no accounts, no analytics. Videos play in YouTube's own player. Made by [Taleemabad](https://taleemabad.com).
 
 ### ▶ Try it now: **https://orenda-project.github.io/teemu-shelf-safe-kids-videos/**
 
-Open it, make a parent PIN, add a child, then press "Try with sample videos" or pick from the trusted channels. Nothing to install.
+Open it in any browser, make a parent PIN, add a child, then press "Try with sample videos" or pick from the 64 trusted channels. Nothing to install.
+
+**Good for:** parents who want safe YouTube for toddlers and young kids, a way to whitelist YouTube channels, a YouTube Kids "approved content only" alternative that is easier to fill, YouTube without Shorts or recommendations (or with only approved Shorts), and teachers or schools building a safe video list.
 
 > Not affiliated with or endorsed by YouTube or Google.
 
@@ -116,6 +118,24 @@ docs/
   research/               research, including channel-catalog.md
 ```
 
+## FAQ
+
+**How do I let my child watch only approved YouTube videos?** Paste a video, Short or channel link in the parent area, or pick from the trusted channels. The child profile shows only what you approved.
+
+**Is it a YouTube Kids alternative?** Yes. YouTube Kids has an "approved content only" mode, but parents find it hard to fill. Teemu Shelf is free, open source, works in the browser and keeps its data on your own device.
+
+**Can I block YouTube Shorts?** The shelf shows only the Shorts you add, one at a time, and ends on a "That's all" card. There is no feed.
+
+**Does it cost anything or track my child?** No. Free, no ads, no accounts, no analytics. See [PRIVACY.md](PRIVACY.md).
+
+**Does it work in Urdu?** The channel catalog includes Urdu channels; the Urdu interface is planned. Help is welcome.
+
+## Add your own: contribute channels, translations and code
+
+This project is open for everyone. The easiest first contribution is a **trusted channel**: suggest a calm, educational, age-appropriate channel with a reason, following [docs/research/channel-catalog.md](docs/research/channel-catalog.md), or edit `web/src/data/catalog.json`. Also welcome: Urdu and other translations, design review, tests with real families, and bug reports. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue or pull request.
+
+If you find Teemu Shelf useful, star the repo so other parents and teachers can find it.
+
 ## How to contribute
 
 You can help today without writing code: check research claims, review the Urdu text, review the design, read the policies. See [CONTRIBUTING.md](CONTRIBUTING.md). Please read the [code of conduct](CODE_OF_CONDUCT.md). To report a way a child could escape the app or see unapproved content, follow [SECURITY.md](SECURITY.md).
@@ -130,7 +150,7 @@ The roadmap is in [docs/PLAN.md](docs/PLAN.md#9-roadmap) (milestones M0 to v1.0,
 
 ## Credits
 
-Teemu Shelf is a [Taleemabad](https://taleemabad.com) project [to confirm: Taleemabad web address]. Teemu is Taleemabad's green parrot mascot.
+Teemu Shelf is a [Taleemabad](https://taleemabad.com) project. Teemu is Taleemabad's green parrot mascot.
 
 The research reads from the public documentation of Google and YouTube, and from the store listings of the apps named above. We link to them as sources only.
 
