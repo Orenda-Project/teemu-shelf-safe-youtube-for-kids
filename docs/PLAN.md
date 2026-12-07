@@ -6,7 +6,7 @@
 |---|---|
 | Product | Teemu Shelf |
 | Play title | `Teemu Shelf: Safe Kids Videos` |
-| Repo | `Orenda-Project/teemu-shelf-safe-kids-videos` |
+| Repo | `Orenda-Project/teemu-shelf-safe-youtube-for-kids` |
 | Package id | `com.taleemabad.teemushelf` [to confirm with Taleemabad] |
 | Licence | MIT |
 | Platform | Android first (phones and 7 to 10 inch tablets) |

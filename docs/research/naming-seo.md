@@ -194,3 +194,5 @@ Say it: "TEE-moo shelf". In Urdu script: ٹیمو شیلف. Two short words, eas
 - Trademarks (USPTO, WIPO, Pakistan IPO) for "Teemu Shelf": **could not verify**. Do this before launch.
 - Google Play search and autocomplete: **could not verify** from this environment. Search "Teemu Shelf" in the Play app before submitting.
 - Policy wording was read through a summarising fetch tool; re-read the quoted rules on the live pages at submission.
+
+> **Update 2026-12-07:** the owner renamed the repo to `teemu-shelf-safe-youtube-for-kids` for search. If YouTube objects to "youtube" in the name, fall back to `teemu-shelf-safe-kids-videos`.

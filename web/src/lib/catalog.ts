@@ -17,7 +17,7 @@ export interface CatalogChannel {
 
 export const CATALOG_CATEGORIES = raw.categories as CatalogCategory[]
 export const CATALOG_CHANNELS = raw.channels as CatalogChannel[]
-export const CRITERIA_URL = 'https://github.com/Orenda-Project/teemu-shelf-safe-kids-videos/blob/main/docs/research/channel-catalog.md'
+export const CRITERIA_URL = 'https://github.com/Orenda-Project/teemu-shelf-safe-youtube-for-kids/blob/main/docs/research/channel-catalog.md'
 export const AGE_BANDS = ['3-5', '6-8', '9-12'] as const
 export const LANG_LABEL: Record<string, string> = { en: 'English', ur: 'Urdu' }
 

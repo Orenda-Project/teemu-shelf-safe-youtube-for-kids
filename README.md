@@ -1,8 +1,10 @@
 # Teemu Shelf: Safe YouTube for Kids, a Free Open-Source YouTube Kids Alternative
 
+[![Try it live, free in your browser](https://img.shields.io/badge/%E2%96%B6%20Try%20it%20live-free%20in%20your%20browser-3860C1?style=for-the-badge)](https://orenda-project.github.io/teemu-shelf-safe-youtube-for-kids/)
+
 **Teemu Shelf is a free, open-source, parent-controlled YouTube app for kids. Parents whitelist the exact YouTube videos, Shorts and trusted channels their child may watch; the child sees only that approved shelf.** It looks like YouTube (home, watch page, swipeable Shorts reel) but has no recommendations, no endless scroll and no autoplay by default: the shelf has a last page and the reel has a last Short. Free, no ads, no accounts, no analytics. Videos play in YouTube's own player. Made by [Taleemabad](https://taleemabad.com).
 
-### ▶ Try it now: **https://orenda-project.github.io/teemu-shelf-safe-kids-videos/**
+### ▶ Try it now: **https://orenda-project.github.io/teemu-shelf-safe-youtube-for-kids/**
 
 Open it in any browser, make a parent PIN, add a child, then press "Try with sample videos" or pick from the 64 trusted channels. Nothing to install.
 
